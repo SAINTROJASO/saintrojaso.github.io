@@ -1,0 +1,145 @@
+# Binomial Distribution {#binomial-distribution}
+
+## Understanding the Distribution {-}
+
+A single Bernoulli outcome records whether an event occurred. Often, however, scientific measurements aggregate several opportunities into a single count. The count of successes retains information about how many events occurred but discards their order. The binomial distribution describes the variability of this count when the number of opportunities is fixed and each opportunity follows the same independent Bernoulli law.
+
+This distinction introduces a second parameter: the number of trials. The count cannot be negative or exceed the number of opportunities. Its support therefore changes when the number of trials changes, unlike the Bernoulli distribution whose support remains fixed. The expected count and its variance depend jointly on the number of opportunities and the probability of success.
+
+## How the Distribution Arises {-}
+
+Let $X_i$ denote the binary outcome of trial $i$, and let $X=\sum_{i=1}^nX_i$. If all $X_i$ are independent Bernoulli variables with common probability $p$, then $X$ has a binomial distribution. Independence means that knowing the outcome of one trial does not change the probability law of the others under the specified conditions. The common probability assumption means each eligible trial has the same $p$.
+
+The probability of a particular sequence with $k$ successes is $p^k(1-p)^{n-k}$. Many sequences yield the same count. The distribution must therefore combine the probability of one such sequence with the number of distinct sequences producing it.
+
+## Parameters and Mathematical Structure {-}
+
+The parameter $n$ is a nonnegative integer (usually fixed by the design), and $0\leq p\leq1$. The mean is $np$, and the variance is $np(1-p)$. As $n$ grows with $p$ fixed, the expected count and variance grow, while the variance of the proportion $X/n$ decreases to $p(1-p)/n$ for $n>0$. Counts and proportions consequently have different measures of dispersion.
+
+$$X\sim \operatorname{Binomial}(n,p)$$
+
+The probability mass function (PMF) specifies the probability of an exact admissible outcome:
+
+$$P(X=x)=\binom{n}{x}p^x(1-p)^{n-x}.$$
+
+The term $\binom{n}{x}=n!/[x!(n-x)!]$ counts how many ways $x$ successes can be placed among $n$ trials. The factor $p^x$ represents the probability contributions of successes, while $(1-p)^{n-x}$ represents failures. Their product gives the probability of one specific sequence. Multiplying by the number of sequences yields the probability of the count. The formula is valid for integer $x$ between 0 and $n$. At $p=0$ or $p=1$ the distribution is degenerate.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Discrete |
+| Support | $0,1,\ldots,n$ |
+| Parameters | $n$ nonnegative integer (trials); $0\leq p\leq1$ (success probability). |
+| Mean | $np$ |
+| Variance | $np(1-p)$ |
+| Total probability | 1 |
+| CDF | `pbinom()` |
+| Quantile | `qbinom()` |
+| Shape | Symmetric when p=0.5; generally skewed otherwise |
+| Mode | floor((n+1)p), with two adjacent modes if (n+1)p is an interior integer |
+| Skewness | $(1-2p)/\sqrt{np(1-p)}$ for nondegenerate parameters |
+| Boundaries | 0 and n; no probability outside |
+| Proportion variance | $p(1-p)/n$ for n>0 |
+
+## Exploring the Distribution {-}
+
+Keep $n=20$ and change $p$. Observe how the bars move toward the lower or upper bound and how the count variance is greatest around $p=0.5$. Now keep $p$ constant and change $n$. The expected count increases, and the number of possible count values grows. Although the count variance increases, the proportion becomes more precise. The model does not imply a fixed percentage on every repetition.
+
+```{r binomial-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("binomial", "shape")
+```
+
+
+The movement and spread of the bars follow directly from the two parameters. In particular, identical expected accuracy can be supported by very different trial totals and therefore by different count distributions.
+
+## From Shape to Probability {-}
+
+A count may be evaluated at one integer or over a range of integers. With 20 trials and $p=0.7$, $E(X)=14$; the expected count is not the probability of obtaining exactly 14. Choose an exact event in the explorer, then a lower-tail or interval event. The exact probability is a single bar; the interval adds all bars satisfying the bounds. An upper-tail probability can quantify the chance of achieving at least a specified count, but remember that $P(X\geq k)=1-F(k-1)$ for integer outcomes.
+
+```{r binomial-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("binomial", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For discrete outcomes, changing an endpoint from open to closed can change the probability.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dbinom(14, size=20, prob=.7)  # probability mass
+pbinom(14, size=20, prob=.7)  # P(X <= cutoff)
+pbinom(14, size=20, prob=.7, lower.tail = FALSE)  # P(X > cutoff)
+qbinom(.90, size=20, prob=.7)  # 90th percentile
+set.seed(2026)
+y <- rbinom(200, size=20, prob=.7)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+In each simulated repetition, the model generates a count from $n$ independent opportunities. Compare empirical frequency bars with theoretical masses. Changing the number of simulated repetitions changes the precision of the empirical histogram, not the number of trials in each count. By contrast, changing the parameter $n$ changes the distribution itself. Keeping these two roles of sample size distinct is essential.
+
+```{r binomial-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("binomial", "sample")
+```
+
+
+The empirical count distribution loses the temporal order of the individual outcomes. Two sequences with the same count cannot be distinguished by their total alone.
+
+## Relationships with Other Distributions {-}
+
+There are two important limits of the binomial family. For many trials with small success probability and fixed $np=\lambda$, its probability masses converge to those of a Poisson distribution. This is the rare-event limit explored below. In a different regime, when expected successes and expected failures are sufficiently large, a normal distribution with mean $np$ and variance $np(1-p)$ can approximate binomial probabilities. These are distinct approximations with different conditions; the support of the exact count remains discrete and bounded.
+
+```{r binomial-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("binomial-poisson", "relationship")
+```
+
+
+The normal approximation is another, different limiting relationship. Keep p=0.25 while increasing n. In the graph the normal model assigns probability to integer bins using a continuity correction. The comparison is between probabilities, not between the height of a continuous density and a discrete probability mass.
+
+```{r binomial-revised-rel2, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("binomial-normal", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+If $m$ independent counts each have the same known $n$, the maximum-likelihood estimate of $p$ is $\hat p=\sum_{j=1}^m x_j/(mn)$. With different known trial totals, use total successes divided by total trials under a common-probability model. Recording counts and denominators preserves information that would be lost by treating all percentages as equally precise.
+
+```r
+sum(y) / (20 * length(y)) # known n = 20
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+A binomial model can represent the number of independently correct responses out of a prespecified number of instructional opportunities when a common conditional probability is reasonable. If learning occurs within the block, $p$ may change; even independent trials with unequal probabilities generally produce a Poisson-binomial count rather than an ordinary binomial. Dependence or heterogeneous probabilities can also alter variance. Use trial-level modeling when order matters. The aggregate count cannot recover response sequences or demonstrate a functional relation.
+
+## Check Your Understanding {-}
+
+1. Why does the binomial coefficient appear in the PMF?
+2. If n doubles with p fixed, how do count and proportion variances differ?
+3. What changes when np stays fixed but n grows?
+4. Why do trial-by-trial learning effects challenge a common-p model?
+
+## Looking Ahead {-}
+
+In the geometric distribution, the probability of success remains the same kind of parameter, but the number of trials becomes the outcome rather than a fixed design feature.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

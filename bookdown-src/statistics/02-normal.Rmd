@@ -1,0 +1,153 @@
+# (PART) Normal Distributions {-}
+
+# Normal Distribution {#normal-distribution}
+
+## Understanding the Distribution {-}
+
+Variation can differ not only in magnitude but also in the way it is organized around a central value. In some phenomena, small deviations from a typical value are frequent and large deviations are progressively less frequent. If deviations in either direction are equally likely, their probabilistic representation is symmetric. The normal distribution is a mathematical family that combines these properties in a single continuous density.
+
+The familiar bell shape is not itself a definition of normality. A normal distribution is characterized by a particular mathematical function, whose values depend on two parameters: its mean and its standard deviation. It assigns positive density across the entire real line. This does not imply that every possible value is plausible in a specific scientific setting; a normal model with substantial probability outside the feasible measurement range is often a poor choice.
+
+The distinction between location and dispersion is central. The mean specifies where the distribution is centered, while the standard deviation describes the scale of deviations from that center. These characteristics can vary independently, making the normal family useful for separating a systematic tendency from variability.
+
+## How the Distribution Arises {-}
+
+One route to approximate normality is the accumulation of many independent additive contributions, none of which dominates the total. Under central-limit conditions, the standardized sum approaches a standard normal distribution as the number of contributions increases. This is a statement about sums or averages, not a claim that all raw measurements are normal. Dependence, heavy tails or dominant contributions may invalidate the approximation.
+
+Normal distributions are also useful as conditional models for signed measurement errors. In that setting, a mathematical function may describe the expected measurement under a given condition and the normal distribution may describe deviations around it. The raw observations pooled across different conditions need not have a normal distribution even if the conditional errors do.
+
+## Parameters and Mathematical Structure {-}
+
+The parameter $\mu$ may be any real number; it has the same units as the measurement. The standard deviation $\sigma$ must be strictly positive and also has the measurement's units. The variance $\sigma^2$ has squared units. In the notation $N(\mu,\sigma^2)$, the second quantity is the variance. R's `dnorm()` instead accepts `sd`, the standard deviation.
+
+For any fixed $\sigma$, increasing $\mu$ translates the entire density to the right. For fixed $\mu$, increasing $\sigma$ spreads a fixed total probability over a larger region, reducing the peak height. This is why changes in variability cannot be inferred merely from changes in the mean.
+
+$$X\sim N(\mu,\sigma^2)$$
+
+The probability density function (PDF) specifies how probability is distributed over the continuous support:
+
+$$f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}.$$
+
+Read $f(x)$ as the probability density at a possible value $x$. The difference $x-\mu$ is its deviation from the center; division by $\sigma$ expresses that deviation in standard-deviation units. Squaring makes equal deviations on opposite sides contribute equally. The negative exponential produces progressively lower density at greater standardized distances. The coefficient $1/(\sigma\sqrt{2\pi})$ normalizes the curve so that its total area is one. At the mean the exponential is 1, so the peak density is $1/(\sigma\sqrt{2\pi})$. A density is not a probability; its units are the inverse of the measurement's units.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Continuous |
+| Support | all real numbers |
+| Parameters | $\mu\in\mathbb R$ (location); $\sigma>0$ (standard deviation) |
+| Mean | $\mu$ |
+| Variance | $\sigma^2$ |
+| Total probability | 1 |
+| CDF | `pnorm()` |
+| Quantile | `qnorm()` |
+| Shape | Symmetric, unimodal, bell-shaped |
+| Median and mode | $\mu$ |
+| Skewness; excess kurtosis | 0; 0 |
+| Inflection points | $\mu\pm\sigma$ |
+| Tails | Unbounded, density approaches zero in both directions |
+
+## Exploring the Distribution {-}
+
+First move the mean while holding the standard deviation constant. Then reset and increase the standard deviation alone. The reference curve lets you distinguish horizontal translation from changing dispersion. Notice that the mean, median and mode move together; changing $\sigma$ does not move their location. The total area remains one even when the density is taller than one. The horizontal axis retains a common range; the vertical scale adjusts to the density.
+
+```{r normal-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("normal", "shape")
+```
+
+
+The reference curve makes it clear that location and dispersion describe different characteristics of one probability law. To quantify the consequences of changing them, we must move from density height to area.
+
+## From Shape to Probability {-}
+
+Because the normal distribution is symmetric, exactly half of its probability is below $\mu$. The probability within one, two and three standard deviations of the mean is approximately 68.27%, 95.45% and 99.73%, respectively. These are theoretical probabilities, not requirements that finite samples must satisfy. Moving the cutoff on the graph gives the cumulative probability; selecting an interval instead displays the area between two values. For $N(0,1)$, $P(X\leq1)\approx0.8413$. The complementary upper-tail probability is approximately 0.1587.
+
+```{r normal-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("normal", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For this continuous law, the probability of a single exact value is zero, so changing endpoint inclusion does not affect the result.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dnorm(1, mean=0, sd=1)  # density, not point probability
+pnorm(1, mean=0, sd=1)  # P(X <= cutoff)
+pnorm(1, mean=0, sd=1, lower.tail = FALSE)  # P(X > cutoff)
+qnorm(.90, mean=0, sd=1)  # 90th percentile
+set.seed(2026)
+y <- rnorm(200, mean=0, sd=1)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+A small sample may look asymmetric even when drawn from a perfectly symmetric distribution. Generate several samples of size 10 and observe the differences in empirical means and variances. Then compare them with samples of size 1,000. The variation between samples is a consequence of sampling; it should not be mistaken for changing theoretical parameters. Histogram binning also affects the visible shape.
+
+```{r normal-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("normal", "sample")
+```
+
+
+A sample that departs from a bell shape is not automatically evidence against normality. The important question is whether departures are greater or more systematic than the variation expected under the model.
+
+## Relationships with Other Distributions {-}
+
+The normal family contains infinitely many distributions, but they can all be converted to one reference distribution by subtracting their mean and dividing by their standard deviation. If $X\sim N(\mu,\sigma^2)$, then $Z=(X-\mu)/\sigma\sim N(0,1)$. The next chapter develops this transformation. The comparison below shows how $x=\mu+\sigma$ corresponds to $z=1$ regardless of the original spread. This is an exact transformation, not an approximation.
+
+A second connection concerns the sum of independent variables: normal variables add to a normal variable exactly, while sums of many nonnormal variables may approach normality under central-limit conditions. The same principle will reappear in the binomial and chi-squared chapters.
+
+```{r normal-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("standardize", "relationship")
+```
+
+
+A later example of the central limit phenomenon is the approximation of binomial counts by a normal law. The graph compares exact masses with continuity-corrected normal interval probabilities. The approximation improves when both expected successes and expected failures are sufficiently large.
+
+```{r normal-revised-rel2, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("binomial-normal", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+For independent normal observations with unknown mean and variance, the maximum-likelihood estimates are $\hat\mu=\bar x$ and $\hat\sigma^2=\sum_i(x_i-\bar x)^2/m$, where $m$ is the number of observations. Dividing by $m-1$ gives the usual unbiased sample variance, which is not the maximum-likelihood estimator. The mean and standard deviation summarize the fitted normal distribution; they do not establish that the family is appropriate.
+
+```r
+c(mean = mean(y), sd = sqrt(mean((y - mean(y))^2)))
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+An approximately normal model can be sensible for signed measurement errors or a continuous measurement sufficiently far from physical bounds. It is generally inappropriate as a literal distribution for nominal or ordinal response categories, binary trial outcomes, counts, or proportions near 0 or 1. Numerical codes do not change a categorical variable into a continuous one. Positive right-skewed durations may be better represented by gamma, Weibull or lognormal laws. In behavior analysis, distinguish raw behavioral measurements from residuals around a condition-specific prediction, and check dependence across time. A bell-shaped histogram does not demonstrate a causal mechanism.
+
+## Check Your Understanding {-}
+
+1. Why can a density exceed one while total probability remains one?
+2. What changes when σ doubles while μ remains fixed?
+3. Why is a normal model for raw counts different from a normal model for signed errors?
+4. What does the central limit theorem describe, and what does it not imply?
+
+## Looking Ahead {-}
+
+The next chapter isolates the common reference hidden inside every normal distribution: the standard normal.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

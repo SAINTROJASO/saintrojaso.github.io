@@ -1,0 +1,17 @@
+introduction-to-probability-distributions
+normal-distribution
+standard-normal-distribution
+bernoulli-distribution
+binomial-distribution
+geometric-distribution
+poisson-distribution
+negative-binomial-distribution
+exponential-distribution
+gamma-distribution
+weibull-distribution
+uniform-distribution
+lognormal-distribution
+beta-distribution
+student-t-distribution
+chi-squared-distribution
+f-distribution

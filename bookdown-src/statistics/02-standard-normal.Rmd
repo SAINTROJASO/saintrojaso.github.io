@@ -1,0 +1,130 @@
+# Standard Normal Distribution {#standard-normal-distribution}
+
+## Understanding the Distribution {-}
+
+A probability distribution may contain information about both the units of measurement and the relative position of outcomes. Normal distributions with different means and standard deviations can have identical probabilistic structure once their units are removed. Standardization separates the two by expressing every value in standard-deviation units relative to its mean.
+
+The resulting standard normal distribution has mean zero and variance one. Unlike the general normal family, it has no adjustable parameters. Its importance lies in serving as a common coordinate system for probabilities, percentiles and statistical reference values. A z-score is a coordinate on that system; it is not itself a probability.
+
+## How the Distribution Arises {-}
+
+If a normally distributed variable is transformed linearly, it remains normally distributed. Subtracting the mean centers the transformed variable at zero; dividing by the positive standard deviation rescales its variance to one. This transformation is mathematically exact when the original variable has a normal distribution and its population parameters are used. Standardizing an arbitrary skewed or discrete variable changes its location and scale but does not turn it into a normal variable.
+
+## Parameters and Mathematical Structure {-}
+
+The standard normal fixes $\mu=0$ and $\sigma=1$. The transformation $z=(x-\mu)/\sigma$ is dimensionless, and its inverse is $x=\mu+\sigma z$. A negative score is below the original mean; a positive score is above it. The absolute value specifies the distance in standard deviations. Using the sample mean and sample standard deviation produces standardized sample scores, not independent draws from a known standard normal distribution.
+
+$$X\sim N(0,1)$$
+
+The probability density function (PDF) specifies how probability is distributed over the continuous support:
+
+$$f(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}.$$
+
+The density contains no unknown location or scale. Its factor $1/\sqrt{2\pi}$ sets its height at zero. The exponent $-z^2/2$ ensures symmetry and decreasing density with distance from zero. The CDF is usually written $\Phi(z)$; it has no elementary antiderivative and is evaluated numerically. Its inverse $\Phi^{-1}(p)$ identifies the coordinate associated with cumulative probability $p$.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Continuous |
+| Support | all real numbers |
+| Parameters | Fixed mean 0 and standard deviation 1; no free parameters. |
+| Mean | $0$ |
+| Variance | $1$ |
+| Total probability | 1 |
+| CDF | `pnorm()` |
+| Quantile | `qnorm()` |
+| Shape | Symmetric, unimodal |
+| Median and mode | 0 |
+| Skewness; excess kurtosis | 0; 0 |
+| Inflection points | −1 and 1 |
+| Tails | Unbounded in both directions |
+
+## Exploring the Distribution {-}
+
+There are no free parameters to change here. Instead, use the probability explorer below to change a standardized coordinate. In the transformation explorer below, changing the original standard deviation changes the conversion between original measurements and standard scores, but the standard normal curve itself stays fixed. This distinction is the reason standardization is useful.
+
+```{r standard-normal-revised-transform, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("standardize", "relationship")
+```
+
+
+Standardization changes the numerical coordinates but preserves the probabilities of corresponding events. We can now use one reference CDF rather than a different table for every mean and standard deviation.
+
+## From Shape to Probability {-}
+
+The CDF converts a z-score into an area. For example, $\Phi(1)=0.8413$ approximately; this is the proportion of the distribution at or below one standard deviation above its mean. In the inverse direction, $\Phi^{-1}(0.975)\approx1.96$. The interval between −1.96 and 1.96 therefore contains about 95% of standard normal probability. This central probability should not be confused with the confidence level of a particular interval procedure unless that procedure has the required sampling assumptions.
+
+```{r standard-normal-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("standard-normal", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For this continuous law, the probability of a single exact value is zero, so changing endpoint inclusion does not affect the result.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dnorm(1, mean=0, sd=1)  # density, not point probability
+pnorm(1, mean=0, sd=1)  # P(X <= cutoff)
+pnorm(1, mean=0, sd=1, lower.tail = FALSE)  # P(X > cutoff)
+qnorm(.90, mean=0, sd=1)  # 90th percentile
+set.seed(2026)
+y <- rnorm(200, mean=0, sd=1)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Draw several samples from the fixed reference distribution. Their empirical means are not exactly zero and their sample variances are not exactly one. Population values specify the law; sample statistics fluctuate. If instead each sample were standardized using its own sample mean and sample standard deviation, those statistics would be forced to specific values by construction, which is a different operation.
+
+```{r standard-normal-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("standard-normal", "sample")
+```
+
+
+The reference distribution retains its theoretical mean of zero and variance of one; neither changes when a new sample is generated.
+
+## Relationships with Other Distributions {-}
+
+Standard normal variables provide the building blocks for several later distributions. Squaring one standard normal gives a chi-squared variable with one degree of freedom. Summing independent squares produces more degrees of freedom. Dividing a standard normal by the square root of an independent scaled chi-squared produces Student’s t. The latter has heavier tails because the denominator is itself random. The comparison below previews why t and normal critical values differ at small degrees of freedom.
+
+```{r standard-normal-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("normal-t", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+There is no free parameter to estimate in $N(0,1)$. If a normal variable on an original measurement scale has unknown location and dispersion, estimate those in the original normal model first. Treating sample-standardized scores as if their population parameters were known can understate uncertainty. Later inference chapters examine the consequences of replacing an unknown variance by an estimate.
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+Standard scores can help compare signed measurement errors expressed in different units, but standardization alone does not make outcomes Gaussian. A latency distribution may remain right-skewed after centering and scaling. In behavior analysis, use the original units when they are clinically interpretable and clarify the reference population or phase used to standardize scores. Standard normal reference probabilities are justified only under the relevant model or approximation.
+
+## Check Your Understanding {-}
+
+1. What does z = −2 mean?
+2. Does standardizing a skewed variable make it normal?
+3. How do Φ and its inverse answer different questions?
+4. Why is a standardized sample not necessarily a set of independent N(0,1) observations?
+
+## Looking Ahead {-}
+
+We now change the support entirely: instead of measurements on a continuum, the Bernoulli distribution describes a single binary outcome.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

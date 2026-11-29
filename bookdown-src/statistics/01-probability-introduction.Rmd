@@ -1,0 +1,181 @@
+# (PART) Introduction {-}
+
+# Introduction to Probability Distributions {#introduction-to-probability-distributions}
+
+## Representing variation mathematically {-}
+
+Variation refers to differences among observations of a property, whereas diversity may refer to differences among the kinds or categories of outcomes that are possible. A set of observations is therefore characterized not only by its typical value, but also by the extent and manner in which the values differ. A probability distribution provides a mathematical representation of such differences by specifying how probability is allocated over a set of possible outcomes.
+
+The distribution of daily rainfall, human height, or the number of correct responses on an assessment describes the relative plausibility of possible values of those quantities. A distribution can also describe categorical outcomes, such as the occurrence or nonoccurrence of a response. In each case, the distribution contains more information than a single numerical description of the phenomenon: it specifies a complete probability law for the outcome under the stated conditions.
+
+A distinction is necessary between **empirical distributions** and **theoretical probability distributions**. An empirical distribution summarizes values actually recorded, while a theoretical distribution is a mathematical representation of possible values and their probabilities. The empirical distribution changes as observations are collected. A theoretical distribution is defined by its mathematical structure and parameters, independently of any particular sample. The relationship between the two is essential to statistical modeling: observations provide information about an underlying probability law, but a finite dataset does not uniquely determine that law.
+
+The purpose of studying a family of distributions is not simply to recognize its graphical shape. It is to understand which values it can represent, how probability is allocated across those values, and what mathematical restrictions its parameters impose. These characteristics determine the kinds of scientific questions a distribution can help answer.
+
+## A map of probability distributions {-}
+
+Probability distributions are often introduced separately, but many are mathematically connected. Some are obtained by adding simpler random variables; others result from transforming, taking ratios of, or mixing variables. A particular distribution can also be a special case of a more general family. Finally, a family may approach another family under particular limiting conditions.
+
+The following map provides an overview of the distributions covered in this unit. Select a distribution to identify its direct relationships. Do not try to memorize all the arrows at this point. Instead, notice the different types of mathematical operations identified in the descriptions. These connections will acquire meaning as the individual chapters develop the properties of each distribution.
+
+```{r intro-distribution-map, echo=FALSE, results="asis"}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("distribution-map", "map", height = 900)
+```
+
+An arrow does not imply that two distributions can be used interchangeably. For example, the Bernoulli distribution is exactly a binomial distribution with one trial, whereas the Poisson distribution arises as a limiting approximation to a binomial when the number of trials increases and the probability per trial decreases appropriately. Exact identities and limiting approximations must be distinguished. The map also shows why the normal distribution is not the only starting point: different groups of distributions represent different kinds of random variables and different mathematical operations.
+
+## Random variables and their support {-}
+
+A probability model must begin by specifying its outcome. A random variable assigns a numerical value to each possible outcome of a random experiment or process. The uppercase symbol $X$ ordinarily represents the random variable itself; the lowercase symbol $x$ represents one of its possible values. When the outcome is categorical, a probability law can be defined over the categories directly; assigning numerical codes is a convenient representation, not a justification for treating the category as a continuous measurement.
+
+The **support** of a distribution is the set of possible values over which its probability law is defined. A count cannot take a negative value or a fractional value. A proportion is bounded by zero and one. A signed deviation from a reference value may be represented on the whole real line. The support is thus a mathematical property that links the distribution to the measurement process before its shape is considered.
+
+Discrete random variables have countable possible values. They may have finite support, as in a binary outcome or a count out of a fixed number of trials, or infinite countable support, as in an unrestricted nonnegative count. Continuous distributions considered in this unit have densities over numerical intervals. A continuous measurement may be recorded to finite precision; the fact that a timer displays only certain decimal values does not necessarily mean the underlying time is intrinsically discrete. Mixed distributions, with both point masses and continuous components, also exist but are outside the main scope of this unit.
+
+| Type of outcome | Support | Distributions in this unit |
+|:---|:---|:---|
+| Binary outcome | 0, 1 | Bernoulli |
+| Bounded trial count | 0, 1, ..., n | Binomial |
+| Unbounded count or waiting count | 0, 1, 2, ... | Geometric, Poisson, negative binomial |
+| Continuous signed value | All real numbers | Normal, standard normal, Student's t |
+| Nonnegative continuous value | Positive or nonnegative real values | Exponential, gamma, Weibull, lognormal, chi-squared, F |
+| Bounded continuous value | Finite interval | Uniform, beta |
+
+Support is necessary but not sufficient for selecting a family. Several distributions may share the same support while assigning very different probabilities to its values. To distinguish them, we must understand the probability functions that define them.
+
+## Probability mass and probability density {-}
+
+For a discrete variable, a **probability mass function** (PMF) assigns probability to individual values. It can be written as $p_X(x)=P(X=x)$. Every mass is nonnegative, and the sum of all masses over the support is one:
+
+$$\sum_x p_X(x)=1.$$
+
+The sum notation means that each individual probability is added over the possible values of $X$. In a plot of a PMF, each bar represents a probability. A taller bar means that its exact value is more likely to occur.
+
+```{r intro-mass, echo=FALSE, results="asis"}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("bernoulli", "shape")
+```
+
+Changing the probability of outcome 1 necessarily changes the probability of outcome 0, because the two masses must sum to one. The Bernoulli chapter will explain the consequences of this constraint for the mean and variance.
+
+For a continuous variable with density, probability is instead distributed over a continuum. Its **probability density function** (PDF), denoted $f_X(x)$, specifies the density per unit of the measurement scale. The integral over its support equals one:
+
+$$\int_{-\infty}^{\infty} f_X(x)\,dx=1.$$
+
+Integration represents the accumulation of area. A finite interval can have positive probability even though a single exact point has zero probability. A density can exceed one, especially when probability is concentrated within a narrow interval. This does not violate probability axioms because it is the *area*, not the height, that must be between zero and one.
+
+```{r intro-density, echo=FALSE, results="asis"}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("normal", "shape")
+```
+
+The normal curve above illustrates the difference between probability density and probability mass. Reduce its standard deviation while holding the mean constant. The curve grows taller and narrower because the same total area is being redistributed. Contrast this with the Bernoulli bars, whose heights are themselves probabilities. A direct comparison of density heights and mass values would therefore be mathematically misleading.
+
+## Cumulative probability and quantiles {-}
+
+Although discrete and continuous probability functions differ, both can be described by a **cumulative distribution function** (CDF):
+
+$$F_X(x)=P(X\leq x).$$
+
+The CDF answers how much probability has accumulated at or below a cutoff. It begins at zero in the far left tail and approaches one in the far right tail. For a discrete variable, it increases in steps at values with positive probability mass. For a continuous variable with density, it increases continuously. Its derivative, where defined, is the density. The same probability law can therefore be viewed either as the allocation of probability across possible outcomes or as its cumulative accumulation.
+
+The identity
+
+$$P(a<X\leq b)=F_X(b)-F_X(a)$$
+
+holds for either type. For a discrete variable, the strict inequality at the lower bound matters; including the lower value would add its probability mass. For a continuous variable, individual endpoints have zero probability and the choice of inclusion does not alter the result.
+
+Use the explorer below to move the cutoff and switch between the density and CDF views. The selected probability remains the same even though the graphical representation changes. For the standard normal, the cutoff zero gives cumulative probability 0.5. The probability is accumulated from the full distribution, including any tail not visible in the figure.
+
+```{r intro-cumulative, echo=FALSE, results="asis"}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("standard-normal", "prob")
+```
+
+The inverse operation is the **quantile function**. Rather than provide a value and ask for its cumulative probability, we provide a probability and ask for the smallest value at which the CDF reaches or exceeds it. A median is a 0.5 quantile; the 90th percentile corresponds to cumulative probability 0.90. For a discrete distribution, the cumulative probability at a quantile may exceed the requested probability because the CDF jumps rather than increases continuously.
+
+## Parameters and statistical measures {-}
+
+A family of distributions contains probability laws with a shared mathematical structure. Parameters identify a particular member of that family. The normal distribution, for instance, is specified by its mean and standard deviation; a Bernoulli distribution is specified by one probability. The parameters are features of the theoretical probability law. Observed measurements and statistics calculated from a sample are different mathematical quantities.
+
+Statistical measures condense information contained in a distribution into individual numbers. The expected value (or population mean) is its probability-weighted average, when it exists. For discrete variables,
+
+$$E(X)=\sum_x x\,p_X(x),$$
+
+and for continuous variables with density,
+
+$$E(X)=\int_{-\infty}^{\infty}x\,f_X(x)\,dx.$$
+
+The mean describes a center of gravity, not necessarily the most probable outcome. The median divides the ordered probability into halves, and the mode identifies a maximum of the mass or density function. These measures coincide for some symmetric unimodal distributions, but need not coincide in asymmetric or multimodal ones.
+
+The variance summarizes expected squared deviation from the mean, provided the required moments exist:
+
+$$\operatorname{Var}(X)=E[(X-E(X))^2].$$
+
+Squaring prevents positive and negative deviations from canceling and gives greater weight to large deviations. The standard deviation is the positive square root of variance and has the same measurement units as the variable. Other measures, such as skewness and kurtosis, summarize aspects of shape and tails when defined. Some distributions lack a finite mean or variance; a statistic computed from a finite sample may still exist numerically even when its corresponding population quantity does not.
+
+These measures are informative but do not completely characterize a probability law. Two distributions may have the same mean and variance while allocating different probabilities to extreme values. The beta family and the negative binomial family will show how dispersion can be altered while retaining the same mean. The lognormal chapter will compare two distributions with matched means and variances but different supports and shapes.
+
+## From a probability law to observations {-}
+
+A distribution does not imply that its theoretical frequencies will appear exactly in a finite dataset. If a set of independent values is generated from a specified law, the empirical frequencies, mean and variance fluctuate between samples. With increasing sample size, empirical probabilities tend to approximate their theoretical counterparts under appropriate independence and sampling assumptions. This distinction between sampling variation and parameter variation is fundamental.
+
+The next exploration generates independent binomial counts. Each observation is itself a count of successes from a fixed number of trials. The sample-size control specifies how many such counts are generated; the number-of-trials control specifies the number of opportunities within each count. These quantities have different roles.
+
+```{r intro-sampling, echo=FALSE, results="asis"}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("binomial", "sample")
+```
+
+Generate new samples without changing the parameters. The empirical bars fluctuate while the theoretical probabilities remain unchanged. Increase the sample size and compare the two representations. This is the distinction between data generated by a model and the model itself. Later chapters use the same comparison to demonstrate how sample behavior differs across distributions.
+
+## Mathematical constructions and scientific assumptions {-}
+
+A probability distribution may arise from a mathematical operation on random variables or from assumptions about a process. A binomial count is constructed by adding independent Bernoulli variables with a common probability. An exponential waiting time can arise from a homogeneous Poisson event process. A lognormal variable is obtained by exponentiating a normal variable. The normal distribution can also appear as a limiting law for standardized sums under central-limit conditions.
+
+Such relationships give distributions scientific relevance, but they do not identify a unique mechanism from a histogram. Different mechanisms can produce the same marginal distribution. Conversely, a phenomenon may require a model in which its probability distribution changes with time, environmental conditions or previous outcomes. A probability distribution is therefore a candidate representation, whose assumptions must be considered in relation to the measurement and scientific question.
+
+In the present unit, we focus on describing these families, their probability laws, and their mathematical connections. A later unit can develop how to integrate probability distributions with functions and dynamic models. For now, keep the distinction clear: a function may specify a parameter that varies across conditions, whereas a probability distribution specifies the possible observations conditional on that parameter. This is the foundation for more complex models.
+
+## A consistent language for working in R {-}
+
+R uses a common naming convention for most probability distribution families. Four prefixes correspond to four different mathematical operations:
+
+| Prefix | Operation | Normal-family example |
+|:---|:---|:---|
+| `d` | Density or probability mass | `dnorm()` |
+| `p` | Cumulative probability | `pnorm()` |
+| `q` | Quantile | `qnorm()` |
+| `r` | Generate random observations | `rnorm()` |
+
+The following commands show the four operations for a standard normal distribution. Each uses the same probability law but answers a different question. The code throughout the book is available for readers to copy into RStudio and modify.
+
+```r
+dnorm(1, mean = 0, sd = 1)  # density at x=1
+pnorm(1, mean = 0, sd = 1)  # probability at or below x=1
+qnorm(.90, mean = 0, sd = 1) # 90th percentile
+set.seed(2026)
+rnorm(10, mean = 0, sd = 1) # ten simulated observations
+```
+
+The R parameterization may differ from a textbook's notation. For instance, R's normal functions accept standard deviation rather than variance, and its geometric functions count failures before the first success. Every chapter states the conventions used, so the relationship between the mathematical expression and its computational implementation remains explicit.
+
+## Check your understanding {-}
+
+1. What information does a full distribution contain that is lost when only its mean is reported?
+2. Why is probability density different from probability mass?
+3. How does a CDF represent a probability law differently from a PMF or PDF?
+4. Can two distributions have the same mean and variance but different shapes? What would that imply for predictions about extreme values?
+5. Distinguish a parameter, an observed value and a statistic calculated from a sample.
+6. In the interactive map, identify an exact relationship and a limiting relationship. What is the difference between them?
+
+## Looking ahead {-}
+
+The next part begins with the normal distribution, whose separate location and dispersion parameters make it a useful starting point for understanding the mathematical structure of a continuous family. Its standardized form will also provide a reference for the distributions used in statistical inference near the end of the unit. Subsequent chapters will change the type of outcome, the support, and the process by which probability is allocated, while retaining the conceptual vocabulary developed here.
+
+## Further reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html).
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/).
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/).

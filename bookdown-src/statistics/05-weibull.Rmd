@@ -1,0 +1,138 @@
+# Weibull Distribution {#weibull-distribution}
+
+## Understanding the Distribution {-}
+
+The constant hazard of the exponential distribution is a strong description of the passage of time. Many phenomena instead exhibit a rate of event occurrence that changes as waiting progresses. A probability model for a duration must then characterize not only its overall spread but also the temporal pattern of occurrence among observations that have not yet ended.
+
+The Weibull distribution provides a simple way to represent increasing, decreasing or constant hazards using a single shape parameter. Its scale establishes a characteristic duration. These two roles are related to, but different from, the shape and rate of the gamma distribution.
+
+## How the Distribution Arises {-}
+
+Write the cumulative hazard as $H(t)=(t/s)^k$ for nonnegative time. Survival is $S(t)=e^{-H(t)}=e^{-(t/s)^k}$. Differentiating the cumulative hazard yields $h(t)=(k/s)(t/s)^{k-1}$. If $k=1$, hazard is constant; if $k>1$ it increases; if $0<k<1$ it decreases. Equivalently, if $E$ has an exponential distribution with rate one, $sE^{1/k}$ is Weibull. These are mathematical constructions; a fitted Weibull shape does not identify the biological or behavioral mechanism behind a time-dependent hazard.
+
+## Parameters and Mathematical Structure {-}
+
+The shape $k>0$ is dimensionless. The scale $s>0$ has units of time. At time $s$, the CDF equals $1-e^{-1}\approx0.6321$ for every shape: the scale is the 63.2nd percentile, not generally the mean. The mean is $s\Gamma(1+1/k)$; the variance depends on both shape and scale. When $k=1$, the mean equals the scale and the law is exponential with rate $1/s$.
+
+$$X\sim \operatorname{Weibull}(k,s)$$
+
+The probability density function (PDF) specifies how probability is distributed over the continuous support:
+
+$$f(x)=\frac{k}{s}(x/s)^{k-1}e^{-(x/s)^k}.$$
+
+The first factor $k/s$ establishes an inverse-time scale. The power $(x/s)^{k-1}$ expresses changing hazard with elapsed time. Multiplication by the survival term $e^{-(x/s)^k}$ yields the density. Thus the density is the product of the instantaneous event rate among surviving observations and the probability of having survived up to that time. The hazard can increase even while the density decreases at long durations because survival declines.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Continuous |
+| Support | $x>0$ |
+| Parameters | $k>0$ (shape); $s>0$ (scale, in time units). |
+| Mean | $s\Gamma(1+1/k)$ |
+| Variance | $s^2[\Gamma(1+2/k)-\Gamma(1+1/k)^2]$ |
+| Total probability | 1 |
+| CDF | `pweibull()` |
+| Quantile | `qweibull()` |
+| Shape | Decreasing density for k≤1; interior peak for k>1 |
+| Median | $s(\log 2)^{1/k}$ |
+| Mode | $s[(k-1)/k]^{1/k}$ for k>1; boundary zero otherwise |
+| Hazard | Decreasing (k<1), constant (k=1), increasing (k>1) |
+| Tail | Nonnegative and unbounded |
+
+## Exploring the Distribution {-}
+
+Keep scale fixed and change shape across one. Notice that curves can differ substantially even though each has the same cumulative probability at the scale. Next hold shape fixed and increase scale: the distribution stretches in time. Do not infer hazard from the visual slope of the density; use the relationship explorer to compare hazards directly.
+
+```{r weibull-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("weibull", "shape")
+```
+
+
+The graph shows the density, while the time-dependent hazard is a different mathematical representation of the same law. Survival and the CDF connect the two.
+
+## From Shape to Probability {-}
+
+For scale 3 and shape 1.5, $P(T\leq3)=1-e^{-1}\approx0.6321$. Move the cutoff to the current scale and change the shape: that probability remains fixed. Other probabilities change because the distribution reallocates density around this characteristic duration. The upper-tail view represents survival; it can be more natural than the lower tail when the question concerns waiting beyond a time.
+
+```{r weibull-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("weibull", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For this continuous law, the probability of a single exact value is zero, so changing endpoint inclusion does not affect the result.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dweibull(3, shape=1.5, scale=3)  # density, not point probability
+pweibull(3, shape=1.5, scale=3)  # P(X <= cutoff)
+pweibull(3, shape=1.5, scale=3, lower.tail = FALSE)  # P(X > cutoff)
+qweibull(.90, shape=1.5, scale=3)  # 90th percentile
+set.seed(2026)
+y <- rweibull(200, shape=1.5, scale=3)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Simulate durations under increasing and decreasing hazard settings. Empirical samples reflect the entire density, not the hazard directly. Even when a histogram suggests many short times, the conditional rate at a particular elapsed time is a separate quantity. Compare larger samples and note the effect of rare long waits.
+
+```{r weibull-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("weibull", "sample")
+```
+
+
+An empirical histogram describes observed durations. Inferring a time-dependent hazard requires accounting for how much time observations remain at risk.
+
+## Relationships with Other Distributions {-}
+
+The relationship graph compares the Weibull hazard with an exponential hazard at the same scale. At $k=1$ the two are equal at every time; moving away from one changes the direction of hazard. A gamma distribution may also represent positive durations but is not generally a Weibull distribution. The choice should reflect which mathematical structure is scientifically interpretable and how well its predictions agree with the observed data.
+
+```{r weibull-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("weibull-exp", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+Unknown Weibull shape and scale are commonly estimated by maximum likelihood using numerical optimization. For complete independent observations, the log-likelihood sums the log-density terms. For right-censored observations, it must include log-survival at the censoring time. A useful descriptive diagnostic is whether a plot of $\log[-\log S(t)]$ against $\log t$ is approximately linear, because the theoretical slope equals $k$.
+
+```r
+fit <- optim(c(0, log(mean(y))), function(a) {
+  -sum(dweibull(y, shape = exp(a[1]), scale = exp(a[2]), log = TRUE))
+})
+if (fit$convergence == 0) setNames(exp(fit$par), c("shape", "scale"))
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+In behavioral data, a response may become more likely as a delay progresses, or less likely if the conditions that support it weaken. Weibull hazard permits either monotone pattern but not arbitrary nonmonotone or phase-specific patterns. Distinguish actual waiting from termination of an observation interval. Censoring, prompts, and changes in contingencies can affect the interpretation of fitted shape.
+
+## Check Your Understanding {-}
+
+1. Why is density different from hazard?
+2. What remains constant at t=s when k changes?
+3. What parameter recovers exponential waiting?
+4. Why is a fitted increasing hazard not by itself an explanation of a behavioral mechanism?
+
+## Looking Ahead {-}
+
+The next part moves from time-to-event models to families defined by bounded support or transformations of other variables.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

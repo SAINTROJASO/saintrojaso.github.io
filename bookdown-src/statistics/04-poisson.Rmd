@@ -1,0 +1,147 @@
+# (PART) Count Distributions {-}
+
+# Poisson Distribution {#poisson-distribution}
+
+## Understanding the Distribution {-}
+
+A count of events within an observation window differs from the count of successes in a fixed sequence of trials. In continuous time, there may be no prespecified number of opportunities, and the possible count can be any nonnegative integer. The Poisson distribution describes such unbounded counts and is specified by a single parameter representing the expected number of events.
+
+Its importance extends beyond the counting of events. It can be derived as a limit of the binomial distribution when individual events become rare but the number of opportunities increases so that the expected total remains fixed. This links count models based on discrete trials to models based on continuous exposure.
+
+## How the Distribution Arises {-}
+
+A homogeneous Poisson process is a mathematical model in which counts in disjoint intervals are independent, the event rate $\rho$ is constant over time, and the chance of multiple events within a sufficiently short interval is negligible relative to its length. The count in a window of duration $t$ then has a Poisson distribution with $\lambda=\rho t$. Counts can also be Poisson under some nonhomogeneous processes, with an integrated rate replacing $\rho t$.
+
+The assumption concerns the conditional process generating events, not just the shape of the histogram. A Poisson count alone does not establish that all interevent times in a real sequence are independent or exponential.
+
+## Parameters and Mathematical Structure {-}
+
+The parameter $\lambda\geq0$ is the expected count in the specified window, not automatically the rate per unit time. If the rate is two events per minute and the window lasts five minutes, the corresponding expected count is ten. For fixed exposure, both mean and variance equal $\lambda$; the standard deviation is $\sqrt\lambda$. The relative spread $1/\sqrt\lambda$ decreases as the expected count increases. At $\lambda=0$ the count is always zero.
+
+$$X\sim \operatorname{Poisson}(\lambda)$$
+
+The probability mass function (PMF) specifies the probability of an exact admissible outcome:
+
+$$P(X=x)=e^{-\lambda}\lambda^x/x!.$$
+
+The numerator $\lambda^x$ increases the relative weight of higher counts as the expected count increases. The factorial $x!$ counterbalances that growth; the normalizing term $e^{-\lambda}$ makes the masses sum to one, since $\sum_{x=0}^{\infty}\lambda^x/x!=e^\lambda$. In particular, $P(X=0)=e^{-\lambda}$. Successive masses satisfy $P(X=x+1)/P(X=x)=\lambda/(x+1)$ for positive $\lambda$.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Discrete |
+| Support | $0,1,2,\ldots$ |
+| Parameters | $\lambda\geq0$ (expected count per observation interval). |
+| Mean | $\lambda$ |
+| Variance | $\lambda$ |
+| Total probability | 1 |
+| CDF | `ppois()` |
+| Quantile | `qpois()` |
+| Shape | Right-skewed at low λ; more symmetric at large λ |
+| Mode | floor(λ), with two adjacent modes for positive integer λ |
+| Skewness | $1/\sqrt\lambda$ for λ>0 |
+| Mean–variance relation | Equal |
+| Tail | Unbounded on nonnegative integers |
+
+## Exploring the Distribution {-}
+
+Increase the expected count from 0.5 to 15. The center moves right, absolute variance grows, and the shape becomes less skewed. Unlike the normal distribution, dispersion cannot be altered independently of the mean. This restriction is scientifically informative because it gives a specific relationship against which observations can be compared.
+
+```{r poisson-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("poisson", "shape")
+```
+
+
+A single parameter fixes two population moments. This is a restriction of the family, not merely an empirical description; it gives us a way to examine the suitability of a Poisson law.
+
+## From Shape to Probability {-}
+
+For $\lambda=4$, the probability of no events in one observation window is $e^{-4}\approx0.0183$. Choose the exact-event view and move the cutoff to zero. Then switch to the upper tail to obtain the probability of one or more events. Since counts are integers, the upper-tail event $X>0$ includes every nonzero count. The CDF's steps correspond to the mass at each integer.
+
+```{r poisson-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("poisson", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For discrete outcomes, changing an endpoint from open to closed can change the probability.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dpois(5, lambda=4)  # probability mass
+ppois(5, lambda=4)  # P(X <= cutoff)
+ppois(5, lambda=4, lower.tail = FALSE)  # P(X > cutoff)
+qpois(.90, lambda=4)  # 90th percentile
+set.seed(2026)
+y <- rpois(200, lambda=4)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Simulate repeated windows of equal exposure. The empirical mean and variance will not usually be exactly equal even though the population model requires equality. Increasing the number of windows reduces sampling fluctuations. If a large, stable discrepancy remains in real data, consider whether the exposure, rate or dependence structure varies before replacing the model.
+
+```{r poisson-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("poisson", "sample")
+```
+
+
+A model with equal theoretical mean and variance can nevertheless yield unequal sample moments. The size and consistency of the discrepancy, not one sample alone, matter.
+
+## Relationships with Other Distributions {-}
+
+The binomial rare-event limit provides one route to the Poisson distribution; see Chapter \@ref(binomial-distribution). A second connection arises when a Poisson rate varies between observation windows. If the rate follows a gamma distribution, the marginal count is negative binomial. This produces a larger variance at the same expected count, as the graph shows. The next chapter develops this relationship. The interarrival times of a homogeneous Poisson process follow an exponential distribution, linking this count family to the following part on durations.
+
+```{r poisson-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("poisson-nb", "relationship")
+```
+
+
+The rare-event connection to the binomial can be seen by fixing the mean at four and increasing n. This changes the number and probability of individual opportunities without changing the expected count.
+
+```{r poisson-revised-rel2, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("binomial-poisson", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+For independent Poisson counts collected with equal exposure, the maximum-likelihood estimate of $\lambda$ is the sample mean. For different exposure times $t_i$ and a common rate, $\hat\rho=\sum_i x_i/\sum_i t_i$. Treating unequal windows as equal counts conflates event frequency with exposure.
+
+```r
+mean(y)
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+Behavioral response counts can be modeled as Poisson when a constant conditional rate and independent increments are credible. Reinforcement, extinction, clustering, session changes and response bursts may violate these assumptions. A larger variance than the mean can suggest extra-Poisson variability, but it can also reflect omitted condition or exposure effects. Record the observation duration and relevant conditions, and avoid interpreting an acceptable marginal count distribution as evidence for an independent event process.
+
+## Check Your Understanding {-}
+
+1. Why is λ not always a rate per unit time?
+2. What does the Poisson mean–variance relation imply?
+3. What assumptions connect event counts with exponential interarrival times?
+4. Why may unequal observation windows create apparent overdispersion?
+
+## Looking Ahead {-}
+
+The negative binomial distribution relaxes the Poisson family’s strict relationship between mean and variance.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>4 Bernoulli Distribution | Statistics Tutorial</title>
+  <meta name="description" content="4 Bernoulli Distribution | Statistics Tutorial" />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="4 Bernoulli Distribution | Statistics Tutorial" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="4 Bernoulli Distribution | Statistics Tutorial" />
+  
+  
+  
+
+<meta name="author" content="Santiago Rojas" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="standard-normal-distribution.html"/>
+<link rel="next" href="binomial-distribution.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Statistics Tutorial</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Probability Distributions for Scientific Modeling</a></li>
+<li class="part"><span><b>I Introduction</b></span></li>
+<li class="chapter" data-level="1" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html"><i class="fa fa-check"></i><b>1</b> Introduction to Probability Distributions</a>
+<ul>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#representing-variation-mathematically"><i class="fa fa-check"></i>Representing variation mathematically</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#a-map-of-probability-distributions"><i class="fa fa-check"></i>A map of probability distributions</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#random-variables-and-their-support"><i class="fa fa-check"></i>Random variables and their support</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#probability-mass-and-probability-density"><i class="fa fa-check"></i>Probability mass and probability density</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#cumulative-probability-and-quantiles"><i class="fa fa-check"></i>Cumulative probability and quantiles</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#parameters-and-statistical-measures"><i class="fa fa-check"></i>Parameters and statistical measures</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#from-a-probability-law-to-observations"><i class="fa fa-check"></i>From a probability law to observations</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#mathematical-constructions-and-scientific-assumptions"><i class="fa fa-check"></i>Mathematical constructions and scientific assumptions</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#a-consistent-language-for-working-in-r"><i class="fa fa-check"></i>A consistent language for working in R</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#check-your-understanding"><i class="fa fa-check"></i>Check your understanding</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#looking-ahead"><i class="fa fa-check"></i>Looking ahead</a></li>
+<li class="chapter" data-level="" data-path="introduction-to-probability-distributions.html"><a href="introduction-to-probability-distributions.html#further-reading"><i class="fa fa-check"></i>Further reading</a></li>
+</ul></li>
+<li class="part"><span><b>II Normal Distributions</b></span></li>
+<li class="chapter" data-level="2" data-path="normal-distribution.html"><a href="normal-distribution.html"><i class="fa fa-check"></i><b>2</b> Normal Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#understanding-the-distribution"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#how-the-distribution-arises"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#parameters-and-mathematical-structure"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#key-properties"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#exploring-the-distribution"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#from-shape-to-probability"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#working-with-the-distribution-in-r"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#from-a-theoretical-distribution-to-observations"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#relationships-with-other-distributions"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#connecting-the-distribution-to-data"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#when-the-model-is-appropriate-and-when-it-is-not"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#check-your-understanding-1"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#looking-ahead-1"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="normal-distribution.html"><a href="normal-distribution.html#further-reading-1"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html"><i class="fa fa-check"></i><b>3</b> Standard Normal Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#understanding-the-distribution-1"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#how-the-distribution-arises-1"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#parameters-and-mathematical-structure-1"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#key-properties-1"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#exploring-the-distribution-1"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#from-shape-to-probability-1"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#working-with-the-distribution-in-r-1"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#from-a-theoretical-distribution-to-observations-1"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#relationships-with-other-distributions-1"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#connecting-the-distribution-to-data-1"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-1"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#check-your-understanding-2"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#looking-ahead-2"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="standard-normal-distribution.html"><a href="standard-normal-distribution.html#further-reading-2"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="part"><span><b>III Binary and Trial-Based Distributions</b></span></li>
+<li class="chapter" data-level="4" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html"><i class="fa fa-check"></i><b>4</b> Bernoulli Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#understanding-the-distribution-2"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#how-the-distribution-arises-2"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#parameters-and-mathematical-structure-2"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#key-properties-2"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#exploring-the-distribution-2"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#from-shape-to-probability-2"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#working-with-the-distribution-in-r-2"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#from-a-theoretical-distribution-to-observations-2"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#relationships-with-other-distributions-2"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#connecting-the-distribution-to-data-2"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-2"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#check-your-understanding-3"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#looking-ahead-3"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="bernoulli-distribution.html"><a href="bernoulli-distribution.html#further-reading-3"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="binomial-distribution.html"><a href="binomial-distribution.html"><i class="fa fa-check"></i><b>5</b> Binomial Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#understanding-the-distribution-3"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#how-the-distribution-arises-3"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#parameters-and-mathematical-structure-3"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#key-properties-3"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#exploring-the-distribution-3"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#from-shape-to-probability-3"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#working-with-the-distribution-in-r-3"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#from-a-theoretical-distribution-to-observations-3"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#relationships-with-other-distributions-3"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#connecting-the-distribution-to-data-3"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-3"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#check-your-understanding-4"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#looking-ahead-4"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="binomial-distribution.html"><a href="binomial-distribution.html#further-reading-4"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="geometric-distribution.html"><a href="geometric-distribution.html"><i class="fa fa-check"></i><b>6</b> Geometric Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#understanding-the-distribution-4"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#how-the-distribution-arises-4"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#parameters-and-mathematical-structure-4"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#key-properties-4"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#exploring-the-distribution-4"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#from-shape-to-probability-4"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#working-with-the-distribution-in-r-4"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#from-a-theoretical-distribution-to-observations-4"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#relationships-with-other-distributions-4"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#connecting-the-distribution-to-data-4"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-4"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#check-your-understanding-5"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#looking-ahead-5"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="geometric-distribution.html"><a href="geometric-distribution.html#further-reading-5"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="part"><span><b>IV Count Distributions</b></span></li>
+<li class="chapter" data-level="7" data-path="poisson-distribution.html"><a href="poisson-distribution.html"><i class="fa fa-check"></i><b>7</b> Poisson Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#understanding-the-distribution-5"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#how-the-distribution-arises-5"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#parameters-and-mathematical-structure-5"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#key-properties-5"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#exploring-the-distribution-5"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#from-shape-to-probability-5"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#working-with-the-distribution-in-r-5"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#from-a-theoretical-distribution-to-observations-5"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#relationships-with-other-distributions-5"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#connecting-the-distribution-to-data-5"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-5"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#check-your-understanding-6"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#looking-ahead-6"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="poisson-distribution.html"><a href="poisson-distribution.html#further-reading-6"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html"><i class="fa fa-check"></i><b>8</b> Negative Binomial Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#understanding-the-distribution-6"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#how-the-distribution-arises-6"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#parameters-and-mathematical-structure-6"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#key-properties-6"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#exploring-the-distribution-6"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#from-shape-to-probability-6"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#working-with-the-distribution-in-r-6"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#from-a-theoretical-distribution-to-observations-6"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#relationships-with-other-distributions-6"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#connecting-the-distribution-to-data-6"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-6"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#check-your-understanding-7"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#looking-ahead-7"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="negative-binomial-distribution.html"><a href="negative-binomial-distribution.html#further-reading-7"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="part"><span><b>V Waiting-Time and Duration Distributions</b></span></li>
+<li class="chapter" data-level="9" data-path="exponential-distribution.html"><a href="exponential-distribution.html"><i class="fa fa-check"></i><b>9</b> Exponential Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#understanding-the-distribution-7"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#how-the-distribution-arises-7"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#parameters-and-mathematical-structure-7"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#key-properties-7"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#exploring-the-distribution-7"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#from-shape-to-probability-7"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#working-with-the-distribution-in-r-7"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#from-a-theoretical-distribution-to-observations-7"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#relationships-with-other-distributions-7"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#connecting-the-distribution-to-data-7"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-7"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#check-your-understanding-8"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#looking-ahead-8"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="exponential-distribution.html"><a href="exponential-distribution.html#further-reading-8"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="gamma-distribution.html"><a href="gamma-distribution.html"><i class="fa fa-check"></i><b>10</b> Gamma Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#understanding-the-distribution-8"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#how-the-distribution-arises-8"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#parameters-and-mathematical-structure-8"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#key-properties-8"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#exploring-the-distribution-8"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#from-shape-to-probability-8"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#working-with-the-distribution-in-r-8"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#from-a-theoretical-distribution-to-observations-8"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#relationships-with-other-distributions-8"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#connecting-the-distribution-to-data-8"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-8"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#check-your-understanding-9"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#looking-ahead-9"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="gamma-distribution.html"><a href="gamma-distribution.html#further-reading-9"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="weibull-distribution.html"><a href="weibull-distribution.html"><i class="fa fa-check"></i><b>11</b> Weibull Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#understanding-the-distribution-9"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#how-the-distribution-arises-9"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#parameters-and-mathematical-structure-9"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#key-properties-9"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#exploring-the-distribution-9"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#from-shape-to-probability-9"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#working-with-the-distribution-in-r-9"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#from-a-theoretical-distribution-to-observations-9"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#relationships-with-other-distributions-9"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#connecting-the-distribution-to-data-9"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-9"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#check-your-understanding-10"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#looking-ahead-10"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="weibull-distribution.html"><a href="weibull-distribution.html#further-reading-10"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="part"><span><b>VI Other Continuous Distributions</b></span></li>
+<li class="chapter" data-level="12" data-path="uniform-distribution.html"><a href="uniform-distribution.html"><i class="fa fa-check"></i><b>12</b> Uniform Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#understanding-the-distribution-10"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#how-the-distribution-arises-10"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#parameters-and-mathematical-structure-10"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#key-properties-10"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#exploring-the-distribution-10"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#from-shape-to-probability-10"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#working-with-the-distribution-in-r-10"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#from-a-theoretical-distribution-to-observations-10"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#relationships-with-other-distributions-10"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#connecting-the-distribution-to-data-10"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-10"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#check-your-understanding-11"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#looking-ahead-11"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="uniform-distribution.html"><a href="uniform-distribution.html#further-reading-11"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html"><i class="fa fa-check"></i><b>13</b> Lognormal Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#understanding-the-distribution-11"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#how-the-distribution-arises-11"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#parameters-and-mathematical-structure-11"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#key-properties-11"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#exploring-the-distribution-11"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#from-shape-to-probability-11"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#working-with-the-distribution-in-r-11"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#from-a-theoretical-distribution-to-observations-11"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#relationships-with-other-distributions-11"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#connecting-the-distribution-to-data-11"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-11"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#check-your-understanding-12"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#looking-ahead-12"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="lognormal-distribution.html"><a href="lognormal-distribution.html#further-reading-12"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="beta-distribution.html"><a href="beta-distribution.html"><i class="fa fa-check"></i><b>14</b> Beta Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#understanding-the-distribution-12"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#how-the-distribution-arises-12"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#parameters-and-mathematical-structure-12"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#key-properties-12"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#exploring-the-distribution-12"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#from-shape-to-probability-12"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#working-with-the-distribution-in-r-12"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#from-a-theoretical-distribution-to-observations-12"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#relationships-with-other-distributions-12"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#connecting-the-distribution-to-data-12"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-12"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#check-your-understanding-13"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#looking-ahead-13"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="beta-distribution.html"><a href="beta-distribution.html#further-reading-13"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="part"><span><b>VII Distributions for Statistical Inference</b></span></li>
+<li class="chapter" data-level="15" data-path="student-t-distribution.html"><a href="student-t-distribution.html"><i class="fa fa-check"></i><b>15</b> Student’s t Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#understanding-the-distribution-13"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#how-the-distribution-arises-13"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#parameters-and-mathematical-structure-13"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#key-properties-13"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#exploring-the-distribution-13"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#from-shape-to-probability-13"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#working-with-the-distribution-in-r-13"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#from-a-theoretical-distribution-to-observations-13"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#relationships-with-other-distributions-13"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#connecting-the-distribution-to-data-13"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-13"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#check-your-understanding-14"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#looking-ahead-14"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="student-t-distribution.html"><a href="student-t-distribution.html#further-reading-14"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html"><i class="fa fa-check"></i><b>16</b> Chi-Squared Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#understanding-the-distribution-14"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#how-the-distribution-arises-14"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#parameters-and-mathematical-structure-14"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#key-properties-14"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#exploring-the-distribution-14"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#from-shape-to-probability-14"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#working-with-the-distribution-in-r-14"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#from-a-theoretical-distribution-to-observations-14"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#relationships-with-other-distributions-14"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#connecting-the-distribution-to-data-14"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-14"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#check-your-understanding-15"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#looking-ahead-15"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="chi-squared-distribution.html"><a href="chi-squared-distribution.html#further-reading-15"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="chapter" data-level="17" data-path="f-distribution.html"><a href="f-distribution.html"><i class="fa fa-check"></i><b>17</b> F Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#understanding-the-distribution-15"><i class="fa fa-check"></i>Understanding the Distribution</a></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#how-the-distribution-arises-15"><i class="fa fa-check"></i>How the Distribution Arises</a></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#parameters-and-mathematical-structure-15"><i class="fa fa-check"></i>Parameters and Mathematical Structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#key-properties-15"><i class="fa fa-check"></i>Key Properties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#exploring-the-distribution-15"><i class="fa fa-check"></i>Exploring the Distribution</a></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#from-shape-to-probability-15"><i class="fa fa-check"></i>From Shape to Probability</a>
+<ul>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#working-with-the-distribution-in-r-15"><i class="fa fa-check"></i>Working with the Distribution in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#from-a-theoretical-distribution-to-observations-15"><i class="fa fa-check"></i>From a Theoretical Distribution to Observations</a></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#relationships-with-other-distributions-15"><i class="fa fa-check"></i>Relationships with Other Distributions</a></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#connecting-the-distribution-to-data-15"><i class="fa fa-check"></i>Connecting the Distribution to Data</a>
+<ul>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-15"><i class="fa fa-check"></i>When the Model Is Appropriate — and When It Is Not</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#check-your-understanding-16"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#looking-ahead-16"><i class="fa fa-check"></i>Looking Ahead</a></li>
+<li class="chapter" data-level="" data-path="f-distribution.html"><a href="f-distribution.html#further-reading-16"><i class="fa fa-check"></i>Further Reading</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="/tutorials/">Back to all tutorials</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Statistics Tutorial</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="bernoulli-distribution" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">4</span> Bernoulli Distribution<a href="bernoulli-distribution.html#bernoulli-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="understanding-the-distribution-2" class="section level2 unnumbered hasAnchor">
+<h2>Understanding the Distribution<a href="bernoulli-distribution.html#understanding-the-distribution-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Not all variability is expressed through differences in magnitude. Some measurements distinguish between the occurrence and nonoccurrence of a defined event, so the set of possible values contains only two elements. Coding the occurrence as 1 and nonoccurrence as 0 produces a binary random variable. The Bernoulli distribution is the simplest probability model for such a variable.</p>
+<p>Unlike the normal distribution, its probability is concentrated in two points, rather than spread across a continuum. Its shape and variability are completely determined by one parameter: the probability of the outcome coded as 1. The complementary outcome must receive the remaining probability. This makes the Bernoulli distribution the fundamental building block of several discrete distributions.</p>
+</div>
+<div id="how-the-distribution-arises-2" class="section level2 unnumbered hasAnchor">
+<h2>How the Distribution Arises<a href="bernoulli-distribution.html#how-the-distribution-arises-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A Bernoulli variable represents one defined opportunity with two mutually exclusive and exhaustive outcomes. The term success simply labels the outcome coded as 1; it need not be desirable. A single Bernoulli variable does not require an assumption about independence from other variables. Independence becomes relevant only when we construct a joint model for a sequence of such observations.</p>
+<p>A sequence may have a different success probability at each opportunity. Each outcome can still be Bernoulli conditional on its own probability, even though the sequence does not satisfy the assumptions of a binomial count with a common probability.</p>
+</div>
+<div id="parameters-and-mathematical-structure-2" class="section level2 unnumbered hasAnchor">
+<h2>Parameters and Mathematical Structure<a href="bernoulli-distribution.html#parameters-and-mathematical-structure-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The parameter <span class="math inline">\(p=P(X=1)\)</span> lies between 0 and 1 inclusive. Since <span class="math inline">\(P(X=0)=1-p\)</span>, there is only one free probability. The expectation equals <span class="math inline">\(p\)</span>, because the outcome 0 contributes zero to the probability-weighted mean and the outcome 1 contributes <span class="math inline">\(p\)</span>. The variance equals <span class="math inline">\(p(1-p)\)</span>. It is largest at <span class="math inline">\(p=0.5\)</span> and becomes zero at either deterministic endpoint.</p>
+<p><span class="math display">\[X\sim \operatorname{Bernoulli}(p)\]</span></p>
+<p>The probability mass function (PMF) specifies the probability of an exact admissible outcome:</p>
+<p><span class="math display">\[P(X=x)=p^x(1-p)^{1-x}.\]</span></p>
+<p>In <span class="math inline">\(p^x(1-p)^{1-x}\)</span>, the exponent <span class="math inline">\(x\)</span> is either 0 or 1. If <span class="math inline">\(x=1\)</span>, the second factor equals 1 and the first is <span class="math inline">\(p\)</span>. If <span class="math inline">\(x=0\)</span>, the first factor equals 1 and the second is <span class="math inline">\(1-p\)</span>. At the endpoints <span class="math inline">\(p=0\)</span> and <span class="math inline">\(p=1\)</span>, interpret the formula using these two probabilities directly. Thus the compact formula expresses both possible masses without requiring two separate equations. Their sum is one.</p>
+<div id="key-properties-2" class="section level3 unnumbered hasAnchor">
+<h3>Key Properties<a href="bernoulli-distribution.html#key-properties-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Property</th>
+<th align="left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Type</td>
+<td align="left">Discrete</td>
+</tr>
+<tr class="even">
+<td align="left">Support</td>
+<td align="left"><span class="math inline">\(\{0,1\}\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left">Parameters</td>
+<td align="left"><span class="math inline">\(0\leq p\leq1\)</span> (success probability).</td>
+</tr>
+<tr class="even">
+<td align="left">Mean</td>
+<td align="left"><span class="math inline">\(p\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left">Variance</td>
+<td align="left"><span class="math inline">\(p(1-p)\)</span></td>
+</tr>
+<tr class="even">
+<td align="left">Total probability</td>
+<td align="left">1</td>
+</tr>
+<tr class="odd">
+<td align="left">CDF</td>
+<td align="left"><code>pbinom()</code></td>
+</tr>
+<tr class="even">
+<td align="left">Quantile</td>
+<td align="left"><code>qbinom()</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Shape</td>
+<td align="left">Two possible masses; degenerate at p=0 or 1</td>
+</tr>
+<tr class="even">
+<td align="left">Mode</td>
+<td align="left">0 for p&lt;0.5; 1 for p&gt;0.5; both at p=0.5</td>
+</tr>
+<tr class="odd">
+<td align="left">Symmetry</td>
+<td align="left">At p=0.5</td>
+</tr>
+<tr class="even">
+<td align="left">Maximum variance</td>
+<td align="left">0.25 at p=0.5</td>
+</tr>
+<tr class="odd">
+<td align="left">Tails</td>
+<td align="left">None outside {0,1}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="exploring-the-distribution-2" class="section level2 unnumbered hasAnchor">
+<h2>Exploring the Distribution<a href="bernoulli-distribution.html#exploring-the-distribution-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Move <span class="math inline">\(p\)</span> toward 0.5 and then toward 0.95. The probability of outcome 1 increases throughout, but the variance first increases and then decreases. This illustrates a property absent from the two-parameter normal family: the center and spread cannot vary independently. The gray reference remains at <span class="math inline">\(p=0.5\)</span>. At either theoretical endpoint (not included in the slider), all mass would occupy a single value.</p>
+<iframe title="bernoulli shape interactive visualization" sandbox="allow-scripts" loading="lazy" style="width:100%;height:650px;border:0;display:block;" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;style&gt;
+:root{color-scheme:light dark;--bg:#fff;--ink:#233243;--muted:#536578;--line:#d9e2eb;--blue:#306b9f;--teal:#078676;--panel:#f3f7fb;--orange:#b66b16} @media(prefers-color-scheme:dark){:root{--bg:#17212c;--ink:#e2eaf3;--muted:#b8c7d6;--line:#3c5062;--blue:#77b8f4;--teal:#58cbb5;--panel:#243545;--orange:#f3b366}} *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}.wrap{padding:16px;border:1px solid var(--line);border-radius:12px;min-height:100vh}h3{font-size:17px;margin:0 0 4px}p{margin:5px 0 12px}.muted,small{color:var(--muted)}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;margin:12px 0}.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}.ctl input[type=range]{width:100%;accent-color:var(--blue)}button,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:5px;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stat{flex:1;min-width:120px;background:var(--panel);padding:9px 11px;border-radius:6px}.stat strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}.stat small{display:block}.graph{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:4px 0}.key{display:inline-block;width:16px;height:4px;vertical-align:middle;margin-right:5px;background:var(--blue)}.alt{background:var(--teal)}.ref{background:var(--muted)}.status{font-size:13px;color:var(--muted);min-height:20px}.mapdetails{border-left:3px solid var(--blue);padding:6px 10px;margin-top:10px}.mapdetails p{margin:4px 0}.node{cursor:pointer}.node:focus{outline:none}.node:focus rect{stroke-width:3}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px} @media(max-width:450px){.wrap{padding:10px}.controls{grid-template-columns:1fr}.stat{min-width:95px}.stat strong{font-size:16px}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;wrap&quot; id=&quot;app&quot;&gt;&lt;/main&gt;&lt;script type=&quot;application/json&quot; id=&quot;labdata&quot;&gt;{&quot;id&quot;:&quot;bernoulli&quot;,&quot;title&quot;:&quot;Bernoulli&quot;,&quot;discrete&quot;:true,&quot;params&quot;:[{&quot;label&quot;:&quot;Probability p&quot;,&quot;values&quot;:[0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95],&quot;default&quot;:0.5}],&quot;x&quot;:[0.0,1.0],&quot;states&quot;:[{&quot;p&quot;:[0.05],&quot;y&quot;:[0.95,0.05],&quot;c&quot;:[0.95,1.0],&quot;mean&quot;:&quot;0.05&quot;,&quot;variance&quot;:&quot;0.0475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.1],&quot;y&quot;:[0.9,0.1],&quot;c&quot;:[0.9,1.0],&quot;mean&quot;:&quot;0.1&quot;,&quot;variance&quot;:&quot;0.09&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.15],&quot;y&quot;:[0.85,0.15],&quot;c&quot;:[0.85,1.0],&quot;mean&quot;:&quot;0.15&quot;,&quot;variance&quot;:&quot;0.1275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.2],&quot;y&quot;:[0.8,0.2],&quot;c&quot;:[0.8,1.0],&quot;mean&quot;:&quot;0.2&quot;,&quot;variance&quot;:&quot;0.16&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.25],&quot;y&quot;:[0.75,0.25],&quot;c&quot;:[0.75,1.0],&quot;mean&quot;:&quot;0.25&quot;,&quot;variance&quot;:&quot;0.1875&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.3],&quot;y&quot;:[0.7,0.3],&quot;c&quot;:[0.7,1.0],&quot;mean&quot;:&quot;0.3&quot;,&quot;variance&quot;:&quot;0.21&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.35],&quot;y&quot;:[0.65,0.35],&quot;c&quot;:[0.65,1.0],&quot;mean&quot;:&quot;0.35&quot;,&quot;variance&quot;:&quot;0.2275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.4],&quot;y&quot;:[0.6,0.4],&quot;c&quot;:[0.6,1.0],&quot;mean&quot;:&quot;0.4&quot;,&quot;variance&quot;:&quot;0.24&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.45],&quot;y&quot;:[0.55,0.45],&quot;c&quot;:[0.55,1.0],&quot;mean&quot;:&quot;0.45&quot;,&quot;variance&quot;:&quot;0.2475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.5],&quot;y&quot;:[0.5,0.5],&quot;c&quot;:[0.5,1.0],&quot;mean&quot;:&quot;0.5&quot;,&quot;variance&quot;:&quot;0.25&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.55],&quot;y&quot;:[0.45,0.55],&quot;c&quot;:[0.45,1.0],&quot;mean&quot;:&quot;0.55&quot;,&quot;variance&quot;:&quot;0.2475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.6],&quot;y&quot;:[0.4,0.6],&quot;c&quot;:[0.4,1.0],&quot;mean&quot;:&quot;0.6&quot;,&quot;variance&quot;:&quot;0.24&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.65],&quot;y&quot;:[0.35,0.65],&quot;c&quot;:[0.35,1.0],&quot;mean&quot;:&quot;0.65&quot;,&quot;variance&quot;:&quot;0.2275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.7],&quot;y&quot;:[0.3,0.7],&quot;c&quot;:[0.3,1.0],&quot;mean&quot;:&quot;0.7&quot;,&quot;variance&quot;:&quot;0.21&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.75],&quot;y&quot;:[0.25,0.75],&quot;c&quot;:[0.25,1.0],&quot;mean&quot;:&quot;0.75&quot;,&quot;variance&quot;:&quot;0.1875&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.8],&quot;y&quot;:[0.2,0.8],&quot;c&quot;:[0.2,1.0],&quot;mean&quot;:&quot;0.8&quot;,&quot;variance&quot;:&quot;0.16&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.85],&quot;y&quot;:[0.15,0.85],&quot;c&quot;:[0.15,1.0],&quot;mean&quot;:&quot;0.85&quot;,&quot;variance&quot;:&quot;0.1275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.9],&quot;y&quot;:[0.1,0.9],&quot;c&quot;:[0.1,1.0],&quot;mean&quot;:&quot;0.9&quot;,&quot;variance&quot;:&quot;0.09&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.95],&quot;y&quot;:[0.05,0.95],&quot;c&quot;:[0.05,1.0],&quot;mean&quot;:&quot;0.95&quot;,&quot;variance&quot;:&quot;0.0475&quot;,&quot;mass&quot;:1.0}],&quot;cutoff&quot;:0}&lt;/script&gt;&lt;script&gt;
+&#39;use strict&#39;;
+const D=JSON.parse(document.getElementById(&#39;labdata&#39;).textContent), mode=&#39;shape&#39;, A=document.getElementById(&#39;app&#39;);
+const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;&#39;]/g,c=&gt;({&#39;&amp;&#39;:&#39;&amp;amp;&#39;,&#39;&lt;&#39;:&#39;&amp;lt;&#39;,&#39;&gt;&#39;:&#39;&amp;gt;&#39;,&#39;&quot;&#39;:&#39;&amp;quot;&#39;,&quot;&#39;&quot;:&#39;&amp;#39;&#39;}[c]));
+const fmt=x=&gt;typeof x===&#39;number&#39;?(Math.abs(x)&gt;0&amp;&amp;Math.abs(x)&lt;.0001?x.toExponential(2):Number(x.toPrecision(4)).toString()):x;
+const pct=x=&gt;(100*x).toFixed(2)+&#39;%&#39;; const sum=a=&gt;a.reduce((s,x)=&gt;s+x,0);
+const slider=(id,label,vals,idx)=&gt;`&lt;div class=&quot;ctl&quot;&gt;&lt;label for=&quot;${id}&quot;&gt;${esc(label)} &lt;output id=&quot;${id}out&quot;&gt;${esc(fmt(vals[idx]))}&lt;/output&gt;&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;${id}&quot; min=&quot;0&quot; max=&quot;${vals.length-1}&quot; value=&quot;${idx}&quot; step=&quot;1&quot; aria-label=&quot;${esc(label)}&quot;&gt;&lt;/div&gt;`;
+const ctrl=(id,vals,cb)=&gt;{let e=document.getElementById(id);e.addEventListener(&#39;input&#39;,()=&gt;{document.getElementById(id+&#39;out&#39;).textContent=fmt(vals[+e.value]);cb(+e.value)});};
+const stats=items=&gt;items.map(([k,v])=&gt;`&lt;div class=&quot;stat&quot;&gt;&lt;small&gt;${esc(k)}&lt;/small&gt;&lt;strong&gt;${esc(v)}&lt;/strong&gt;&lt;/div&gt;`).join(&#39;&#39;);
+function graph(x, series, opt={}){
+ const W=640,H=285,L=63,R=19,T=15,B=49,pw=W-L-R,ph=H-T-B;
+ let lo=x[0],hi=x[x.length-1]; if(opt.discrete){lo-=.5;hi+=.5;} const px=v=&gt;L+(v-lo)/(hi-lo)*pw;
+ let yMax=opt.yMax||Math.max(.0001,...series.flatMap(s=&gt;s.y.filter(v=&gt;v!==null&amp;&amp;Number.isFinite(v))))*1.13;const py=v=&gt;H-B-ph*Math.max(0,Math.min(yMax,v))/yMax;
+ let parts=[`&lt;svg class=&quot;graph&quot; viewBox=&quot;0 0 ${W} ${H}&quot; role=&quot;img&quot; aria-label=&quot;${esc(opt.title||&#39;Interactive distribution plot&#39;)}&quot;&gt;&lt;title&gt;${esc(opt.title||&#39;Interactive distribution plot&#39;)}&lt;/title&gt;`];
+ for(let i=0;i&lt;=4;i++){let v=i*yMax/4,y=py(v);parts.push(`&lt;path d=&quot;M${L} ${y}H${W-R}&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;1&quot;/&gt;&lt;text x=&quot;${L-8}&quot; y=&quot;${y+4}&quot; text-anchor=&quot;end&quot; fill=&quot;var(--muted)&quot; font-size=&quot;11&quot;&gt;${fmt(v)}&lt;/text&gt;`);}
+ let ticks=opt.discrete&amp;&amp;x.length&lt;10?x:Array.from({length:6},(_,i)=&gt;opt.discrete?Math.round(x[0]+(x.at(-1)-x[0])*i/5):x[0]+(x.at(-1)-x[0])*i/5);for(let v of [...new Set(ticks)])parts.push(`&lt;text x=&quot;${px(v)}&quot; y=&quot;${H-B+19}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--muted)&quot; font-size=&quot;11&quot;&gt;${fmt(v)}&lt;/text&gt;`);
+ const pathFor=(y,step)=&gt;{let p=&#39;&#39;,prev=false,prevY;for(let i=0;i&lt;x.length;i++){let v=y[i];if(v===null||!Number.isFinite(v)){prev=false;continue;}let a=px(x[i]),b=py(v);p+=prev?(step?`H${a}V${b}`:`L${a} ${b}`):`M${a} ${b}`;prev=true;prevY=b;}return p;};
+ if(opt.shade&amp;&amp;!opt.discrete){let inds=x.map((v,i)=&gt;opt.shade(v,i)?i:-1).filter(i=&gt;i&gt;=0);if(inds.length&gt;1){let y=series[0].y;let p=`M${px(x[inds[0]])} ${py(0)}`;for(let i of inds)p+=`L${px(x[i])} ${py(y[i]??yMax)}`;p+=`L${px(x[inds.at(-1)])} ${py(0)}Z`;parts.push(`&lt;path d=&quot;${p}&quot; fill=&quot;var(--blue)&quot; opacity=&quot;.24&quot;/&gt;`);}}
+ for(let [j,s] of series.entries()){
+  const col=s.color||&#39;var(--blue)&#39;;if(opt.discrete&amp;&amp;s.bars!==false&amp;&amp;!opt.step){let w=pw/(x.length)*.78/(series.length&gt;1?2:1);for(let i=0;i&lt;x.length;i++){let v=s.y[i];if(v===null||v&lt;=0)continue;let a=px(x[i])-w/2+(series.length&gt;1?(j===0?-w/2:w/2):0);let fill=opt.shade&amp;&amp;!opt.shade(x[i],i)?&#39;.25&#39;:&#39;.85&#39;;parts.push(`&lt;rect x=&quot;${a}&quot; y=&quot;${py(v)}&quot; width=&quot;${w}&quot; height=&quot;${py(0)-py(v)}&quot; fill=&quot;${col}&quot; opacity=&quot;${fill}&quot;&gt;&lt;title&gt;x=${fmt(x[i])}, ${fmt(v)}&lt;/title&gt;&lt;/rect&gt;`);}}
+  else if(s.hist){for(let i=0;i&lt;s.hist.length;i++){let [a,b,v]=s.hist[i];parts.push(`&lt;rect x=&quot;${px(a)}&quot; y=&quot;${py(v)}&quot; width=&quot;${Math.max(0,px(b)-px(a)-.7)}&quot; height=&quot;${py(0)-py(v)}&quot; fill=&quot;${col}&quot; opacity=&quot;.38&quot;&gt;&lt;title&gt;${fmt(a)}–${fmt(b)}: ${fmt(v)}&lt;/title&gt;&lt;/rect&gt;`);}}
+  else parts.push(`&lt;path d=&quot;${pathFor(s.y,opt.step)}&quot; stroke=&quot;${col}&quot; stroke-width=&quot;${s.dash?1.8:2.7}&quot; ${s.dash?&#39;stroke-dasharray=&quot;6 4&quot;&#39;:&#39;&#39;} fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;`);
+ }
+ if(opt.mark!==undefined){let a=px(opt.mark);if(a&gt;=L&amp;&amp;a&lt;=W-R)parts.push(`&lt;path d=&quot;M${a} ${T}V${H-B}&quot; stroke=&quot;var(--orange)&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;4 4&quot;/&gt;`);}
+ parts.push(`&lt;path d=&quot;M${L} ${T}V${H-B}H${W-R}&quot; stroke=&quot;var(--muted)&quot; fill=&quot;none&quot;/&gt;&lt;text x=&quot;${L+pw/2}&quot; y=&quot;${H-5}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot;&gt;${esc(opt.xlabel||&#39;Possible value (x)&#39;)}&lt;/text&gt;&lt;text x=&quot;15&quot; y=&quot;${T+ph/2}&quot; transform=&quot;rotate(-90 15 ${T+ph/2})&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot;&gt;${esc(opt.ylabel||(opt.discrete?&#39;Probability mass&#39;:&#39;Probability density&#39;))}&lt;/text&gt;&lt;/svg&gt;`);return parts.join(&#39;&#39;);
+}
+function rng(seed){let a=seed&gt;&gt;&gt;0;return ()=&gt;{a=(1664525*a+1013904223)&gt;&gt;&gt;0;return(a+.5)/4294967296;};}
+function sampler(id,p,r){const N=()=&gt;Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());const E=()=&gt;-Math.log(r());const G=a=&gt;{if(a&lt;1)return G(a+1)*Math.pow(r(),1/a);let d=a-1/3,c=1/Math.sqrt(9*d);while(true){let z=N(),v=1+c*z;if(v&lt;=0)continue;v=v*v*v;let u=r();if(u&lt;1-.0331*z**4||Math.log(u)&lt;.5*z*z+d*(1-v+Math.log(v)))return d*v;}};const Pois=m=&gt;{let k=0,s=0;while((s+=E())&lt;=m)k++;return k;};switch(id){case&#39;normal&#39;:return p[0]+p[1]*N();case&#39;standard-normal&#39;:return N();case&#39;bernoulli&#39;:return +(r()&lt;p[0]);case&#39;binomial&#39;:return sum(Array.from({length:p[0]},()=&gt;+(r()&lt;p[1])));case&#39;geometric&#39;:return Math.floor(Math.log(r())/Math.log(1-p[0]));case&#39;poisson&#39;:return Pois(p[0]);case&#39;negative-binomial&#39;:return Pois(G(p[1])*p[0]/p[1]);case&#39;exponential&#39;:return E()/p[0];case&#39;gamma&#39;:return G(p[0])/p[1];case&#39;weibull&#39;:return p[1]*E()**(1/p[0]);case&#39;uniform&#39;:return p[0]+r()*(p[1]-p[0]);case&#39;lognormal&#39;:return Math.exp(p[0]+p[1]*N());case&#39;beta&#39;:{let a=G(p[0]),b=G(p[1]);return a/(a+b);}case&#39;student-t&#39;:return N()/Math.sqrt(2*G(p[0]/2)/p[0]);case&#39;chi-squared&#39;:return 2*G(p[0]/2);case&#39;f&#39;:return (2*G(p[0]/2)/p[0])/(2*G(p[1]/2)/p[1]);default:throw Error(id);}}
+function distribution(){let idx=D.params.map(p=&gt;p.values.indexOf(p.default)),base=idx.slice(), x=D.x, discrete=D.discrete;let state=()=&gt;D.states.find(s=&gt;s.p.every((v,i)=&gt;v===D.params[i].values[idx[i]]));const baseState=state();let cut=x.findIndex(v=&gt;v&gt;=D.cutoff),lower=Math.max(0,cut-Math.ceil(x.length/6)),probType=&#39;lower&#39;,view=&#39;density&#39;,n=100,seed=12345;let labels={shape:&#39;Explore the parameters&#39;,prob:&#39;Explore probabilities and the CDF&#39;,sample:&#39;From distribution to observed data&#39;};
+ A.innerHTML=`&lt;h3&gt;${esc(D.title)} · ${labels[mode]}&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;${mode===&#39;shape&#39;?&#39;Change one parameter at a time. The gray reference preserves the starting distribution.&#39;:mode===&#39;prob&#39;?&#39;Change the cutoff or interval. Switch between the mass/density and cumulative views.&#39;:&#39;Generate independent random observations; compare empirical frequencies with the theoretical model.&#39;}&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;${D.params.map((p,i)=&gt;slider(&#39;p&#39;+i,p.label,p.values,idx[i])).join(&#39;&#39;)||&#39;&lt;small&gt;Reference distribution: μ = 0, σ = 1 (fixed).&lt;/small&gt;&#39;}&lt;/div&gt;&lt;div id=&quot;extra&quot;&gt;&lt;/div&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;&lt;div class=&quot;stats&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div class=&quot;status&quot; id=&quot;note&quot;&gt;&lt;/div&gt;&lt;div class=&quot;toolbar&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;Reset&lt;/button&gt;${mode===&#39;sample&#39;?&#39;&lt;button type=&quot;button&quot; id=&quot;new&quot;&gt;Generate new sample&lt;/button&gt;&#39;:&#39;&#39;}&lt;/div&gt;`;
+ if(mode===&#39;prob&#39;){document.getElementById(&#39;extra&#39;).innerHTML=`&lt;div class=&quot;toolbar&quot;&gt;&lt;label for=&quot;probtype&quot;&gt;Event:&lt;/label&gt;&lt;select id=&quot;probtype&quot;&gt;&lt;option value=&quot;lower&quot;&gt;X ≤ b&lt;/option&gt;&lt;option value=&quot;upper&quot;&gt;X &gt; b&lt;/option&gt;&lt;option value=&quot;interval&quot;&gt;a &amp;lt; X ≤ b&lt;/option&gt;&lt;option value=&quot;exact&quot;&gt;X = b&lt;/option&gt;&lt;/select&gt;&lt;label for=&quot;view&quot;&gt;View:&lt;/label&gt;&lt;select id=&quot;view&quot;&gt;&lt;option value=&quot;density&quot;&gt;${discrete?&#39;Mass&#39;:&#39;Density&#39;}&lt;/option&gt;&lt;option value=&quot;cdf&quot;&gt;CDF&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;controls&quot;&gt;&lt;div id=&quot;lowerwrap&quot; hidden&gt;${slider(&#39;lower&#39;,&#39;Lower cutoff a&#39;,x,lower)}&lt;/div&gt;${slider(&#39;cut&#39;,&#39;Cutoff b&#39;,x,cut)}&lt;/div&gt;`;ctrl(&#39;cut&#39;,x,i=&gt;{cut=i;if(lower&gt;cut){lower=cut;document.getElementById(&#39;lower&#39;).value=lower;document.getElementById(&#39;lowerout&#39;).textContent=fmt(x[lower]);}render();});ctrl(&#39;lower&#39;,x,i=&gt;{lower=Math.min(i,cut);document.getElementById(&#39;lower&#39;).value=lower;document.getElementById(&#39;lowerout&#39;).textContent=fmt(x[lower]);render();});document.getElementById(&#39;probtype&#39;).onchange=e=&gt;{probType=e.target.value;document.getElementById(&#39;lowerwrap&#39;).hidden=probType!==&#39;interval&#39;;render();};document.getElementById(&#39;view&#39;).onchange=e=&gt;{view=e.target.value;render();};}
+ if(mode===&#39;sample&#39;){let ns=[10,25,50,100,250,500,1000,2500];document.getElementById(&#39;extra&#39;).innerHTML=`&lt;div class=&quot;controls&quot;&gt;${slider(&#39;n&#39;,&#39;Sample size&#39;,ns,3)}&lt;/div&gt;`;ctrl(&#39;n&#39;,ns,i=&gt;{n=ns[i];render();});document.getElementById(&#39;new&#39;).onclick=()=&gt;{seed=(seed+9973)&gt;&gt;&gt;0;render();};}
+ D.params.forEach((p,i)=&gt;ctrl(&#39;p&#39;+i,p.values,j=&gt;{idx[i]=j;render();}));
+ function render(){let s=state(), chart=document.getElementById(&#39;chart&#39;), out=document.getElementById(&#39;stats&#39;), note=document.getElementById(&#39;note&#39;),leg=document.getElementById(&#39;legend&#39;);let tail=s.mass&lt;.9999?` Displayed range contains ${pct(s.mass)} of the model probability; tails outside it are not discarded from calculations.`:&#39;&#39;;let singular=s.y.some(v=&gt;v===null)?&#39; Infinite endpoint density is not drawn; the density can be unbounded while total area remains 1.&#39;:&#39;&#39;;
+  if(mode===&#39;shape&#39;){chart.innerHTML=graph(x,[{y:s.y},{y:baseState.y,color:&#39;var(--muted)&#39;,dash:true,bars:discrete}],{discrete,title:D.title+&#39; parameter exploration&#39;});out.innerHTML=stats([[&#39;Mean&#39;,s.mean],[&#39;Variance&#39;,s.variance],[&#39;Probability in view&#39;,pct(s.mass)]]);leg.innerHTML=&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Current distribution&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key ref&quot;&gt;&lt;/i&gt;Reference&lt;/span&gt;&#39;;note.textContent=&#39;Vertical scale adjusts to the curve; compare the numerical variance as well as width.&#39;+tail+singular;}
+  else if(mode===&#39;prob&#39;){let b=x[cut],a=x[lower],cb=s.c[cut],ca=s.c[lower],p=probType===&#39;lower&#39;?cb:probType===&#39;upper&#39;?1-cb:probType===&#39;interval&#39;?cb-ca:discrete?s.y[cut]:0;let ev=probType===&#39;lower&#39;?`X ≤ ${fmt(b)}`:probType===&#39;upper&#39;?`X &gt; ${fmt(b)}`:probType===&#39;interval&#39;?`${fmt(a)} &lt; X ≤ ${fmt(b)}`:`X = ${fmt(b)}`;let shade=(v,i)=&gt;probType===&#39;lower&#39;?i&lt;=cut:probType===&#39;upper&#39;?discrete?i&gt;cut:i&gt;=cut:probType===&#39;interval&#39;? (discrete?i&gt;lower:i&gt;=lower)&amp;&amp;i&lt;=cut:discrete&amp;&amp;i===cut;chart.innerHTML=view===&#39;cdf&#39;?graph(x,[{y:s.c}],{discrete,step:discrete,yMax:1,mark:b,ylabel:&#39;Cumulative probability&#39;,title:&#39;Cumulative distribution function&#39;}):graph(x,[{y:s.y}],{discrete,shade,mark:b,title:&#39;Selected probability event&#39;});out.innerHTML=stats([[`P(${ev})`,pct(p)],[&#39;F(b)&#39;,fmt(cb)],[&#39;F(a)&#39;,probType===&#39;interval&#39;?fmt(ca):&#39;—&#39;]]);leg.innerHTML=view===&#39;cdf&#39;?&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;F(x)&lt;/span&gt;&#39;:&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Selected event (shaded)&lt;/span&gt;&#39;;note.textContent=(view===&#39;cdf&#39;?&#39;CDF gives P(X ≤ x), including probability left of the displayed range.&#39;:discrete?&#39;Probability is the sum of selected bars.&#39;:&#39;Probability is area, not curve height; an exact continuous value has probability zero.&#39;)+tail+singular;}
+  else{let r=rng(seed),v=Array.from({length:n},()=&gt;sampler(D.id,s.p,r)),m=sum(v)/n,sv=sum(v.map(a=&gt;(a-m)**2))/(n-1),lo=x[0],hi=x.at(-1),outside=v.filter(a=&gt;a&lt;lo||a&gt;hi).length;let ser, ymax;if(discrete){let f=x.map(k=&gt;v.filter(a=&gt;a===k).length/n);ser=[{y:f,color:&#39;var(--teal)&#39;},{y:s.y,color:&#39;var(--blue)&#39;}];}else{let bins=24,w=(hi-lo)/bins,h=Array.from({length:bins},(_,i)=&gt;{let a=lo+i*w,b=a+w;return[a,b,v.filter(z=&gt;z&gt;=a&amp;&amp;(i===bins-1?z&lt;=b:z&lt;b)).length/(n*w)];});ser=[{y:h.map(a=&gt;a[2]),hist:h,color:&#39;var(--teal)&#39;},{y:s.y,color:&#39;var(--blue)&#39;}];}chart.innerHTML=graph(x,ser,{discrete,title:&#39;Empirical sample and theoretical model&#39;});out.innerHTML=stats([[&#39;Sample mean&#39;,fmt(m)],[&#39;Sample variance&#39;,fmt(sv)],[&#39;Model mean / variance&#39;,`${s.mean} / ${s.variance}`],[&#39;Outside view&#39;,`${outside} / ${n}`]]);leg.innerHTML=&#39;&lt;span&gt;&lt;i class=&quot;key alt&quot;&gt;&lt;/i&gt;Empirical sample&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Theoretical model&lt;/span&gt;&#39;;note.textContent=&#39;Sample frequencies/densities use all n observations as denominator. Increasing n usually improves agreement, not necessarily monotonically. All observations are simulated.&#39;+singular;}
+ }
+ document.getElementById(&#39;reset&#39;).onclick=()=&gt;{idx=base.slice();D.params.forEach((p,i)=&gt;{document.getElementById(&#39;p&#39;+i).value=idx[i];document.getElementById(&#39;p&#39;+i+&#39;out&#39;).textContent=fmt(p.values[idx[i]]);});if(mode===&#39;sample&#39;){seed=12345;n=100;document.getElementById(&#39;n&#39;).value=3;document.getElementById(&#39;nout&#39;).textContent=&#39;100&#39;;}if(mode===&#39;prob&#39;){cut=x.findIndex(v=&gt;v&gt;=D.cutoff);lower=Math.max(0,cut-Math.ceil(x.length/6));for(let [id,i] of [[&#39;cut&#39;,cut],[&#39;lower&#39;,lower]]){document.getElementById(id).value=i;document.getElementById(id+&#39;out&#39;).textContent=fmt(x[i]);}probType=&#39;lower&#39;;view=&#39;density&#39;;document.getElementById(&#39;probtype&#39;).value=&#39;lower&#39;;document.getElementById(&#39;view&#39;).value=&#39;density&#39;;document.getElementById(&#39;lowerwrap&#39;).hidden=true;}render();};render();
+}
+function relationship(){let i=D.default||0;A.innerHTML=`&lt;h3&gt;${esc(D.title)}&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;${esc(D.subtitle)}&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;${slider(&#39;rel&#39;,D.label,D.values,i)}&lt;/div&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot;&gt;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;${esc(D.names[0])}&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key alt&quot;&gt;&lt;/i&gt;${esc(D.names[1])}&lt;/span&gt;&lt;/div&gt;&lt;div id=&quot;stats&quot; class=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div id=&quot;note&quot; class=&quot;status&quot;&gt;&lt;/div&gt;&lt;button id=&quot;reset&quot;&gt;Reset&lt;/button&gt;`;function render(){let s=D.states[i];document.getElementById(&#39;chart&#39;).innerHTML=graph(D.x,[{y:s.a},{y:s.b,color:&#39;var(--teal)&#39;,dash:!D.discrete}],{discrete:D.discrete,ylabel:D.ylabel,title:D.title,xlabel:D.xlabel});document.getElementById(&#39;stats&#39;).innerHTML=stats(s.metrics||[]);document.getElementById(&#39;note&#39;).textContent=s.note||D.note;}ctrl(&#39;rel&#39;,D.values,j=&gt;{i=j;render();});document.getElementById(&#39;reset&#39;).onclick=()=&gt;{i=D.default||0;document.getElementById(&#39;rel&#39;).value=i;document.getElementById(&#39;relout&#39;).textContent=fmt(D.values[i]);render();};render();}
+function map(){let selected=D.nodes[0].id;A.innerHTML=`&lt;h3&gt;Relationships between probability distributions&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;Select a node or use the menu. Highlighted arrows show direct connections; the descriptions identify the operation and its conditions.&lt;/p&gt;&lt;label for=&quot;dist&quot;&gt;Explore: &lt;/label&gt;&lt;select id=&quot;dist&quot;&gt;${D.nodes.map(n=&gt;`&lt;option value=&quot;${n.id}&quot;&gt;${esc(n.name)}&lt;/option&gt;`).join(&#39;&#39;)}&lt;/select&gt;&lt;div id=&quot;map&quot;&gt;&lt;/div&gt;&lt;div id=&quot;detail&quot; class=&quot;mapdetails&quot;&gt;&lt;/div&gt;`;function render(){let N=Object.fromEntries(D.nodes.map(n=&gt;[n.id,n]));let svg=`&lt;svg class=&quot;graph&quot; viewBox=&quot;0 0 640 480&quot; role=&quot;group&quot; aria-label=&quot;Interactive map of distribution relationships&quot;&gt;&lt;defs&gt;&lt;marker id=&quot;arrow&quot; markerWidth=&quot;7&quot; markerHeight=&quot;7&quot; refX=&quot;6&quot; refY=&quot;3&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0L6 3L0 6&quot; stroke=&quot;context-stroke&quot; fill=&quot;none&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;`;for(let e of D.edges){let a=N[e.a],b=N[e.b],dx=b.x-a.x,dy=b.y-a.y;let sx=a.x+Math.sign(dx)*Math.min(58,Math.abs(dx)*.45),sy=a.y+Math.sign(dy)*Math.min(17,Math.abs(dy)*.45),ex=b.x-Math.sign(dx)*Math.min(61,Math.abs(dx)*.45),ey=b.y-Math.sign(dy)*Math.min(20,Math.abs(dy)*.45),on=e.a===selected||e.b===selected;svg+=`&lt;path d=&quot;M${sx} ${sy}L${ex} ${ey}&quot; fill=&quot;none&quot; stroke=&quot;${on?&#39;var(--blue)&#39;:&#39;var(--muted)&#39;}&quot; stroke-width=&quot;${on?2.4:1}&quot; opacity=&quot;${on?1:.29}&quot; marker-end=&quot;url(#arrow)&quot;&gt;&lt;title&gt;${esc(e.text)}&lt;/title&gt;&lt;/path&gt;`;}for(let n of D.nodes){svg+=`&lt;g tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;${esc(n.name)}&quot; data-id=&quot;${n.id}&quot; class=&quot;node&quot;&gt;&lt;rect x=&quot;${n.x-59}&quot; y=&quot;${n.y-17}&quot; width=&quot;118&quot; height=&quot;34&quot; rx=&quot;6&quot; fill=&quot;${n.id===selected?&#39;var(--panel)&#39;:&#39;var(--bg)&#39;}&quot; stroke=&quot;${n.id===selected?&#39;var(--blue)&#39;:&#39;var(--line)&#39;}&quot; stroke-width=&quot;${n.id===selected?2.5:1.1}&quot;/&gt;&lt;text x=&quot;${n.x}&quot; y=&quot;${n.y+4}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot; font-weight=&quot;${n.id===selected?700:500}&quot;&gt;${esc(n.name)}&lt;/text&gt;&lt;/g&gt;`;}svg+=&#39;&lt;/svg&gt;&#39;;document.getElementById(&#39;map&#39;).innerHTML=svg;document.querySelectorAll(&#39;.node&#39;).forEach(el=&gt;{const go=()=&gt;{selected=el.dataset.id;document.getElementById(&#39;dist&#39;).value=selected;render();};el.onclick=go;el.onkeydown=e=&gt;{if(e.key===&#39;Enter&#39;||e.key===&#39; &#39;){e.preventDefault();go();document.querySelector(`[data-id=&quot;${selected}&quot;]`).focus();}};});document.getElementById(&#39;detail&#39;).innerHTML=`&lt;strong&gt;${esc(N[selected].name)}&lt;/strong&gt;`+D.edges.filter(e=&gt;e.a===selected||e.b===selected).map(e=&gt;`&lt;p&gt;&lt;b&gt;${esc(N[e.a].name)} → ${esc(N[e.b].name)}&lt;/b&gt;: ${esc(e.text)}&lt;/p&gt;`).join(&#39;&#39;);}document.getElementById(&#39;dist&#39;).onchange=e=&gt;{selected=e.target.value;render();};render();}
+if(mode===&#39;map&#39;)map();else if(mode===&#39;relationship&#39;)relationship();else distribution();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;">
+</iframe>
+<p>The graph reveals that a single parameter controls both the expected value and the variability. Because there are only two masses, every probability question reduces to selecting one, both or neither.</p>
+</div>
+<div id="from-shape-to-probability-2" class="section level2 unnumbered hasAnchor">
+<h2>From Shape to Probability<a href="bernoulli-distribution.html#from-shape-to-probability-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The probability of an exact binary outcome is meaningful. With <span class="math inline">\(p=0.7\)</span>, <span class="math inline">\(P(X=1)=0.7\)</span> and <span class="math inline">\(P(X=0)=0.3\)</span>. The cumulative distribution is a step function: it equals zero below 0, <span class="math inline">\(1-p\)</span> between 0 and 1, and one at and above 1. Switch the probability explorer to the exact-event view, then to the CDF. The jump at each possible outcome is its probability mass.</p>
+<iframe title="bernoulli prob interactive visualization" sandbox="allow-scripts" loading="lazy" style="width:100%;height:760px;border:0;display:block;" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;style&gt;
+:root{color-scheme:light dark;--bg:#fff;--ink:#233243;--muted:#536578;--line:#d9e2eb;--blue:#306b9f;--teal:#078676;--panel:#f3f7fb;--orange:#b66b16} @media(prefers-color-scheme:dark){:root{--bg:#17212c;--ink:#e2eaf3;--muted:#b8c7d6;--line:#3c5062;--blue:#77b8f4;--teal:#58cbb5;--panel:#243545;--orange:#f3b366}} *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}.wrap{padding:16px;border:1px solid var(--line);border-radius:12px;min-height:100vh}h3{font-size:17px;margin:0 0 4px}p{margin:5px 0 12px}.muted,small{color:var(--muted)}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;margin:12px 0}.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}.ctl input[type=range]{width:100%;accent-color:var(--blue)}button,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:5px;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stat{flex:1;min-width:120px;background:var(--panel);padding:9px 11px;border-radius:6px}.stat strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}.stat small{display:block}.graph{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:4px 0}.key{display:inline-block;width:16px;height:4px;vertical-align:middle;margin-right:5px;background:var(--blue)}.alt{background:var(--teal)}.ref{background:var(--muted)}.status{font-size:13px;color:var(--muted);min-height:20px}.mapdetails{border-left:3px solid var(--blue);padding:6px 10px;margin-top:10px}.mapdetails p{margin:4px 0}.node{cursor:pointer}.node:focus{outline:none}.node:focus rect{stroke-width:3}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px} @media(max-width:450px){.wrap{padding:10px}.controls{grid-template-columns:1fr}.stat{min-width:95px}.stat strong{font-size:16px}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;wrap&quot; id=&quot;app&quot;&gt;&lt;/main&gt;&lt;script type=&quot;application/json&quot; id=&quot;labdata&quot;&gt;{&quot;id&quot;:&quot;bernoulli&quot;,&quot;title&quot;:&quot;Bernoulli&quot;,&quot;discrete&quot;:true,&quot;params&quot;:[{&quot;label&quot;:&quot;Probability p&quot;,&quot;values&quot;:[0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95],&quot;default&quot;:0.5}],&quot;x&quot;:[0.0,1.0],&quot;states&quot;:[{&quot;p&quot;:[0.05],&quot;y&quot;:[0.95,0.05],&quot;c&quot;:[0.95,1.0],&quot;mean&quot;:&quot;0.05&quot;,&quot;variance&quot;:&quot;0.0475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.1],&quot;y&quot;:[0.9,0.1],&quot;c&quot;:[0.9,1.0],&quot;mean&quot;:&quot;0.1&quot;,&quot;variance&quot;:&quot;0.09&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.15],&quot;y&quot;:[0.85,0.15],&quot;c&quot;:[0.85,1.0],&quot;mean&quot;:&quot;0.15&quot;,&quot;variance&quot;:&quot;0.1275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.2],&quot;y&quot;:[0.8,0.2],&quot;c&quot;:[0.8,1.0],&quot;mean&quot;:&quot;0.2&quot;,&quot;variance&quot;:&quot;0.16&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.25],&quot;y&quot;:[0.75,0.25],&quot;c&quot;:[0.75,1.0],&quot;mean&quot;:&quot;0.25&quot;,&quot;variance&quot;:&quot;0.1875&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.3],&quot;y&quot;:[0.7,0.3],&quot;c&quot;:[0.7,1.0],&quot;mean&quot;:&quot;0.3&quot;,&quot;variance&quot;:&quot;0.21&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.35],&quot;y&quot;:[0.65,0.35],&quot;c&quot;:[0.65,1.0],&quot;mean&quot;:&quot;0.35&quot;,&quot;variance&quot;:&quot;0.2275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.4],&quot;y&quot;:[0.6,0.4],&quot;c&quot;:[0.6,1.0],&quot;mean&quot;:&quot;0.4&quot;,&quot;variance&quot;:&quot;0.24&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.45],&quot;y&quot;:[0.55,0.45],&quot;c&quot;:[0.55,1.0],&quot;mean&quot;:&quot;0.45&quot;,&quot;variance&quot;:&quot;0.2475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.5],&quot;y&quot;:[0.5,0.5],&quot;c&quot;:[0.5,1.0],&quot;mean&quot;:&quot;0.5&quot;,&quot;variance&quot;:&quot;0.25&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.55],&quot;y&quot;:[0.45,0.55],&quot;c&quot;:[0.45,1.0],&quot;mean&quot;:&quot;0.55&quot;,&quot;variance&quot;:&quot;0.2475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.6],&quot;y&quot;:[0.4,0.6],&quot;c&quot;:[0.4,1.0],&quot;mean&quot;:&quot;0.6&quot;,&quot;variance&quot;:&quot;0.24&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.65],&quot;y&quot;:[0.35,0.65],&quot;c&quot;:[0.35,1.0],&quot;mean&quot;:&quot;0.65&quot;,&quot;variance&quot;:&quot;0.2275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.7],&quot;y&quot;:[0.3,0.7],&quot;c&quot;:[0.3,1.0],&quot;mean&quot;:&quot;0.7&quot;,&quot;variance&quot;:&quot;0.21&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.75],&quot;y&quot;:[0.25,0.75],&quot;c&quot;:[0.25,1.0],&quot;mean&quot;:&quot;0.75&quot;,&quot;variance&quot;:&quot;0.1875&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.8],&quot;y&quot;:[0.2,0.8],&quot;c&quot;:[0.2,1.0],&quot;mean&quot;:&quot;0.8&quot;,&quot;variance&quot;:&quot;0.16&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.85],&quot;y&quot;:[0.15,0.85],&quot;c&quot;:[0.15,1.0],&quot;mean&quot;:&quot;0.85&quot;,&quot;variance&quot;:&quot;0.1275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.9],&quot;y&quot;:[0.1,0.9],&quot;c&quot;:[0.1,1.0],&quot;mean&quot;:&quot;0.9&quot;,&quot;variance&quot;:&quot;0.09&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.95],&quot;y&quot;:[0.05,0.95],&quot;c&quot;:[0.05,1.0],&quot;mean&quot;:&quot;0.95&quot;,&quot;variance&quot;:&quot;0.0475&quot;,&quot;mass&quot;:1.0}],&quot;cutoff&quot;:0}&lt;/script&gt;&lt;script&gt;
+&#39;use strict&#39;;
+const D=JSON.parse(document.getElementById(&#39;labdata&#39;).textContent), mode=&#39;prob&#39;, A=document.getElementById(&#39;app&#39;);
+const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;&#39;]/g,c=&gt;({&#39;&amp;&#39;:&#39;&amp;amp;&#39;,&#39;&lt;&#39;:&#39;&amp;lt;&#39;,&#39;&gt;&#39;:&#39;&amp;gt;&#39;,&#39;&quot;&#39;:&#39;&amp;quot;&#39;,&quot;&#39;&quot;:&#39;&amp;#39;&#39;}[c]));
+const fmt=x=&gt;typeof x===&#39;number&#39;?(Math.abs(x)&gt;0&amp;&amp;Math.abs(x)&lt;.0001?x.toExponential(2):Number(x.toPrecision(4)).toString()):x;
+const pct=x=&gt;(100*x).toFixed(2)+&#39;%&#39;; const sum=a=&gt;a.reduce((s,x)=&gt;s+x,0);
+const slider=(id,label,vals,idx)=&gt;`&lt;div class=&quot;ctl&quot;&gt;&lt;label for=&quot;${id}&quot;&gt;${esc(label)} &lt;output id=&quot;${id}out&quot;&gt;${esc(fmt(vals[idx]))}&lt;/output&gt;&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;${id}&quot; min=&quot;0&quot; max=&quot;${vals.length-1}&quot; value=&quot;${idx}&quot; step=&quot;1&quot; aria-label=&quot;${esc(label)}&quot;&gt;&lt;/div&gt;`;
+const ctrl=(id,vals,cb)=&gt;{let e=document.getElementById(id);e.addEventListener(&#39;input&#39;,()=&gt;{document.getElementById(id+&#39;out&#39;).textContent=fmt(vals[+e.value]);cb(+e.value)});};
+const stats=items=&gt;items.map(([k,v])=&gt;`&lt;div class=&quot;stat&quot;&gt;&lt;small&gt;${esc(k)}&lt;/small&gt;&lt;strong&gt;${esc(v)}&lt;/strong&gt;&lt;/div&gt;`).join(&#39;&#39;);
+function graph(x, series, opt={}){
+ const W=640,H=285,L=63,R=19,T=15,B=49,pw=W-L-R,ph=H-T-B;
+ let lo=x[0],hi=x[x.length-1]; if(opt.discrete){lo-=.5;hi+=.5;} const px=v=&gt;L+(v-lo)/(hi-lo)*pw;
+ let yMax=opt.yMax||Math.max(.0001,...series.flatMap(s=&gt;s.y.filter(v=&gt;v!==null&amp;&amp;Number.isFinite(v))))*1.13;const py=v=&gt;H-B-ph*Math.max(0,Math.min(yMax,v))/yMax;
+ let parts=[`&lt;svg class=&quot;graph&quot; viewBox=&quot;0 0 ${W} ${H}&quot; role=&quot;img&quot; aria-label=&quot;${esc(opt.title||&#39;Interactive distribution plot&#39;)}&quot;&gt;&lt;title&gt;${esc(opt.title||&#39;Interactive distribution plot&#39;)}&lt;/title&gt;`];
+ for(let i=0;i&lt;=4;i++){let v=i*yMax/4,y=py(v);parts.push(`&lt;path d=&quot;M${L} ${y}H${W-R}&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;1&quot;/&gt;&lt;text x=&quot;${L-8}&quot; y=&quot;${y+4}&quot; text-anchor=&quot;end&quot; fill=&quot;var(--muted)&quot; font-size=&quot;11&quot;&gt;${fmt(v)}&lt;/text&gt;`);}
+ let ticks=opt.discrete&amp;&amp;x.length&lt;10?x:Array.from({length:6},(_,i)=&gt;opt.discrete?Math.round(x[0]+(x.at(-1)-x[0])*i/5):x[0]+(x.at(-1)-x[0])*i/5);for(let v of [...new Set(ticks)])parts.push(`&lt;text x=&quot;${px(v)}&quot; y=&quot;${H-B+19}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--muted)&quot; font-size=&quot;11&quot;&gt;${fmt(v)}&lt;/text&gt;`);
+ const pathFor=(y,step)=&gt;{let p=&#39;&#39;,prev=false,prevY;for(let i=0;i&lt;x.length;i++){let v=y[i];if(v===null||!Number.isFinite(v)){prev=false;continue;}let a=px(x[i]),b=py(v);p+=prev?(step?`H${a}V${b}`:`L${a} ${b}`):`M${a} ${b}`;prev=true;prevY=b;}return p;};
+ if(opt.shade&amp;&amp;!opt.discrete){let inds=x.map((v,i)=&gt;opt.shade(v,i)?i:-1).filter(i=&gt;i&gt;=0);if(inds.length&gt;1){let y=series[0].y;let p=`M${px(x[inds[0]])} ${py(0)}`;for(let i of inds)p+=`L${px(x[i])} ${py(y[i]??yMax)}`;p+=`L${px(x[inds.at(-1)])} ${py(0)}Z`;parts.push(`&lt;path d=&quot;${p}&quot; fill=&quot;var(--blue)&quot; opacity=&quot;.24&quot;/&gt;`);}}
+ for(let [j,s] of series.entries()){
+  const col=s.color||&#39;var(--blue)&#39;;if(opt.discrete&amp;&amp;s.bars!==false&amp;&amp;!opt.step){let w=pw/(x.length)*.78/(series.length&gt;1?2:1);for(let i=0;i&lt;x.length;i++){let v=s.y[i];if(v===null||v&lt;=0)continue;let a=px(x[i])-w/2+(series.length&gt;1?(j===0?-w/2:w/2):0);let fill=opt.shade&amp;&amp;!opt.shade(x[i],i)?&#39;.25&#39;:&#39;.85&#39;;parts.push(`&lt;rect x=&quot;${a}&quot; y=&quot;${py(v)}&quot; width=&quot;${w}&quot; height=&quot;${py(0)-py(v)}&quot; fill=&quot;${col}&quot; opacity=&quot;${fill}&quot;&gt;&lt;title&gt;x=${fmt(x[i])}, ${fmt(v)}&lt;/title&gt;&lt;/rect&gt;`);}}
+  else if(s.hist){for(let i=0;i&lt;s.hist.length;i++){let [a,b,v]=s.hist[i];parts.push(`&lt;rect x=&quot;${px(a)}&quot; y=&quot;${py(v)}&quot; width=&quot;${Math.max(0,px(b)-px(a)-.7)}&quot; height=&quot;${py(0)-py(v)}&quot; fill=&quot;${col}&quot; opacity=&quot;.38&quot;&gt;&lt;title&gt;${fmt(a)}–${fmt(b)}: ${fmt(v)}&lt;/title&gt;&lt;/rect&gt;`);}}
+  else parts.push(`&lt;path d=&quot;${pathFor(s.y,opt.step)}&quot; stroke=&quot;${col}&quot; stroke-width=&quot;${s.dash?1.8:2.7}&quot; ${s.dash?&#39;stroke-dasharray=&quot;6 4&quot;&#39;:&#39;&#39;} fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;`);
+ }
+ if(opt.mark!==undefined){let a=px(opt.mark);if(a&gt;=L&amp;&amp;a&lt;=W-R)parts.push(`&lt;path d=&quot;M${a} ${T}V${H-B}&quot; stroke=&quot;var(--orange)&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;4 4&quot;/&gt;`);}
+ parts.push(`&lt;path d=&quot;M${L} ${T}V${H-B}H${W-R}&quot; stroke=&quot;var(--muted)&quot; fill=&quot;none&quot;/&gt;&lt;text x=&quot;${L+pw/2}&quot; y=&quot;${H-5}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot;&gt;${esc(opt.xlabel||&#39;Possible value (x)&#39;)}&lt;/text&gt;&lt;text x=&quot;15&quot; y=&quot;${T+ph/2}&quot; transform=&quot;rotate(-90 15 ${T+ph/2})&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot;&gt;${esc(opt.ylabel||(opt.discrete?&#39;Probability mass&#39;:&#39;Probability density&#39;))}&lt;/text&gt;&lt;/svg&gt;`);return parts.join(&#39;&#39;);
+}
+function rng(seed){let a=seed&gt;&gt;&gt;0;return ()=&gt;{a=(1664525*a+1013904223)&gt;&gt;&gt;0;return(a+.5)/4294967296;};}
+function sampler(id,p,r){const N=()=&gt;Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());const E=()=&gt;-Math.log(r());const G=a=&gt;{if(a&lt;1)return G(a+1)*Math.pow(r(),1/a);let d=a-1/3,c=1/Math.sqrt(9*d);while(true){let z=N(),v=1+c*z;if(v&lt;=0)continue;v=v*v*v;let u=r();if(u&lt;1-.0331*z**4||Math.log(u)&lt;.5*z*z+d*(1-v+Math.log(v)))return d*v;}};const Pois=m=&gt;{let k=0,s=0;while((s+=E())&lt;=m)k++;return k;};switch(id){case&#39;normal&#39;:return p[0]+p[1]*N();case&#39;standard-normal&#39;:return N();case&#39;bernoulli&#39;:return +(r()&lt;p[0]);case&#39;binomial&#39;:return sum(Array.from({length:p[0]},()=&gt;+(r()&lt;p[1])));case&#39;geometric&#39;:return Math.floor(Math.log(r())/Math.log(1-p[0]));case&#39;poisson&#39;:return Pois(p[0]);case&#39;negative-binomial&#39;:return Pois(G(p[1])*p[0]/p[1]);case&#39;exponential&#39;:return E()/p[0];case&#39;gamma&#39;:return G(p[0])/p[1];case&#39;weibull&#39;:return p[1]*E()**(1/p[0]);case&#39;uniform&#39;:return p[0]+r()*(p[1]-p[0]);case&#39;lognormal&#39;:return Math.exp(p[0]+p[1]*N());case&#39;beta&#39;:{let a=G(p[0]),b=G(p[1]);return a/(a+b);}case&#39;student-t&#39;:return N()/Math.sqrt(2*G(p[0]/2)/p[0]);case&#39;chi-squared&#39;:return 2*G(p[0]/2);case&#39;f&#39;:return (2*G(p[0]/2)/p[0])/(2*G(p[1]/2)/p[1]);default:throw Error(id);}}
+function distribution(){let idx=D.params.map(p=&gt;p.values.indexOf(p.default)),base=idx.slice(), x=D.x, discrete=D.discrete;let state=()=&gt;D.states.find(s=&gt;s.p.every((v,i)=&gt;v===D.params[i].values[idx[i]]));const baseState=state();let cut=x.findIndex(v=&gt;v&gt;=D.cutoff),lower=Math.max(0,cut-Math.ceil(x.length/6)),probType=&#39;lower&#39;,view=&#39;density&#39;,n=100,seed=12345;let labels={shape:&#39;Explore the parameters&#39;,prob:&#39;Explore probabilities and the CDF&#39;,sample:&#39;From distribution to observed data&#39;};
+ A.innerHTML=`&lt;h3&gt;${esc(D.title)} · ${labels[mode]}&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;${mode===&#39;shape&#39;?&#39;Change one parameter at a time. The gray reference preserves the starting distribution.&#39;:mode===&#39;prob&#39;?&#39;Change the cutoff or interval. Switch between the mass/density and cumulative views.&#39;:&#39;Generate independent random observations; compare empirical frequencies with the theoretical model.&#39;}&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;${D.params.map((p,i)=&gt;slider(&#39;p&#39;+i,p.label,p.values,idx[i])).join(&#39;&#39;)||&#39;&lt;small&gt;Reference distribution: μ = 0, σ = 1 (fixed).&lt;/small&gt;&#39;}&lt;/div&gt;&lt;div id=&quot;extra&quot;&gt;&lt;/div&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;&lt;div class=&quot;stats&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div class=&quot;status&quot; id=&quot;note&quot;&gt;&lt;/div&gt;&lt;div class=&quot;toolbar&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;Reset&lt;/button&gt;${mode===&#39;sample&#39;?&#39;&lt;button type=&quot;button&quot; id=&quot;new&quot;&gt;Generate new sample&lt;/button&gt;&#39;:&#39;&#39;}&lt;/div&gt;`;
+ if(mode===&#39;prob&#39;){document.getElementById(&#39;extra&#39;).innerHTML=`&lt;div class=&quot;toolbar&quot;&gt;&lt;label for=&quot;probtype&quot;&gt;Event:&lt;/label&gt;&lt;select id=&quot;probtype&quot;&gt;&lt;option value=&quot;lower&quot;&gt;X ≤ b&lt;/option&gt;&lt;option value=&quot;upper&quot;&gt;X &gt; b&lt;/option&gt;&lt;option value=&quot;interval&quot;&gt;a &amp;lt; X ≤ b&lt;/option&gt;&lt;option value=&quot;exact&quot;&gt;X = b&lt;/option&gt;&lt;/select&gt;&lt;label for=&quot;view&quot;&gt;View:&lt;/label&gt;&lt;select id=&quot;view&quot;&gt;&lt;option value=&quot;density&quot;&gt;${discrete?&#39;Mass&#39;:&#39;Density&#39;}&lt;/option&gt;&lt;option value=&quot;cdf&quot;&gt;CDF&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;controls&quot;&gt;&lt;div id=&quot;lowerwrap&quot; hidden&gt;${slider(&#39;lower&#39;,&#39;Lower cutoff a&#39;,x,lower)}&lt;/div&gt;${slider(&#39;cut&#39;,&#39;Cutoff b&#39;,x,cut)}&lt;/div&gt;`;ctrl(&#39;cut&#39;,x,i=&gt;{cut=i;if(lower&gt;cut){lower=cut;document.getElementById(&#39;lower&#39;).value=lower;document.getElementById(&#39;lowerout&#39;).textContent=fmt(x[lower]);}render();});ctrl(&#39;lower&#39;,x,i=&gt;{lower=Math.min(i,cut);document.getElementById(&#39;lower&#39;).value=lower;document.getElementById(&#39;lowerout&#39;).textContent=fmt(x[lower]);render();});document.getElementById(&#39;probtype&#39;).onchange=e=&gt;{probType=e.target.value;document.getElementById(&#39;lowerwrap&#39;).hidden=probType!==&#39;interval&#39;;render();};document.getElementById(&#39;view&#39;).onchange=e=&gt;{view=e.target.value;render();};}
+ if(mode===&#39;sample&#39;){let ns=[10,25,50,100,250,500,1000,2500];document.getElementById(&#39;extra&#39;).innerHTML=`&lt;div class=&quot;controls&quot;&gt;${slider(&#39;n&#39;,&#39;Sample size&#39;,ns,3)}&lt;/div&gt;`;ctrl(&#39;n&#39;,ns,i=&gt;{n=ns[i];render();});document.getElementById(&#39;new&#39;).onclick=()=&gt;{seed=(seed+9973)&gt;&gt;&gt;0;render();};}
+ D.params.forEach((p,i)=&gt;ctrl(&#39;p&#39;+i,p.values,j=&gt;{idx[i]=j;render();}));
+ function render(){let s=state(), chart=document.getElementById(&#39;chart&#39;), out=document.getElementById(&#39;stats&#39;), note=document.getElementById(&#39;note&#39;),leg=document.getElementById(&#39;legend&#39;);let tail=s.mass&lt;.9999?` Displayed range contains ${pct(s.mass)} of the model probability; tails outside it are not discarded from calculations.`:&#39;&#39;;let singular=s.y.some(v=&gt;v===null)?&#39; Infinite endpoint density is not drawn; the density can be unbounded while total area remains 1.&#39;:&#39;&#39;;
+  if(mode===&#39;shape&#39;){chart.innerHTML=graph(x,[{y:s.y},{y:baseState.y,color:&#39;var(--muted)&#39;,dash:true,bars:discrete}],{discrete,title:D.title+&#39; parameter exploration&#39;});out.innerHTML=stats([[&#39;Mean&#39;,s.mean],[&#39;Variance&#39;,s.variance],[&#39;Probability in view&#39;,pct(s.mass)]]);leg.innerHTML=&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Current distribution&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key ref&quot;&gt;&lt;/i&gt;Reference&lt;/span&gt;&#39;;note.textContent=&#39;Vertical scale adjusts to the curve; compare the numerical variance as well as width.&#39;+tail+singular;}
+  else if(mode===&#39;prob&#39;){let b=x[cut],a=x[lower],cb=s.c[cut],ca=s.c[lower],p=probType===&#39;lower&#39;?cb:probType===&#39;upper&#39;?1-cb:probType===&#39;interval&#39;?cb-ca:discrete?s.y[cut]:0;let ev=probType===&#39;lower&#39;?`X ≤ ${fmt(b)}`:probType===&#39;upper&#39;?`X &gt; ${fmt(b)}`:probType===&#39;interval&#39;?`${fmt(a)} &lt; X ≤ ${fmt(b)}`:`X = ${fmt(b)}`;let shade=(v,i)=&gt;probType===&#39;lower&#39;?i&lt;=cut:probType===&#39;upper&#39;?discrete?i&gt;cut:i&gt;=cut:probType===&#39;interval&#39;? (discrete?i&gt;lower:i&gt;=lower)&amp;&amp;i&lt;=cut:discrete&amp;&amp;i===cut;chart.innerHTML=view===&#39;cdf&#39;?graph(x,[{y:s.c}],{discrete,step:discrete,yMax:1,mark:b,ylabel:&#39;Cumulative probability&#39;,title:&#39;Cumulative distribution function&#39;}):graph(x,[{y:s.y}],{discrete,shade,mark:b,title:&#39;Selected probability event&#39;});out.innerHTML=stats([[`P(${ev})`,pct(p)],[&#39;F(b)&#39;,fmt(cb)],[&#39;F(a)&#39;,probType===&#39;interval&#39;?fmt(ca):&#39;—&#39;]]);leg.innerHTML=view===&#39;cdf&#39;?&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;F(x)&lt;/span&gt;&#39;:&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Selected event (shaded)&lt;/span&gt;&#39;;note.textContent=(view===&#39;cdf&#39;?&#39;CDF gives P(X ≤ x), including probability left of the displayed range.&#39;:discrete?&#39;Probability is the sum of selected bars.&#39;:&#39;Probability is area, not curve height; an exact continuous value has probability zero.&#39;)+tail+singular;}
+  else{let r=rng(seed),v=Array.from({length:n},()=&gt;sampler(D.id,s.p,r)),m=sum(v)/n,sv=sum(v.map(a=&gt;(a-m)**2))/(n-1),lo=x[0],hi=x.at(-1),outside=v.filter(a=&gt;a&lt;lo||a&gt;hi).length;let ser, ymax;if(discrete){let f=x.map(k=&gt;v.filter(a=&gt;a===k).length/n);ser=[{y:f,color:&#39;var(--teal)&#39;},{y:s.y,color:&#39;var(--blue)&#39;}];}else{let bins=24,w=(hi-lo)/bins,h=Array.from({length:bins},(_,i)=&gt;{let a=lo+i*w,b=a+w;return[a,b,v.filter(z=&gt;z&gt;=a&amp;&amp;(i===bins-1?z&lt;=b:z&lt;b)).length/(n*w)];});ser=[{y:h.map(a=&gt;a[2]),hist:h,color:&#39;var(--teal)&#39;},{y:s.y,color:&#39;var(--blue)&#39;}];}chart.innerHTML=graph(x,ser,{discrete,title:&#39;Empirical sample and theoretical model&#39;});out.innerHTML=stats([[&#39;Sample mean&#39;,fmt(m)],[&#39;Sample variance&#39;,fmt(sv)],[&#39;Model mean / variance&#39;,`${s.mean} / ${s.variance}`],[&#39;Outside view&#39;,`${outside} / ${n}`]]);leg.innerHTML=&#39;&lt;span&gt;&lt;i class=&quot;key alt&quot;&gt;&lt;/i&gt;Empirical sample&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Theoretical model&lt;/span&gt;&#39;;note.textContent=&#39;Sample frequencies/densities use all n observations as denominator. Increasing n usually improves agreement, not necessarily monotonically. All observations are simulated.&#39;+singular;}
+ }
+ document.getElementById(&#39;reset&#39;).onclick=()=&gt;{idx=base.slice();D.params.forEach((p,i)=&gt;{document.getElementById(&#39;p&#39;+i).value=idx[i];document.getElementById(&#39;p&#39;+i+&#39;out&#39;).textContent=fmt(p.values[idx[i]]);});if(mode===&#39;sample&#39;){seed=12345;n=100;document.getElementById(&#39;n&#39;).value=3;document.getElementById(&#39;nout&#39;).textContent=&#39;100&#39;;}if(mode===&#39;prob&#39;){cut=x.findIndex(v=&gt;v&gt;=D.cutoff);lower=Math.max(0,cut-Math.ceil(x.length/6));for(let [id,i] of [[&#39;cut&#39;,cut],[&#39;lower&#39;,lower]]){document.getElementById(id).value=i;document.getElementById(id+&#39;out&#39;).textContent=fmt(x[i]);}probType=&#39;lower&#39;;view=&#39;density&#39;;document.getElementById(&#39;probtype&#39;).value=&#39;lower&#39;;document.getElementById(&#39;view&#39;).value=&#39;density&#39;;document.getElementById(&#39;lowerwrap&#39;).hidden=true;}render();};render();
+}
+function relationship(){let i=D.default||0;A.innerHTML=`&lt;h3&gt;${esc(D.title)}&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;${esc(D.subtitle)}&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;${slider(&#39;rel&#39;,D.label,D.values,i)}&lt;/div&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot;&gt;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;${esc(D.names[0])}&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key alt&quot;&gt;&lt;/i&gt;${esc(D.names[1])}&lt;/span&gt;&lt;/div&gt;&lt;div id=&quot;stats&quot; class=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div id=&quot;note&quot; class=&quot;status&quot;&gt;&lt;/div&gt;&lt;button id=&quot;reset&quot;&gt;Reset&lt;/button&gt;`;function render(){let s=D.states[i];document.getElementById(&#39;chart&#39;).innerHTML=graph(D.x,[{y:s.a},{y:s.b,color:&#39;var(--teal)&#39;,dash:!D.discrete}],{discrete:D.discrete,ylabel:D.ylabel,title:D.title,xlabel:D.xlabel});document.getElementById(&#39;stats&#39;).innerHTML=stats(s.metrics||[]);document.getElementById(&#39;note&#39;).textContent=s.note||D.note;}ctrl(&#39;rel&#39;,D.values,j=&gt;{i=j;render();});document.getElementById(&#39;reset&#39;).onclick=()=&gt;{i=D.default||0;document.getElementById(&#39;rel&#39;).value=i;document.getElementById(&#39;relout&#39;).textContent=fmt(D.values[i]);render();};render();}
+function map(){let selected=D.nodes[0].id;A.innerHTML=`&lt;h3&gt;Relationships between probability distributions&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;Select a node or use the menu. Highlighted arrows show direct connections; the descriptions identify the operation and its conditions.&lt;/p&gt;&lt;label for=&quot;dist&quot;&gt;Explore: &lt;/label&gt;&lt;select id=&quot;dist&quot;&gt;${D.nodes.map(n=&gt;`&lt;option value=&quot;${n.id}&quot;&gt;${esc(n.name)}&lt;/option&gt;`).join(&#39;&#39;)}&lt;/select&gt;&lt;div id=&quot;map&quot;&gt;&lt;/div&gt;&lt;div id=&quot;detail&quot; class=&quot;mapdetails&quot;&gt;&lt;/div&gt;`;function render(){let N=Object.fromEntries(D.nodes.map(n=&gt;[n.id,n]));let svg=`&lt;svg class=&quot;graph&quot; viewBox=&quot;0 0 640 480&quot; role=&quot;group&quot; aria-label=&quot;Interactive map of distribution relationships&quot;&gt;&lt;defs&gt;&lt;marker id=&quot;arrow&quot; markerWidth=&quot;7&quot; markerHeight=&quot;7&quot; refX=&quot;6&quot; refY=&quot;3&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0L6 3L0 6&quot; stroke=&quot;context-stroke&quot; fill=&quot;none&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;`;for(let e of D.edges){let a=N[e.a],b=N[e.b],dx=b.x-a.x,dy=b.y-a.y;let sx=a.x+Math.sign(dx)*Math.min(58,Math.abs(dx)*.45),sy=a.y+Math.sign(dy)*Math.min(17,Math.abs(dy)*.45),ex=b.x-Math.sign(dx)*Math.min(61,Math.abs(dx)*.45),ey=b.y-Math.sign(dy)*Math.min(20,Math.abs(dy)*.45),on=e.a===selected||e.b===selected;svg+=`&lt;path d=&quot;M${sx} ${sy}L${ex} ${ey}&quot; fill=&quot;none&quot; stroke=&quot;${on?&#39;var(--blue)&#39;:&#39;var(--muted)&#39;}&quot; stroke-width=&quot;${on?2.4:1}&quot; opacity=&quot;${on?1:.29}&quot; marker-end=&quot;url(#arrow)&quot;&gt;&lt;title&gt;${esc(e.text)}&lt;/title&gt;&lt;/path&gt;`;}for(let n of D.nodes){svg+=`&lt;g tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;${esc(n.name)}&quot; data-id=&quot;${n.id}&quot; class=&quot;node&quot;&gt;&lt;rect x=&quot;${n.x-59}&quot; y=&quot;${n.y-17}&quot; width=&quot;118&quot; height=&quot;34&quot; rx=&quot;6&quot; fill=&quot;${n.id===selected?&#39;var(--panel)&#39;:&#39;var(--bg)&#39;}&quot; stroke=&quot;${n.id===selected?&#39;var(--blue)&#39;:&#39;var(--line)&#39;}&quot; stroke-width=&quot;${n.id===selected?2.5:1.1}&quot;/&gt;&lt;text x=&quot;${n.x}&quot; y=&quot;${n.y+4}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot; font-weight=&quot;${n.id===selected?700:500}&quot;&gt;${esc(n.name)}&lt;/text&gt;&lt;/g&gt;`;}svg+=&#39;&lt;/svg&gt;&#39;;document.getElementById(&#39;map&#39;).innerHTML=svg;document.querySelectorAll(&#39;.node&#39;).forEach(el=&gt;{const go=()=&gt;{selected=el.dataset.id;document.getElementById(&#39;dist&#39;).value=selected;render();};el.onclick=go;el.onkeydown=e=&gt;{if(e.key===&#39;Enter&#39;||e.key===&#39; &#39;){e.preventDefault();go();document.querySelector(`[data-id=&quot;${selected}&quot;]`).focus();}};});document.getElementById(&#39;detail&#39;).innerHTML=`&lt;strong&gt;${esc(N[selected].name)}&lt;/strong&gt;`+D.edges.filter(e=&gt;e.a===selected||e.b===selected).map(e=&gt;`&lt;p&gt;&lt;b&gt;${esc(N[e.a].name)} → ${esc(N[e.b].name)}&lt;/b&gt;: ${esc(e.text)}&lt;/p&gt;`).join(&#39;&#39;);}document.getElementById(&#39;dist&#39;).onchange=e=&gt;{selected=e.target.value;render();};render();}
+if(mode===&#39;map&#39;)map();else if(mode===&#39;relationship&#39;)relationship();else distribution();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;">
+</iframe>
+<p>The cumulative distribution function, <span class="math inline">\(F(x)=P(X\leq x)\)</span>, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, <span class="math inline">\(P(a&lt;X\leq b)=F(b)-F(a)\)</span>. For discrete outcomes, changing an endpoint from open to closed can change the probability.</p>
+<div id="working-with-the-distribution-in-r-2" class="section level3 unnumbered hasAnchor">
+<h3>Working with the Distribution in R<a href="bernoulli-distribution.html#working-with-the-distribution-in-r-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>R provides related functions for mass/density (<code>d</code>), cumulative probability (<code>p</code>), quantiles (<code>q</code>) and random generation (<code>r</code>). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="bernoulli-distribution.html#cb5-1" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">0</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">prob=</span>.<span class="dv">5</span>)  <span class="co"># probability mass</span></span>
+<span id="cb5-2"><a href="bernoulli-distribution.html#cb5-2" tabindex="-1"></a><span class="fu">pbinom</span>(<span class="dv">0</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">prob=</span>.<span class="dv">5</span>)  <span class="co"># P(X &lt;= cutoff)</span></span>
+<span id="cb5-3"><a href="bernoulli-distribution.html#cb5-3" tabindex="-1"></a><span class="fu">pbinom</span>(<span class="dv">0</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">prob=</span>.<span class="dv">5</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)  <span class="co"># P(X &gt; cutoff)</span></span>
+<span id="cb5-4"><a href="bernoulli-distribution.html#cb5-4" tabindex="-1"></a><span class="fu">qbinom</span>(.<span class="dv">90</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">prob=</span>.<span class="dv">5</span>)  <span class="co"># 90th percentile</span></span>
+<span id="cb5-5"><a href="bernoulli-distribution.html#cb5-5" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb5-6"><a href="bernoulli-distribution.html#cb5-6" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">200</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">prob=</span>.<span class="dv">5</span>)  <span class="co"># simulated observations</span></span></code></pre></div>
+</div>
+</div>
+<div id="from-a-theoretical-distribution-to-observations-2" class="section level2 unnumbered hasAnchor">
+<h2>From a Theoretical Distribution to Observations<a href="bernoulli-distribution.html#from-a-theoretical-distribution-to-observations-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In a sample of binary observations, the sample mean is the observed proportion of ones. For ten independent outcomes with <span class="math inline">\(p=0.5\)</span>, that proportion may be far from one-half. Increasing the sample size typically produces a more stable estimate. Observe how both empirical bars change across repeated samples even though the theoretical probabilities stay fixed.</p>
+<iframe title="bernoulli sample interactive visualization" sandbox="allow-scripts" loading="lazy" style="width:100%;height:735px;border:0;display:block;" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;style&gt;
+:root{color-scheme:light dark;--bg:#fff;--ink:#233243;--muted:#536578;--line:#d9e2eb;--blue:#306b9f;--teal:#078676;--panel:#f3f7fb;--orange:#b66b16} @media(prefers-color-scheme:dark){:root{--bg:#17212c;--ink:#e2eaf3;--muted:#b8c7d6;--line:#3c5062;--blue:#77b8f4;--teal:#58cbb5;--panel:#243545;--orange:#f3b366}} *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}.wrap{padding:16px;border:1px solid var(--line);border-radius:12px;min-height:100vh}h3{font-size:17px;margin:0 0 4px}p{margin:5px 0 12px}.muted,small{color:var(--muted)}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;margin:12px 0}.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}.ctl input[type=range]{width:100%;accent-color:var(--blue)}button,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:5px;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stat{flex:1;min-width:120px;background:var(--panel);padding:9px 11px;border-radius:6px}.stat strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}.stat small{display:block}.graph{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:4px 0}.key{display:inline-block;width:16px;height:4px;vertical-align:middle;margin-right:5px;background:var(--blue)}.alt{background:var(--teal)}.ref{background:var(--muted)}.status{font-size:13px;color:var(--muted);min-height:20px}.mapdetails{border-left:3px solid var(--blue);padding:6px 10px;margin-top:10px}.mapdetails p{margin:4px 0}.node{cursor:pointer}.node:focus{outline:none}.node:focus rect{stroke-width:3}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px} @media(max-width:450px){.wrap{padding:10px}.controls{grid-template-columns:1fr}.stat{min-width:95px}.stat strong{font-size:16px}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;wrap&quot; id=&quot;app&quot;&gt;&lt;/main&gt;&lt;script type=&quot;application/json&quot; id=&quot;labdata&quot;&gt;{&quot;id&quot;:&quot;bernoulli&quot;,&quot;title&quot;:&quot;Bernoulli&quot;,&quot;discrete&quot;:true,&quot;params&quot;:[{&quot;label&quot;:&quot;Probability p&quot;,&quot;values&quot;:[0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95],&quot;default&quot;:0.5}],&quot;x&quot;:[0.0,1.0],&quot;states&quot;:[{&quot;p&quot;:[0.05],&quot;y&quot;:[0.95,0.05],&quot;c&quot;:[0.95,1.0],&quot;mean&quot;:&quot;0.05&quot;,&quot;variance&quot;:&quot;0.0475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.1],&quot;y&quot;:[0.9,0.1],&quot;c&quot;:[0.9,1.0],&quot;mean&quot;:&quot;0.1&quot;,&quot;variance&quot;:&quot;0.09&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.15],&quot;y&quot;:[0.85,0.15],&quot;c&quot;:[0.85,1.0],&quot;mean&quot;:&quot;0.15&quot;,&quot;variance&quot;:&quot;0.1275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.2],&quot;y&quot;:[0.8,0.2],&quot;c&quot;:[0.8,1.0],&quot;mean&quot;:&quot;0.2&quot;,&quot;variance&quot;:&quot;0.16&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.25],&quot;y&quot;:[0.75,0.25],&quot;c&quot;:[0.75,1.0],&quot;mean&quot;:&quot;0.25&quot;,&quot;variance&quot;:&quot;0.1875&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.3],&quot;y&quot;:[0.7,0.3],&quot;c&quot;:[0.7,1.0],&quot;mean&quot;:&quot;0.3&quot;,&quot;variance&quot;:&quot;0.21&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.35],&quot;y&quot;:[0.65,0.35],&quot;c&quot;:[0.65,1.0],&quot;mean&quot;:&quot;0.35&quot;,&quot;variance&quot;:&quot;0.2275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.4],&quot;y&quot;:[0.6,0.4],&quot;c&quot;:[0.6,1.0],&quot;mean&quot;:&quot;0.4&quot;,&quot;variance&quot;:&quot;0.24&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.45],&quot;y&quot;:[0.55,0.45],&quot;c&quot;:[0.55,1.0],&quot;mean&quot;:&quot;0.45&quot;,&quot;variance&quot;:&quot;0.2475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.5],&quot;y&quot;:[0.5,0.5],&quot;c&quot;:[0.5,1.0],&quot;mean&quot;:&quot;0.5&quot;,&quot;variance&quot;:&quot;0.25&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.55],&quot;y&quot;:[0.45,0.55],&quot;c&quot;:[0.45,1.0],&quot;mean&quot;:&quot;0.55&quot;,&quot;variance&quot;:&quot;0.2475&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.6],&quot;y&quot;:[0.4,0.6],&quot;c&quot;:[0.4,1.0],&quot;mean&quot;:&quot;0.6&quot;,&quot;variance&quot;:&quot;0.24&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.65],&quot;y&quot;:[0.35,0.65],&quot;c&quot;:[0.35,1.0],&quot;mean&quot;:&quot;0.65&quot;,&quot;variance&quot;:&quot;0.2275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.7],&quot;y&quot;:[0.3,0.7],&quot;c&quot;:[0.3,1.0],&quot;mean&quot;:&quot;0.7&quot;,&quot;variance&quot;:&quot;0.21&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.75],&quot;y&quot;:[0.25,0.75],&quot;c&quot;:[0.25,1.0],&quot;mean&quot;:&quot;0.75&quot;,&quot;variance&quot;:&quot;0.1875&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.8],&quot;y&quot;:[0.2,0.8],&quot;c&quot;:[0.2,1.0],&quot;mean&quot;:&quot;0.8&quot;,&quot;variance&quot;:&quot;0.16&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.85],&quot;y&quot;:[0.15,0.85],&quot;c&quot;:[0.15,1.0],&quot;mean&quot;:&quot;0.85&quot;,&quot;variance&quot;:&quot;0.1275&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.9],&quot;y&quot;:[0.1,0.9],&quot;c&quot;:[0.1,1.0],&quot;mean&quot;:&quot;0.9&quot;,&quot;variance&quot;:&quot;0.09&quot;,&quot;mass&quot;:1.0},{&quot;p&quot;:[0.95],&quot;y&quot;:[0.05,0.95],&quot;c&quot;:[0.05,1.0],&quot;mean&quot;:&quot;0.95&quot;,&quot;variance&quot;:&quot;0.0475&quot;,&quot;mass&quot;:1.0}],&quot;cutoff&quot;:0}&lt;/script&gt;&lt;script&gt;
+&#39;use strict&#39;;
+const D=JSON.parse(document.getElementById(&#39;labdata&#39;).textContent), mode=&#39;sample&#39;, A=document.getElementById(&#39;app&#39;);
+const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;&#39;]/g,c=&gt;({&#39;&amp;&#39;:&#39;&amp;amp;&#39;,&#39;&lt;&#39;:&#39;&amp;lt;&#39;,&#39;&gt;&#39;:&#39;&amp;gt;&#39;,&#39;&quot;&#39;:&#39;&amp;quot;&#39;,&quot;&#39;&quot;:&#39;&amp;#39;&#39;}[c]));
+const fmt=x=&gt;typeof x===&#39;number&#39;?(Math.abs(x)&gt;0&amp;&amp;Math.abs(x)&lt;.0001?x.toExponential(2):Number(x.toPrecision(4)).toString()):x;
+const pct=x=&gt;(100*x).toFixed(2)+&#39;%&#39;; const sum=a=&gt;a.reduce((s,x)=&gt;s+x,0);
+const slider=(id,label,vals,idx)=&gt;`&lt;div class=&quot;ctl&quot;&gt;&lt;label for=&quot;${id}&quot;&gt;${esc(label)} &lt;output id=&quot;${id}out&quot;&gt;${esc(fmt(vals[idx]))}&lt;/output&gt;&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;${id}&quot; min=&quot;0&quot; max=&quot;${vals.length-1}&quot; value=&quot;${idx}&quot; step=&quot;1&quot; aria-label=&quot;${esc(label)}&quot;&gt;&lt;/div&gt;`;
+const ctrl=(id,vals,cb)=&gt;{let e=document.getElementById(id);e.addEventListener(&#39;input&#39;,()=&gt;{document.getElementById(id+&#39;out&#39;).textContent=fmt(vals[+e.value]);cb(+e.value)});};
+const stats=items=&gt;items.map(([k,v])=&gt;`&lt;div class=&quot;stat&quot;&gt;&lt;small&gt;${esc(k)}&lt;/small&gt;&lt;strong&gt;${esc(v)}&lt;/strong&gt;&lt;/div&gt;`).join(&#39;&#39;);
+function graph(x, series, opt={}){
+ const W=640,H=285,L=63,R=19,T=15,B=49,pw=W-L-R,ph=H-T-B;
+ let lo=x[0],hi=x[x.length-1]; if(opt.discrete){lo-=.5;hi+=.5;} const px=v=&gt;L+(v-lo)/(hi-lo)*pw;
+ let yMax=opt.yMax||Math.max(.0001,...series.flatMap(s=&gt;s.y.filter(v=&gt;v!==null&amp;&amp;Number.isFinite(v))))*1.13;const py=v=&gt;H-B-ph*Math.max(0,Math.min(yMax,v))/yMax;
+ let parts=[`&lt;svg class=&quot;graph&quot; viewBox=&quot;0 0 ${W} ${H}&quot; role=&quot;img&quot; aria-label=&quot;${esc(opt.title||&#39;Interactive distribution plot&#39;)}&quot;&gt;&lt;title&gt;${esc(opt.title||&#39;Interactive distribution plot&#39;)}&lt;/title&gt;`];
+ for(let i=0;i&lt;=4;i++){let v=i*yMax/4,y=py(v);parts.push(`&lt;path d=&quot;M${L} ${y}H${W-R}&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;1&quot;/&gt;&lt;text x=&quot;${L-8}&quot; y=&quot;${y+4}&quot; text-anchor=&quot;end&quot; fill=&quot;var(--muted)&quot; font-size=&quot;11&quot;&gt;${fmt(v)}&lt;/text&gt;`);}
+ let ticks=opt.discrete&amp;&amp;x.length&lt;10?x:Array.from({length:6},(_,i)=&gt;opt.discrete?Math.round(x[0]+(x.at(-1)-x[0])*i/5):x[0]+(x.at(-1)-x[0])*i/5);for(let v of [...new Set(ticks)])parts.push(`&lt;text x=&quot;${px(v)}&quot; y=&quot;${H-B+19}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--muted)&quot; font-size=&quot;11&quot;&gt;${fmt(v)}&lt;/text&gt;`);
+ const pathFor=(y,step)=&gt;{let p=&#39;&#39;,prev=false,prevY;for(let i=0;i&lt;x.length;i++){let v=y[i];if(v===null||!Number.isFinite(v)){prev=false;continue;}let a=px(x[i]),b=py(v);p+=prev?(step?`H${a}V${b}`:`L${a} ${b}`):`M${a} ${b}`;prev=true;prevY=b;}return p;};
+ if(opt.shade&amp;&amp;!opt.discrete){let inds=x.map((v,i)=&gt;opt.shade(v,i)?i:-1).filter(i=&gt;i&gt;=0);if(inds.length&gt;1){let y=series[0].y;let p=`M${px(x[inds[0]])} ${py(0)}`;for(let i of inds)p+=`L${px(x[i])} ${py(y[i]??yMax)}`;p+=`L${px(x[inds.at(-1)])} ${py(0)}Z`;parts.push(`&lt;path d=&quot;${p}&quot; fill=&quot;var(--blue)&quot; opacity=&quot;.24&quot;/&gt;`);}}
+ for(let [j,s] of series.entries()){
+  const col=s.color||&#39;var(--blue)&#39;;if(opt.discrete&amp;&amp;s.bars!==false&amp;&amp;!opt.step){let w=pw/(x.length)*.78/(series.length&gt;1?2:1);for(let i=0;i&lt;x.length;i++){let v=s.y[i];if(v===null||v&lt;=0)continue;let a=px(x[i])-w/2+(series.length&gt;1?(j===0?-w/2:w/2):0);let fill=opt.shade&amp;&amp;!opt.shade(x[i],i)?&#39;.25&#39;:&#39;.85&#39;;parts.push(`&lt;rect x=&quot;${a}&quot; y=&quot;${py(v)}&quot; width=&quot;${w}&quot; height=&quot;${py(0)-py(v)}&quot; fill=&quot;${col}&quot; opacity=&quot;${fill}&quot;&gt;&lt;title&gt;x=${fmt(x[i])}, ${fmt(v)}&lt;/title&gt;&lt;/rect&gt;`);}}
+  else if(s.hist){for(let i=0;i&lt;s.hist.length;i++){let [a,b,v]=s.hist[i];parts.push(`&lt;rect x=&quot;${px(a)}&quot; y=&quot;${py(v)}&quot; width=&quot;${Math.max(0,px(b)-px(a)-.7)}&quot; height=&quot;${py(0)-py(v)}&quot; fill=&quot;${col}&quot; opacity=&quot;.38&quot;&gt;&lt;title&gt;${fmt(a)}–${fmt(b)}: ${fmt(v)}&lt;/title&gt;&lt;/rect&gt;`);}}
+  else parts.push(`&lt;path d=&quot;${pathFor(s.y,opt.step)}&quot; stroke=&quot;${col}&quot; stroke-width=&quot;${s.dash?1.8:2.7}&quot; ${s.dash?&#39;stroke-dasharray=&quot;6 4&quot;&#39;:&#39;&#39;} fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;`);
+ }
+ if(opt.mark!==undefined){let a=px(opt.mark);if(a&gt;=L&amp;&amp;a&lt;=W-R)parts.push(`&lt;path d=&quot;M${a} ${T}V${H-B}&quot; stroke=&quot;var(--orange)&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;4 4&quot;/&gt;`);}
+ parts.push(`&lt;path d=&quot;M${L} ${T}V${H-B}H${W-R}&quot; stroke=&quot;var(--muted)&quot; fill=&quot;none&quot;/&gt;&lt;text x=&quot;${L+pw/2}&quot; y=&quot;${H-5}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot;&gt;${esc(opt.xlabel||&#39;Possible value (x)&#39;)}&lt;/text&gt;&lt;text x=&quot;15&quot; y=&quot;${T+ph/2}&quot; transform=&quot;rotate(-90 15 ${T+ph/2})&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot;&gt;${esc(opt.ylabel||(opt.discrete?&#39;Probability mass&#39;:&#39;Probability density&#39;))}&lt;/text&gt;&lt;/svg&gt;`);return parts.join(&#39;&#39;);
+}
+function rng(seed){let a=seed&gt;&gt;&gt;0;return ()=&gt;{a=(1664525*a+1013904223)&gt;&gt;&gt;0;return(a+.5)/4294967296;};}
+function sampler(id,p,r){const N=()=&gt;Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());const E=()=&gt;-Math.log(r());const G=a=&gt;{if(a&lt;1)return G(a+1)*Math.pow(r(),1/a);let d=a-1/3,c=1/Math.sqrt(9*d);while(true){let z=N(),v=1+c*z;if(v&lt;=0)continue;v=v*v*v;let u=r();if(u&lt;1-.0331*z**4||Math.log(u)&lt;.5*z*z+d*(1-v+Math.log(v)))return d*v;}};const Pois=m=&gt;{let k=0,s=0;while((s+=E())&lt;=m)k++;return k;};switch(id){case&#39;normal&#39;:return p[0]+p[1]*N();case&#39;standard-normal&#39;:return N();case&#39;bernoulli&#39;:return +(r()&lt;p[0]);case&#39;binomial&#39;:return sum(Array.from({length:p[0]},()=&gt;+(r()&lt;p[1])));case&#39;geometric&#39;:return Math.floor(Math.log(r())/Math.log(1-p[0]));case&#39;poisson&#39;:return Pois(p[0]);case&#39;negative-binomial&#39;:return Pois(G(p[1])*p[0]/p[1]);case&#39;exponential&#39;:return E()/p[0];case&#39;gamma&#39;:return G(p[0])/p[1];case&#39;weibull&#39;:return p[1]*E()**(1/p[0]);case&#39;uniform&#39;:return p[0]+r()*(p[1]-p[0]);case&#39;lognormal&#39;:return Math.exp(p[0]+p[1]*N());case&#39;beta&#39;:{let a=G(p[0]),b=G(p[1]);return a/(a+b);}case&#39;student-t&#39;:return N()/Math.sqrt(2*G(p[0]/2)/p[0]);case&#39;chi-squared&#39;:return 2*G(p[0]/2);case&#39;f&#39;:return (2*G(p[0]/2)/p[0])/(2*G(p[1]/2)/p[1]);default:throw Error(id);}}
+function distribution(){let idx=D.params.map(p=&gt;p.values.indexOf(p.default)),base=idx.slice(), x=D.x, discrete=D.discrete;let state=()=&gt;D.states.find(s=&gt;s.p.every((v,i)=&gt;v===D.params[i].values[idx[i]]));const baseState=state();let cut=x.findIndex(v=&gt;v&gt;=D.cutoff),lower=Math.max(0,cut-Math.ceil(x.length/6)),probType=&#39;lower&#39;,view=&#39;density&#39;,n=100,seed=12345;let labels={shape:&#39;Explore the parameters&#39;,prob:&#39;Explore probabilities and the CDF&#39;,sample:&#39;From distribution to observed data&#39;};
+ A.innerHTML=`&lt;h3&gt;${esc(D.title)} · ${labels[mode]}&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;${mode===&#39;shape&#39;?&#39;Change one parameter at a time. The gray reference preserves the starting distribution.&#39;:mode===&#39;prob&#39;?&#39;Change the cutoff or interval. Switch between the mass/density and cumulative views.&#39;:&#39;Generate independent random observations; compare empirical frequencies with the theoretical model.&#39;}&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;${D.params.map((p,i)=&gt;slider(&#39;p&#39;+i,p.label,p.values,idx[i])).join(&#39;&#39;)||&#39;&lt;small&gt;Reference distribution: μ = 0, σ = 1 (fixed).&lt;/small&gt;&#39;}&lt;/div&gt;&lt;div id=&quot;extra&quot;&gt;&lt;/div&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;&lt;div class=&quot;stats&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div class=&quot;status&quot; id=&quot;note&quot;&gt;&lt;/div&gt;&lt;div class=&quot;toolbar&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;Reset&lt;/button&gt;${mode===&#39;sample&#39;?&#39;&lt;button type=&quot;button&quot; id=&quot;new&quot;&gt;Generate new sample&lt;/button&gt;&#39;:&#39;&#39;}&lt;/div&gt;`;
+ if(mode===&#39;prob&#39;){document.getElementById(&#39;extra&#39;).innerHTML=`&lt;div class=&quot;toolbar&quot;&gt;&lt;label for=&quot;probtype&quot;&gt;Event:&lt;/label&gt;&lt;select id=&quot;probtype&quot;&gt;&lt;option value=&quot;lower&quot;&gt;X ≤ b&lt;/option&gt;&lt;option value=&quot;upper&quot;&gt;X &gt; b&lt;/option&gt;&lt;option value=&quot;interval&quot;&gt;a &amp;lt; X ≤ b&lt;/option&gt;&lt;option value=&quot;exact&quot;&gt;X = b&lt;/option&gt;&lt;/select&gt;&lt;label for=&quot;view&quot;&gt;View:&lt;/label&gt;&lt;select id=&quot;view&quot;&gt;&lt;option value=&quot;density&quot;&gt;${discrete?&#39;Mass&#39;:&#39;Density&#39;}&lt;/option&gt;&lt;option value=&quot;cdf&quot;&gt;CDF&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;controls&quot;&gt;&lt;div id=&quot;lowerwrap&quot; hidden&gt;${slider(&#39;lower&#39;,&#39;Lower cutoff a&#39;,x,lower)}&lt;/div&gt;${slider(&#39;cut&#39;,&#39;Cutoff b&#39;,x,cut)}&lt;/div&gt;`;ctrl(&#39;cut&#39;,x,i=&gt;{cut=i;if(lower&gt;cut){lower=cut;document.getElementById(&#39;lower&#39;).value=lower;document.getElementById(&#39;lowerout&#39;).textContent=fmt(x[lower]);}render();});ctrl(&#39;lower&#39;,x,i=&gt;{lower=Math.min(i,cut);document.getElementById(&#39;lower&#39;).value=lower;document.getElementById(&#39;lowerout&#39;).textContent=fmt(x[lower]);render();});document.getElementById(&#39;probtype&#39;).onchange=e=&gt;{probType=e.target.value;document.getElementById(&#39;lowerwrap&#39;).hidden=probType!==&#39;interval&#39;;render();};document.getElementById(&#39;view&#39;).onchange=e=&gt;{view=e.target.value;render();};}
+ if(mode===&#39;sample&#39;){let ns=[10,25,50,100,250,500,1000,2500];document.getElementById(&#39;extra&#39;).innerHTML=`&lt;div class=&quot;controls&quot;&gt;${slider(&#39;n&#39;,&#39;Sample size&#39;,ns,3)}&lt;/div&gt;`;ctrl(&#39;n&#39;,ns,i=&gt;{n=ns[i];render();});document.getElementById(&#39;new&#39;).onclick=()=&gt;{seed=(seed+9973)&gt;&gt;&gt;0;render();};}
+ D.params.forEach((p,i)=&gt;ctrl(&#39;p&#39;+i,p.values,j=&gt;{idx[i]=j;render();}));
+ function render(){let s=state(), chart=document.getElementById(&#39;chart&#39;), out=document.getElementById(&#39;stats&#39;), note=document.getElementById(&#39;note&#39;),leg=document.getElementById(&#39;legend&#39;);let tail=s.mass&lt;.9999?` Displayed range contains ${pct(s.mass)} of the model probability; tails outside it are not discarded from calculations.`:&#39;&#39;;let singular=s.y.some(v=&gt;v===null)?&#39; Infinite endpoint density is not drawn; the density can be unbounded while total area remains 1.&#39;:&#39;&#39;;
+  if(mode===&#39;shape&#39;){chart.innerHTML=graph(x,[{y:s.y},{y:baseState.y,color:&#39;var(--muted)&#39;,dash:true,bars:discrete}],{discrete,title:D.title+&#39; parameter exploration&#39;});out.innerHTML=stats([[&#39;Mean&#39;,s.mean],[&#39;Variance&#39;,s.variance],[&#39;Probability in view&#39;,pct(s.mass)]]);leg.innerHTML=&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Current distribution&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key ref&quot;&gt;&lt;/i&gt;Reference&lt;/span&gt;&#39;;note.textContent=&#39;Vertical scale adjusts to the curve; compare the numerical variance as well as width.&#39;+tail+singular;}
+  else if(mode===&#39;prob&#39;){let b=x[cut],a=x[lower],cb=s.c[cut],ca=s.c[lower],p=probType===&#39;lower&#39;?cb:probType===&#39;upper&#39;?1-cb:probType===&#39;interval&#39;?cb-ca:discrete?s.y[cut]:0;let ev=probType===&#39;lower&#39;?`X ≤ ${fmt(b)}`:probType===&#39;upper&#39;?`X &gt; ${fmt(b)}`:probType===&#39;interval&#39;?`${fmt(a)} &lt; X ≤ ${fmt(b)}`:`X = ${fmt(b)}`;let shade=(v,i)=&gt;probType===&#39;lower&#39;?i&lt;=cut:probType===&#39;upper&#39;?discrete?i&gt;cut:i&gt;=cut:probType===&#39;interval&#39;? (discrete?i&gt;lower:i&gt;=lower)&amp;&amp;i&lt;=cut:discrete&amp;&amp;i===cut;chart.innerHTML=view===&#39;cdf&#39;?graph(x,[{y:s.c}],{discrete,step:discrete,yMax:1,mark:b,ylabel:&#39;Cumulative probability&#39;,title:&#39;Cumulative distribution function&#39;}):graph(x,[{y:s.y}],{discrete,shade,mark:b,title:&#39;Selected probability event&#39;});out.innerHTML=stats([[`P(${ev})`,pct(p)],[&#39;F(b)&#39;,fmt(cb)],[&#39;F(a)&#39;,probType===&#39;interval&#39;?fmt(ca):&#39;—&#39;]]);leg.innerHTML=view===&#39;cdf&#39;?&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;F(x)&lt;/span&gt;&#39;:&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Selected event (shaded)&lt;/span&gt;&#39;;note.textContent=(view===&#39;cdf&#39;?&#39;CDF gives P(X ≤ x), including probability left of the displayed range.&#39;:discrete?&#39;Probability is the sum of selected bars.&#39;:&#39;Probability is area, not curve height; an exact continuous value has probability zero.&#39;)+tail+singular;}
+  else{let r=rng(seed),v=Array.from({length:n},()=&gt;sampler(D.id,s.p,r)),m=sum(v)/n,sv=sum(v.map(a=&gt;(a-m)**2))/(n-1),lo=x[0],hi=x.at(-1),outside=v.filter(a=&gt;a&lt;lo||a&gt;hi).length;let ser, ymax;if(discrete){let f=x.map(k=&gt;v.filter(a=&gt;a===k).length/n);ser=[{y:f,color:&#39;var(--teal)&#39;},{y:s.y,color:&#39;var(--blue)&#39;}];}else{let bins=24,w=(hi-lo)/bins,h=Array.from({length:bins},(_,i)=&gt;{let a=lo+i*w,b=a+w;return[a,b,v.filter(z=&gt;z&gt;=a&amp;&amp;(i===bins-1?z&lt;=b:z&lt;b)).length/(n*w)];});ser=[{y:h.map(a=&gt;a[2]),hist:h,color:&#39;var(--teal)&#39;},{y:s.y,color:&#39;var(--blue)&#39;}];}chart.innerHTML=graph(x,ser,{discrete,title:&#39;Empirical sample and theoretical model&#39;});out.innerHTML=stats([[&#39;Sample mean&#39;,fmt(m)],[&#39;Sample variance&#39;,fmt(sv)],[&#39;Model mean / variance&#39;,`${s.mean} / ${s.variance}`],[&#39;Outside view&#39;,`${outside} / ${n}`]]);leg.innerHTML=&#39;&lt;span&gt;&lt;i class=&quot;key alt&quot;&gt;&lt;/i&gt;Empirical sample&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Theoretical model&lt;/span&gt;&#39;;note.textContent=&#39;Sample frequencies/densities use all n observations as denominator. Increasing n usually improves agreement, not necessarily monotonically. All observations are simulated.&#39;+singular;}
+ }
+ document.getElementById(&#39;reset&#39;).onclick=()=&gt;{idx=base.slice();D.params.forEach((p,i)=&gt;{document.getElementById(&#39;p&#39;+i).value=idx[i];document.getElementById(&#39;p&#39;+i+&#39;out&#39;).textContent=fmt(p.values[idx[i]]);});if(mode===&#39;sample&#39;){seed=12345;n=100;document.getElementById(&#39;n&#39;).value=3;document.getElementById(&#39;nout&#39;).textContent=&#39;100&#39;;}if(mode===&#39;prob&#39;){cut=x.findIndex(v=&gt;v&gt;=D.cutoff);lower=Math.max(0,cut-Math.ceil(x.length/6));for(let [id,i] of [[&#39;cut&#39;,cut],[&#39;lower&#39;,lower]]){document.getElementById(id).value=i;document.getElementById(id+&#39;out&#39;).textContent=fmt(x[i]);}probType=&#39;lower&#39;;view=&#39;density&#39;;document.getElementById(&#39;probtype&#39;).value=&#39;lower&#39;;document.getElementById(&#39;view&#39;).value=&#39;density&#39;;document.getElementById(&#39;lowerwrap&#39;).hidden=true;}render();};render();
+}
+function relationship(){let i=D.default||0;A.innerHTML=`&lt;h3&gt;${esc(D.title)}&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;${esc(D.subtitle)}&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;${slider(&#39;rel&#39;,D.label,D.values,i)}&lt;/div&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot;&gt;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;${esc(D.names[0])}&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key alt&quot;&gt;&lt;/i&gt;${esc(D.names[1])}&lt;/span&gt;&lt;/div&gt;&lt;div id=&quot;stats&quot; class=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div id=&quot;note&quot; class=&quot;status&quot;&gt;&lt;/div&gt;&lt;button id=&quot;reset&quot;&gt;Reset&lt;/button&gt;`;function render(){let s=D.states[i];document.getElementById(&#39;chart&#39;).innerHTML=graph(D.x,[{y:s.a},{y:s.b,color:&#39;var(--teal)&#39;,dash:!D.discrete}],{discrete:D.discrete,ylabel:D.ylabel,title:D.title,xlabel:D.xlabel});document.getElementById(&#39;stats&#39;).innerHTML=stats(s.metrics||[]);document.getElementById(&#39;note&#39;).textContent=s.note||D.note;}ctrl(&#39;rel&#39;,D.values,j=&gt;{i=j;render();});document.getElementById(&#39;reset&#39;).onclick=()=&gt;{i=D.default||0;document.getElementById(&#39;rel&#39;).value=i;document.getElementById(&#39;relout&#39;).textContent=fmt(D.values[i]);render();};render();}
+function map(){let selected=D.nodes[0].id;A.innerHTML=`&lt;h3&gt;Relationships between probability distributions&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;Select a node or use the menu. Highlighted arrows show direct connections; the descriptions identify the operation and its conditions.&lt;/p&gt;&lt;label for=&quot;dist&quot;&gt;Explore: &lt;/label&gt;&lt;select id=&quot;dist&quot;&gt;${D.nodes.map(n=&gt;`&lt;option value=&quot;${n.id}&quot;&gt;${esc(n.name)}&lt;/option&gt;`).join(&#39;&#39;)}&lt;/select&gt;&lt;div id=&quot;map&quot;&gt;&lt;/div&gt;&lt;div id=&quot;detail&quot; class=&quot;mapdetails&quot;&gt;&lt;/div&gt;`;function render(){let N=Object.fromEntries(D.nodes.map(n=&gt;[n.id,n]));let svg=`&lt;svg class=&quot;graph&quot; viewBox=&quot;0 0 640 480&quot; role=&quot;group&quot; aria-label=&quot;Interactive map of distribution relationships&quot;&gt;&lt;defs&gt;&lt;marker id=&quot;arrow&quot; markerWidth=&quot;7&quot; markerHeight=&quot;7&quot; refX=&quot;6&quot; refY=&quot;3&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0L6 3L0 6&quot; stroke=&quot;context-stroke&quot; fill=&quot;none&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;`;for(let e of D.edges){let a=N[e.a],b=N[e.b],dx=b.x-a.x,dy=b.y-a.y;let sx=a.x+Math.sign(dx)*Math.min(58,Math.abs(dx)*.45),sy=a.y+Math.sign(dy)*Math.min(17,Math.abs(dy)*.45),ex=b.x-Math.sign(dx)*Math.min(61,Math.abs(dx)*.45),ey=b.y-Math.sign(dy)*Math.min(20,Math.abs(dy)*.45),on=e.a===selected||e.b===selected;svg+=`&lt;path d=&quot;M${sx} ${sy}L${ex} ${ey}&quot; fill=&quot;none&quot; stroke=&quot;${on?&#39;var(--blue)&#39;:&#39;var(--muted)&#39;}&quot; stroke-width=&quot;${on?2.4:1}&quot; opacity=&quot;${on?1:.29}&quot; marker-end=&quot;url(#arrow)&quot;&gt;&lt;title&gt;${esc(e.text)}&lt;/title&gt;&lt;/path&gt;`;}for(let n of D.nodes){svg+=`&lt;g tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;${esc(n.name)}&quot; data-id=&quot;${n.id}&quot; class=&quot;node&quot;&gt;&lt;rect x=&quot;${n.x-59}&quot; y=&quot;${n.y-17}&quot; width=&quot;118&quot; height=&quot;34&quot; rx=&quot;6&quot; fill=&quot;${n.id===selected?&#39;var(--panel)&#39;:&#39;var(--bg)&#39;}&quot; stroke=&quot;${n.id===selected?&#39;var(--blue)&#39;:&#39;var(--line)&#39;}&quot; stroke-width=&quot;${n.id===selected?2.5:1.1}&quot;/&gt;&lt;text x=&quot;${n.x}&quot; y=&quot;${n.y+4}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot; font-weight=&quot;${n.id===selected?700:500}&quot;&gt;${esc(n.name)}&lt;/text&gt;&lt;/g&gt;`;}svg+=&#39;&lt;/svg&gt;&#39;;document.getElementById(&#39;map&#39;).innerHTML=svg;document.querySelectorAll(&#39;.node&#39;).forEach(el=&gt;{const go=()=&gt;{selected=el.dataset.id;document.getElementById(&#39;dist&#39;).value=selected;render();};el.onclick=go;el.onkeydown=e=&gt;{if(e.key===&#39;Enter&#39;||e.key===&#39; &#39;){e.preventDefault();go();document.querySelector(`[data-id=&quot;${selected}&quot;]`).focus();}};});document.getElementById(&#39;detail&#39;).innerHTML=`&lt;strong&gt;${esc(N[selected].name)}&lt;/strong&gt;`+D.edges.filter(e=&gt;e.a===selected||e.b===selected).map(e=&gt;`&lt;p&gt;&lt;b&gt;${esc(N[e.a].name)} → ${esc(N[e.b].name)}&lt;/b&gt;: ${esc(e.text)}&lt;/p&gt;`).join(&#39;&#39;);}document.getElementById(&#39;dist&#39;).onchange=e=&gt;{selected=e.target.value;render();};render();}
+if(mode===&#39;map&#39;)map();else if(mode===&#39;relationship&#39;)relationship();else distribution();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;">
+</iframe>
+<p>The empirical proportion is a random estimate of p. This relationship between individual binary outcomes and their aggregate proportion motivates the binomial family.</p>
+</div>
+<div id="relationships-with-other-distributions-2" class="section level2 unnumbered hasAnchor">
+<h2>Relationships with Other Distributions<a href="bernoulli-distribution.html#relationships-with-other-distributions-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Summing <span class="math inline">\(n\)</span> independent Bernoulli variables with common probability <span class="math inline">\(p\)</span> produces a binomial count. When <span class="math inline">\(n=1\)</span>, the binomial is exactly Bernoulli. Changing the number of trials changes the support from two possible values to <span class="math inline">\(n+1\)</span>. The graph compares the single-trial mass with the distribution of the sum. If, instead of fixing the number of trials, we count failures until the first success, we obtain the geometric distribution. The distinction is what is fixed by design and what is random.</p>
+<iframe title="bernoulli-binomial relationship interactive visualization" sandbox="allow-scripts" loading="lazy" style="width:100%;height:600px;border:0;display:block;" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;style&gt;
+:root{color-scheme:light dark;--bg:#fff;--ink:#233243;--muted:#536578;--line:#d9e2eb;--blue:#306b9f;--teal:#078676;--panel:#f3f7fb;--orange:#b66b16} @media(prefers-color-scheme:dark){:root{--bg:#17212c;--ink:#e2eaf3;--muted:#b8c7d6;--line:#3c5062;--blue:#77b8f4;--teal:#58cbb5;--panel:#243545;--orange:#f3b366}} *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}.wrap{padding:16px;border:1px solid var(--line);border-radius:12px;min-height:100vh}h3{font-size:17px;margin:0 0 4px}p{margin:5px 0 12px}.muted,small{color:var(--muted)}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;margin:12px 0}.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}.ctl input[type=range]{width:100%;accent-color:var(--blue)}button,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:5px;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stat{flex:1;min-width:120px;background:var(--panel);padding:9px 11px;border-radius:6px}.stat strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}.stat small{display:block}.graph{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:4px 0}.key{display:inline-block;width:16px;height:4px;vertical-align:middle;margin-right:5px;background:var(--blue)}.alt{background:var(--teal)}.ref{background:var(--muted)}.status{font-size:13px;color:var(--muted);min-height:20px}.mapdetails{border-left:3px solid var(--blue);padding:6px 10px;margin-top:10px}.mapdetails p{margin:4px 0}.node{cursor:pointer}.node:focus{outline:none}.node:focus rect{stroke-width:3}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px} @media(max-width:450px){.wrap{padding:10px}.controls{grid-template-columns:1fr}.stat{min-width:95px}.stat strong{font-size:16px}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;wrap&quot; id=&quot;app&quot;&gt;&lt;/main&gt;&lt;script type=&quot;application/json&quot; id=&quot;labdata&quot;&gt;{&quot;title&quot;:&quot;From one outcome to a sum of outcomes&quot;,&quot;subtitle&quot;:&quot;Compare a sum of n independent Bernoulli trials with the single-trial distribution.&quot;,&quot;label&quot;:&quot;Number of trials n&quot;,&quot;values&quot;:[1,2,3,5,10,15,20,30],&quot;x&quot;:[0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,28.0,29.0,30.0],&quot;states&quot;:[{&quot;a&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;b&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;metrics&quot;:[[&quot;Expected count&quot;,&quot;0.5&quot;],[&quot;Count variance&quot;,&quot;0.25&quot;]],&quot;note&quot;:&quot;At n = 1 the distributions coincide. As n increases, the support and expected count grow.&quot;},{&quot;a&quot;:[0.25,0.5,0.25,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;b&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;metrics&quot;:[[&quot;Expected count&quot;,&quot;1&quot;],[&quot;Count variance&quot;,&quot;0.5&quot;]],&quot;note&quot;:&quot;At n = 1 the distributions coincide. As n increases, the support and expected count grow.&quot;},{&quot;a&quot;:[0.125,0.375,0.375,0.125,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;b&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;metrics&quot;:[[&quot;Expected count&quot;,&quot;1.5&quot;],[&quot;Count variance&quot;,&quot;0.75&quot;]],&quot;note&quot;:&quot;At n = 1 the distributions coincide. As n increases, the support and expected count grow.&quot;},{&quot;a&quot;:[0.03125,0.15625,0.3125,0.3125,0.15625,0.03125,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;b&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;metrics&quot;:[[&quot;Expected count&quot;,&quot;2.5&quot;],[&quot;Count variance&quot;,&quot;1.25&quot;]],&quot;note&quot;:&quot;At n = 1 the distributions coincide. As n increases, the support and expected count grow.&quot;},{&quot;a&quot;:[0.00097656,0.00976563,0.04394531,0.1171875,0.20507812,0.24609375,0.20507812,0.1171875,0.04394531,0.00976563,0.00097656,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;b&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;metrics&quot;:[[&quot;Expected count&quot;,&quot;5&quot;],[&quot;Count variance&quot;,&quot;2.5&quot;]],&quot;note&quot;:&quot;At n = 1 the distributions coincide. As n increases, the support and expected count grow.&quot;},{&quot;a&quot;:[3.052e-05,0.00045776,0.00320435,0.0138855,0.04165649,0.09164429,0.15274048,0.19638062,0.19638062,0.15274048,0.09164429,0.04165649,0.0138855,0.00320435,0.00045776,3.052e-05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;b&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;metrics&quot;:[[&quot;Expected count&quot;,&quot;7.5&quot;],[&quot;Count variance&quot;,&quot;3.75&quot;]],&quot;note&quot;:&quot;At n = 1 the distributions coincide. As n increases, the support and expected count grow.&quot;},{&quot;a&quot;:[9.5e-07,1.907e-05,0.0001812,0.00108719,0.00462055,0.01478577,0.03696442,0.07392883,0.12013435,0.16017914,0.17619705,0.16017914,0.12013435,0.07392883,0.03696442,0.01478577,0.00462055,0.00108719,0.0001812,1.907e-05,9.5e-07,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;b&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;metrics&quot;:[[&quot;Expected count&quot;,&quot;10&quot;],[&quot;Count variance&quot;,&quot;5&quot;]],&quot;note&quot;:&quot;At n = 1 the distributions coincide. As n increases, the support and expected count grow.&quot;},{&quot;a&quot;:[0.0,3e-08,4.1e-07,3.78e-06,2.552e-05,0.00013272,0.000553,0.00189599,0.00545096,0.01332457,0.0279816,0.05087564,0.08055309,0.11153505,0.13543542,0.14446445,0.13543542,0.11153505,0.08055309,0.05087564,0.0279816,0.01332457,0.00545096,0.00189599,0.000553,0.00013272,2.552e-05,3.78e-06,4.1e-07,3e-08,0.0],&quot;b&quot;:[0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],&quot;metrics&quot;:[[&quot;Expected count&quot;,&quot;15&quot;],[&quot;Count variance&quot;,&quot;7.5&quot;]],&quot;note&quot;:&quot;At n = 1 the distributions coincide. As n increases, the support and expected count grow.&quot;}],&quot;names&quot;:[&quot;Binomial(n, 0.5)&quot;,&quot;Bernoulli(0.5)&quot;],&quot;discrete&quot;:true,&quot;default&quot;:0,&quot;ylabel&quot;:null,&quot;xlabel&quot;:null}&lt;/script&gt;&lt;script&gt;
+&#39;use strict&#39;;
+const D=JSON.parse(document.getElementById(&#39;labdata&#39;).textContent), mode=&#39;relationship&#39;, A=document.getElementById(&#39;app&#39;);
+const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;&#39;]/g,c=&gt;({&#39;&amp;&#39;:&#39;&amp;amp;&#39;,&#39;&lt;&#39;:&#39;&amp;lt;&#39;,&#39;&gt;&#39;:&#39;&amp;gt;&#39;,&#39;&quot;&#39;:&#39;&amp;quot;&#39;,&quot;&#39;&quot;:&#39;&amp;#39;&#39;}[c]));
+const fmt=x=&gt;typeof x===&#39;number&#39;?(Math.abs(x)&gt;0&amp;&amp;Math.abs(x)&lt;.0001?x.toExponential(2):Number(x.toPrecision(4)).toString()):x;
+const pct=x=&gt;(100*x).toFixed(2)+&#39;%&#39;; const sum=a=&gt;a.reduce((s,x)=&gt;s+x,0);
+const slider=(id,label,vals,idx)=&gt;`&lt;div class=&quot;ctl&quot;&gt;&lt;label for=&quot;${id}&quot;&gt;${esc(label)} &lt;output id=&quot;${id}out&quot;&gt;${esc(fmt(vals[idx]))}&lt;/output&gt;&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;${id}&quot; min=&quot;0&quot; max=&quot;${vals.length-1}&quot; value=&quot;${idx}&quot; step=&quot;1&quot; aria-label=&quot;${esc(label)}&quot;&gt;&lt;/div&gt;`;
+const ctrl=(id,vals,cb)=&gt;{let e=document.getElementById(id);e.addEventListener(&#39;input&#39;,()=&gt;{document.getElementById(id+&#39;out&#39;).textContent=fmt(vals[+e.value]);cb(+e.value)});};
+const stats=items=&gt;items.map(([k,v])=&gt;`&lt;div class=&quot;stat&quot;&gt;&lt;small&gt;${esc(k)}&lt;/small&gt;&lt;strong&gt;${esc(v)}&lt;/strong&gt;&lt;/div&gt;`).join(&#39;&#39;);
+function graph(x, series, opt={}){
+ const W=640,H=285,L=63,R=19,T=15,B=49,pw=W-L-R,ph=H-T-B;
+ let lo=x[0],hi=x[x.length-1]; if(opt.discrete){lo-=.5;hi+=.5;} const px=v=&gt;L+(v-lo)/(hi-lo)*pw;
+ let yMax=opt.yMax||Math.max(.0001,...series.flatMap(s=&gt;s.y.filter(v=&gt;v!==null&amp;&amp;Number.isFinite(v))))*1.13;const py=v=&gt;H-B-ph*Math.max(0,Math.min(yMax,v))/yMax;
+ let parts=[`&lt;svg class=&quot;graph&quot; viewBox=&quot;0 0 ${W} ${H}&quot; role=&quot;img&quot; aria-label=&quot;${esc(opt.title||&#39;Interactive distribution plot&#39;)}&quot;&gt;&lt;title&gt;${esc(opt.title||&#39;Interactive distribution plot&#39;)}&lt;/title&gt;`];
+ for(let i=0;i&lt;=4;i++){let v=i*yMax/4,y=py(v);parts.push(`&lt;path d=&quot;M${L} ${y}H${W-R}&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;1&quot;/&gt;&lt;text x=&quot;${L-8}&quot; y=&quot;${y+4}&quot; text-anchor=&quot;end&quot; fill=&quot;var(--muted)&quot; font-size=&quot;11&quot;&gt;${fmt(v)}&lt;/text&gt;`);}
+ let ticks=opt.discrete&amp;&amp;x.length&lt;10?x:Array.from({length:6},(_,i)=&gt;opt.discrete?Math.round(x[0]+(x.at(-1)-x[0])*i/5):x[0]+(x.at(-1)-x[0])*i/5);for(let v of [...new Set(ticks)])parts.push(`&lt;text x=&quot;${px(v)}&quot; y=&quot;${H-B+19}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--muted)&quot; font-size=&quot;11&quot;&gt;${fmt(v)}&lt;/text&gt;`);
+ const pathFor=(y,step)=&gt;{let p=&#39;&#39;,prev=false,prevY;for(let i=0;i&lt;x.length;i++){let v=y[i];if(v===null||!Number.isFinite(v)){prev=false;continue;}let a=px(x[i]),b=py(v);p+=prev?(step?`H${a}V${b}`:`L${a} ${b}`):`M${a} ${b}`;prev=true;prevY=b;}return p;};
+ if(opt.shade&amp;&amp;!opt.discrete){let inds=x.map((v,i)=&gt;opt.shade(v,i)?i:-1).filter(i=&gt;i&gt;=0);if(inds.length&gt;1){let y=series[0].y;let p=`M${px(x[inds[0]])} ${py(0)}`;for(let i of inds)p+=`L${px(x[i])} ${py(y[i]??yMax)}`;p+=`L${px(x[inds.at(-1)])} ${py(0)}Z`;parts.push(`&lt;path d=&quot;${p}&quot; fill=&quot;var(--blue)&quot; opacity=&quot;.24&quot;/&gt;`);}}
+ for(let [j,s] of series.entries()){
+  const col=s.color||&#39;var(--blue)&#39;;if(opt.discrete&amp;&amp;s.bars!==false&amp;&amp;!opt.step){let w=pw/(x.length)*.78/(series.length&gt;1?2:1);for(let i=0;i&lt;x.length;i++){let v=s.y[i];if(v===null||v&lt;=0)continue;let a=px(x[i])-w/2+(series.length&gt;1?(j===0?-w/2:w/2):0);let fill=opt.shade&amp;&amp;!opt.shade(x[i],i)?&#39;.25&#39;:&#39;.85&#39;;parts.push(`&lt;rect x=&quot;${a}&quot; y=&quot;${py(v)}&quot; width=&quot;${w}&quot; height=&quot;${py(0)-py(v)}&quot; fill=&quot;${col}&quot; opacity=&quot;${fill}&quot;&gt;&lt;title&gt;x=${fmt(x[i])}, ${fmt(v)}&lt;/title&gt;&lt;/rect&gt;`);}}
+  else if(s.hist){for(let i=0;i&lt;s.hist.length;i++){let [a,b,v]=s.hist[i];parts.push(`&lt;rect x=&quot;${px(a)}&quot; y=&quot;${py(v)}&quot; width=&quot;${Math.max(0,px(b)-px(a)-.7)}&quot; height=&quot;${py(0)-py(v)}&quot; fill=&quot;${col}&quot; opacity=&quot;.38&quot;&gt;&lt;title&gt;${fmt(a)}–${fmt(b)}: ${fmt(v)}&lt;/title&gt;&lt;/rect&gt;`);}}
+  else parts.push(`&lt;path d=&quot;${pathFor(s.y,opt.step)}&quot; stroke=&quot;${col}&quot; stroke-width=&quot;${s.dash?1.8:2.7}&quot; ${s.dash?&#39;stroke-dasharray=&quot;6 4&quot;&#39;:&#39;&#39;} fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;`);
+ }
+ if(opt.mark!==undefined){let a=px(opt.mark);if(a&gt;=L&amp;&amp;a&lt;=W-R)parts.push(`&lt;path d=&quot;M${a} ${T}V${H-B}&quot; stroke=&quot;var(--orange)&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;4 4&quot;/&gt;`);}
+ parts.push(`&lt;path d=&quot;M${L} ${T}V${H-B}H${W-R}&quot; stroke=&quot;var(--muted)&quot; fill=&quot;none&quot;/&gt;&lt;text x=&quot;${L+pw/2}&quot; y=&quot;${H-5}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot;&gt;${esc(opt.xlabel||&#39;Possible value (x)&#39;)}&lt;/text&gt;&lt;text x=&quot;15&quot; y=&quot;${T+ph/2}&quot; transform=&quot;rotate(-90 15 ${T+ph/2})&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot;&gt;${esc(opt.ylabel||(opt.discrete?&#39;Probability mass&#39;:&#39;Probability density&#39;))}&lt;/text&gt;&lt;/svg&gt;`);return parts.join(&#39;&#39;);
+}
+function rng(seed){let a=seed&gt;&gt;&gt;0;return ()=&gt;{a=(1664525*a+1013904223)&gt;&gt;&gt;0;return(a+.5)/4294967296;};}
+function sampler(id,p,r){const N=()=&gt;Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());const E=()=&gt;-Math.log(r());const G=a=&gt;{if(a&lt;1)return G(a+1)*Math.pow(r(),1/a);let d=a-1/3,c=1/Math.sqrt(9*d);while(true){let z=N(),v=1+c*z;if(v&lt;=0)continue;v=v*v*v;let u=r();if(u&lt;1-.0331*z**4||Math.log(u)&lt;.5*z*z+d*(1-v+Math.log(v)))return d*v;}};const Pois=m=&gt;{let k=0,s=0;while((s+=E())&lt;=m)k++;return k;};switch(id){case&#39;normal&#39;:return p[0]+p[1]*N();case&#39;standard-normal&#39;:return N();case&#39;bernoulli&#39;:return +(r()&lt;p[0]);case&#39;binomial&#39;:return sum(Array.from({length:p[0]},()=&gt;+(r()&lt;p[1])));case&#39;geometric&#39;:return Math.floor(Math.log(r())/Math.log(1-p[0]));case&#39;poisson&#39;:return Pois(p[0]);case&#39;negative-binomial&#39;:return Pois(G(p[1])*p[0]/p[1]);case&#39;exponential&#39;:return E()/p[0];case&#39;gamma&#39;:return G(p[0])/p[1];case&#39;weibull&#39;:return p[1]*E()**(1/p[0]);case&#39;uniform&#39;:return p[0]+r()*(p[1]-p[0]);case&#39;lognormal&#39;:return Math.exp(p[0]+p[1]*N());case&#39;beta&#39;:{let a=G(p[0]),b=G(p[1]);return a/(a+b);}case&#39;student-t&#39;:return N()/Math.sqrt(2*G(p[0]/2)/p[0]);case&#39;chi-squared&#39;:return 2*G(p[0]/2);case&#39;f&#39;:return (2*G(p[0]/2)/p[0])/(2*G(p[1]/2)/p[1]);default:throw Error(id);}}
+function distribution(){let idx=D.params.map(p=&gt;p.values.indexOf(p.default)),base=idx.slice(), x=D.x, discrete=D.discrete;let state=()=&gt;D.states.find(s=&gt;s.p.every((v,i)=&gt;v===D.params[i].values[idx[i]]));const baseState=state();let cut=x.findIndex(v=&gt;v&gt;=D.cutoff),lower=Math.max(0,cut-Math.ceil(x.length/6)),probType=&#39;lower&#39;,view=&#39;density&#39;,n=100,seed=12345;let labels={shape:&#39;Explore the parameters&#39;,prob:&#39;Explore probabilities and the CDF&#39;,sample:&#39;From distribution to observed data&#39;};
+ A.innerHTML=`&lt;h3&gt;${esc(D.title)} · ${labels[mode]}&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;${mode===&#39;shape&#39;?&#39;Change one parameter at a time. The gray reference preserves the starting distribution.&#39;:mode===&#39;prob&#39;?&#39;Change the cutoff or interval. Switch between the mass/density and cumulative views.&#39;:&#39;Generate independent random observations; compare empirical frequencies with the theoretical model.&#39;}&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;${D.params.map((p,i)=&gt;slider(&#39;p&#39;+i,p.label,p.values,idx[i])).join(&#39;&#39;)||&#39;&lt;small&gt;Reference distribution: μ = 0, σ = 1 (fixed).&lt;/small&gt;&#39;}&lt;/div&gt;&lt;div id=&quot;extra&quot;&gt;&lt;/div&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;&lt;div class=&quot;stats&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div class=&quot;status&quot; id=&quot;note&quot;&gt;&lt;/div&gt;&lt;div class=&quot;toolbar&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;Reset&lt;/button&gt;${mode===&#39;sample&#39;?&#39;&lt;button type=&quot;button&quot; id=&quot;new&quot;&gt;Generate new sample&lt;/button&gt;&#39;:&#39;&#39;}&lt;/div&gt;`;
+ if(mode===&#39;prob&#39;){document.getElementById(&#39;extra&#39;).innerHTML=`&lt;div class=&quot;toolbar&quot;&gt;&lt;label for=&quot;probtype&quot;&gt;Event:&lt;/label&gt;&lt;select id=&quot;probtype&quot;&gt;&lt;option value=&quot;lower&quot;&gt;X ≤ b&lt;/option&gt;&lt;option value=&quot;upper&quot;&gt;X &gt; b&lt;/option&gt;&lt;option value=&quot;interval&quot;&gt;a &amp;lt; X ≤ b&lt;/option&gt;&lt;option value=&quot;exact&quot;&gt;X = b&lt;/option&gt;&lt;/select&gt;&lt;label for=&quot;view&quot;&gt;View:&lt;/label&gt;&lt;select id=&quot;view&quot;&gt;&lt;option value=&quot;density&quot;&gt;${discrete?&#39;Mass&#39;:&#39;Density&#39;}&lt;/option&gt;&lt;option value=&quot;cdf&quot;&gt;CDF&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;controls&quot;&gt;&lt;div id=&quot;lowerwrap&quot; hidden&gt;${slider(&#39;lower&#39;,&#39;Lower cutoff a&#39;,x,lower)}&lt;/div&gt;${slider(&#39;cut&#39;,&#39;Cutoff b&#39;,x,cut)}&lt;/div&gt;`;ctrl(&#39;cut&#39;,x,i=&gt;{cut=i;if(lower&gt;cut){lower=cut;document.getElementById(&#39;lower&#39;).value=lower;document.getElementById(&#39;lowerout&#39;).textContent=fmt(x[lower]);}render();});ctrl(&#39;lower&#39;,x,i=&gt;{lower=Math.min(i,cut);document.getElementById(&#39;lower&#39;).value=lower;document.getElementById(&#39;lowerout&#39;).textContent=fmt(x[lower]);render();});document.getElementById(&#39;probtype&#39;).onchange=e=&gt;{probType=e.target.value;document.getElementById(&#39;lowerwrap&#39;).hidden=probType!==&#39;interval&#39;;render();};document.getElementById(&#39;view&#39;).onchange=e=&gt;{view=e.target.value;render();};}
+ if(mode===&#39;sample&#39;){let ns=[10,25,50,100,250,500,1000,2500];document.getElementById(&#39;extra&#39;).innerHTML=`&lt;div class=&quot;controls&quot;&gt;${slider(&#39;n&#39;,&#39;Sample size&#39;,ns,3)}&lt;/div&gt;`;ctrl(&#39;n&#39;,ns,i=&gt;{n=ns[i];render();});document.getElementById(&#39;new&#39;).onclick=()=&gt;{seed=(seed+9973)&gt;&gt;&gt;0;render();};}
+ D.params.forEach((p,i)=&gt;ctrl(&#39;p&#39;+i,p.values,j=&gt;{idx[i]=j;render();}));
+ function render(){let s=state(), chart=document.getElementById(&#39;chart&#39;), out=document.getElementById(&#39;stats&#39;), note=document.getElementById(&#39;note&#39;),leg=document.getElementById(&#39;legend&#39;);let tail=s.mass&lt;.9999?` Displayed range contains ${pct(s.mass)} of the model probability; tails outside it are not discarded from calculations.`:&#39;&#39;;let singular=s.y.some(v=&gt;v===null)?&#39; Infinite endpoint density is not drawn; the density can be unbounded while total area remains 1.&#39;:&#39;&#39;;
+  if(mode===&#39;shape&#39;){chart.innerHTML=graph(x,[{y:s.y},{y:baseState.y,color:&#39;var(--muted)&#39;,dash:true,bars:discrete}],{discrete,title:D.title+&#39; parameter exploration&#39;});out.innerHTML=stats([[&#39;Mean&#39;,s.mean],[&#39;Variance&#39;,s.variance],[&#39;Probability in view&#39;,pct(s.mass)]]);leg.innerHTML=&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Current distribution&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key ref&quot;&gt;&lt;/i&gt;Reference&lt;/span&gt;&#39;;note.textContent=&#39;Vertical scale adjusts to the curve; compare the numerical variance as well as width.&#39;+tail+singular;}
+  else if(mode===&#39;prob&#39;){let b=x[cut],a=x[lower],cb=s.c[cut],ca=s.c[lower],p=probType===&#39;lower&#39;?cb:probType===&#39;upper&#39;?1-cb:probType===&#39;interval&#39;?cb-ca:discrete?s.y[cut]:0;let ev=probType===&#39;lower&#39;?`X ≤ ${fmt(b)}`:probType===&#39;upper&#39;?`X &gt; ${fmt(b)}`:probType===&#39;interval&#39;?`${fmt(a)} &lt; X ≤ ${fmt(b)}`:`X = ${fmt(b)}`;let shade=(v,i)=&gt;probType===&#39;lower&#39;?i&lt;=cut:probType===&#39;upper&#39;?discrete?i&gt;cut:i&gt;=cut:probType===&#39;interval&#39;? (discrete?i&gt;lower:i&gt;=lower)&amp;&amp;i&lt;=cut:discrete&amp;&amp;i===cut;chart.innerHTML=view===&#39;cdf&#39;?graph(x,[{y:s.c}],{discrete,step:discrete,yMax:1,mark:b,ylabel:&#39;Cumulative probability&#39;,title:&#39;Cumulative distribution function&#39;}):graph(x,[{y:s.y}],{discrete,shade,mark:b,title:&#39;Selected probability event&#39;});out.innerHTML=stats([[`P(${ev})`,pct(p)],[&#39;F(b)&#39;,fmt(cb)],[&#39;F(a)&#39;,probType===&#39;interval&#39;?fmt(ca):&#39;—&#39;]]);leg.innerHTML=view===&#39;cdf&#39;?&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;F(x)&lt;/span&gt;&#39;:&#39;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Selected event (shaded)&lt;/span&gt;&#39;;note.textContent=(view===&#39;cdf&#39;?&#39;CDF gives P(X ≤ x), including probability left of the displayed range.&#39;:discrete?&#39;Probability is the sum of selected bars.&#39;:&#39;Probability is area, not curve height; an exact continuous value has probability zero.&#39;)+tail+singular;}
+  else{let r=rng(seed),v=Array.from({length:n},()=&gt;sampler(D.id,s.p,r)),m=sum(v)/n,sv=sum(v.map(a=&gt;(a-m)**2))/(n-1),lo=x[0],hi=x.at(-1),outside=v.filter(a=&gt;a&lt;lo||a&gt;hi).length;let ser, ymax;if(discrete){let f=x.map(k=&gt;v.filter(a=&gt;a===k).length/n);ser=[{y:f,color:&#39;var(--teal)&#39;},{y:s.y,color:&#39;var(--blue)&#39;}];}else{let bins=24,w=(hi-lo)/bins,h=Array.from({length:bins},(_,i)=&gt;{let a=lo+i*w,b=a+w;return[a,b,v.filter(z=&gt;z&gt;=a&amp;&amp;(i===bins-1?z&lt;=b:z&lt;b)).length/(n*w)];});ser=[{y:h.map(a=&gt;a[2]),hist:h,color:&#39;var(--teal)&#39;},{y:s.y,color:&#39;var(--blue)&#39;}];}chart.innerHTML=graph(x,ser,{discrete,title:&#39;Empirical sample and theoretical model&#39;});out.innerHTML=stats([[&#39;Sample mean&#39;,fmt(m)],[&#39;Sample variance&#39;,fmt(sv)],[&#39;Model mean / variance&#39;,`${s.mean} / ${s.variance}`],[&#39;Outside view&#39;,`${outside} / ${n}`]]);leg.innerHTML=&#39;&lt;span&gt;&lt;i class=&quot;key alt&quot;&gt;&lt;/i&gt;Empirical sample&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;Theoretical model&lt;/span&gt;&#39;;note.textContent=&#39;Sample frequencies/densities use all n observations as denominator. Increasing n usually improves agreement, not necessarily monotonically. All observations are simulated.&#39;+singular;}
+ }
+ document.getElementById(&#39;reset&#39;).onclick=()=&gt;{idx=base.slice();D.params.forEach((p,i)=&gt;{document.getElementById(&#39;p&#39;+i).value=idx[i];document.getElementById(&#39;p&#39;+i+&#39;out&#39;).textContent=fmt(p.values[idx[i]]);});if(mode===&#39;sample&#39;){seed=12345;n=100;document.getElementById(&#39;n&#39;).value=3;document.getElementById(&#39;nout&#39;).textContent=&#39;100&#39;;}if(mode===&#39;prob&#39;){cut=x.findIndex(v=&gt;v&gt;=D.cutoff);lower=Math.max(0,cut-Math.ceil(x.length/6));for(let [id,i] of [[&#39;cut&#39;,cut],[&#39;lower&#39;,lower]]){document.getElementById(id).value=i;document.getElementById(id+&#39;out&#39;).textContent=fmt(x[i]);}probType=&#39;lower&#39;;view=&#39;density&#39;;document.getElementById(&#39;probtype&#39;).value=&#39;lower&#39;;document.getElementById(&#39;view&#39;).value=&#39;density&#39;;document.getElementById(&#39;lowerwrap&#39;).hidden=true;}render();};render();
+}
+function relationship(){let i=D.default||0;A.innerHTML=`&lt;h3&gt;${esc(D.title)}&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;${esc(D.subtitle)}&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;${slider(&#39;rel&#39;,D.label,D.values,i)}&lt;/div&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot;&gt;&lt;span&gt;&lt;i class=&quot;key&quot;&gt;&lt;/i&gt;${esc(D.names[0])}&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;key alt&quot;&gt;&lt;/i&gt;${esc(D.names[1])}&lt;/span&gt;&lt;/div&gt;&lt;div id=&quot;stats&quot; class=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div id=&quot;note&quot; class=&quot;status&quot;&gt;&lt;/div&gt;&lt;button id=&quot;reset&quot;&gt;Reset&lt;/button&gt;`;function render(){let s=D.states[i];document.getElementById(&#39;chart&#39;).innerHTML=graph(D.x,[{y:s.a},{y:s.b,color:&#39;var(--teal)&#39;,dash:!D.discrete}],{discrete:D.discrete,ylabel:D.ylabel,title:D.title,xlabel:D.xlabel});document.getElementById(&#39;stats&#39;).innerHTML=stats(s.metrics||[]);document.getElementById(&#39;note&#39;).textContent=s.note||D.note;}ctrl(&#39;rel&#39;,D.values,j=&gt;{i=j;render();});document.getElementById(&#39;reset&#39;).onclick=()=&gt;{i=D.default||0;document.getElementById(&#39;rel&#39;).value=i;document.getElementById(&#39;relout&#39;).textContent=fmt(D.values[i]);render();};render();}
+function map(){let selected=D.nodes[0].id;A.innerHTML=`&lt;h3&gt;Relationships between probability distributions&lt;/h3&gt;&lt;p class=&quot;muted&quot;&gt;Select a node or use the menu. Highlighted arrows show direct connections; the descriptions identify the operation and its conditions.&lt;/p&gt;&lt;label for=&quot;dist&quot;&gt;Explore: &lt;/label&gt;&lt;select id=&quot;dist&quot;&gt;${D.nodes.map(n=&gt;`&lt;option value=&quot;${n.id}&quot;&gt;${esc(n.name)}&lt;/option&gt;`).join(&#39;&#39;)}&lt;/select&gt;&lt;div id=&quot;map&quot;&gt;&lt;/div&gt;&lt;div id=&quot;detail&quot; class=&quot;mapdetails&quot;&gt;&lt;/div&gt;`;function render(){let N=Object.fromEntries(D.nodes.map(n=&gt;[n.id,n]));let svg=`&lt;svg class=&quot;graph&quot; viewBox=&quot;0 0 640 480&quot; role=&quot;group&quot; aria-label=&quot;Interactive map of distribution relationships&quot;&gt;&lt;defs&gt;&lt;marker id=&quot;arrow&quot; markerWidth=&quot;7&quot; markerHeight=&quot;7&quot; refX=&quot;6&quot; refY=&quot;3&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0L6 3L0 6&quot; stroke=&quot;context-stroke&quot; fill=&quot;none&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;`;for(let e of D.edges){let a=N[e.a],b=N[e.b],dx=b.x-a.x,dy=b.y-a.y;let sx=a.x+Math.sign(dx)*Math.min(58,Math.abs(dx)*.45),sy=a.y+Math.sign(dy)*Math.min(17,Math.abs(dy)*.45),ex=b.x-Math.sign(dx)*Math.min(61,Math.abs(dx)*.45),ey=b.y-Math.sign(dy)*Math.min(20,Math.abs(dy)*.45),on=e.a===selected||e.b===selected;svg+=`&lt;path d=&quot;M${sx} ${sy}L${ex} ${ey}&quot; fill=&quot;none&quot; stroke=&quot;${on?&#39;var(--blue)&#39;:&#39;var(--muted)&#39;}&quot; stroke-width=&quot;${on?2.4:1}&quot; opacity=&quot;${on?1:.29}&quot; marker-end=&quot;url(#arrow)&quot;&gt;&lt;title&gt;${esc(e.text)}&lt;/title&gt;&lt;/path&gt;`;}for(let n of D.nodes){svg+=`&lt;g tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;${esc(n.name)}&quot; data-id=&quot;${n.id}&quot; class=&quot;node&quot;&gt;&lt;rect x=&quot;${n.x-59}&quot; y=&quot;${n.y-17}&quot; width=&quot;118&quot; height=&quot;34&quot; rx=&quot;6&quot; fill=&quot;${n.id===selected?&#39;var(--panel)&#39;:&#39;var(--bg)&#39;}&quot; stroke=&quot;${n.id===selected?&#39;var(--blue)&#39;:&#39;var(--line)&#39;}&quot; stroke-width=&quot;${n.id===selected?2.5:1.1}&quot;/&gt;&lt;text x=&quot;${n.x}&quot; y=&quot;${n.y+4}&quot; text-anchor=&quot;middle&quot; fill=&quot;var(--ink)&quot; font-size=&quot;12&quot; font-weight=&quot;${n.id===selected?700:500}&quot;&gt;${esc(n.name)}&lt;/text&gt;&lt;/g&gt;`;}svg+=&#39;&lt;/svg&gt;&#39;;document.getElementById(&#39;map&#39;).innerHTML=svg;document.querySelectorAll(&#39;.node&#39;).forEach(el=&gt;{const go=()=&gt;{selected=el.dataset.id;document.getElementById(&#39;dist&#39;).value=selected;render();};el.onclick=go;el.onkeydown=e=&gt;{if(e.key===&#39;Enter&#39;||e.key===&#39; &#39;){e.preventDefault();go();document.querySelector(`[data-id=&quot;${selected}&quot;]`).focus();}};});document.getElementById(&#39;detail&#39;).innerHTML=`&lt;strong&gt;${esc(N[selected].name)}&lt;/strong&gt;`+D.edges.filter(e=&gt;e.a===selected||e.b===selected).map(e=&gt;`&lt;p&gt;&lt;b&gt;${esc(N[e.a].name)} → ${esc(N[e.b].name)}&lt;/b&gt;: ${esc(e.text)}&lt;/p&gt;`).join(&#39;&#39;);}document.getElementById(&#39;dist&#39;).onchange=e=&gt;{selected=e.target.value;render();};render();}
+if(mode===&#39;map&#39;)map();else if(mode===&#39;relationship&#39;)relationship();else distribution();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;">
+</iframe>
+</div>
+<div id="connecting-the-distribution-to-data-2" class="section level2 unnumbered hasAnchor">
+<h2>Connecting the Distribution to Data<a href="bernoulli-distribution.html#connecting-the-distribution-to-data-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For independent Bernoulli observations with common <span class="math inline">\(p\)</span>, the likelihood is proportional to <span class="math inline">\(p^{s}(1-p)^{m-s}\)</span>, where <span class="math inline">\(s\)</span> is the number of ones among <span class="math inline">\(m\)</span> observations. The maximum-likelihood estimate is <span class="math inline">\(\hat p=s/m\)</span>. The observed proportion estimates an unknown probability; it is not proof that the probability stays constant across opportunities.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="bernoulli-distribution.html#cb6-1" tabindex="-1"></a><span class="fu">mean</span>(y) <span class="co"># estimated probability</span></span></code></pre></div>
+<p>Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.</p>
+<div id="when-the-model-is-appropriate-and-when-it-is-not-2" class="section level3 unnumbered hasAnchor">
+<h3>When the Model Is Appropriate — and When It Is Not<a href="bernoulli-distribution.html#when-the-model-is-appropriate-and-when-it-is-not-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Binary scoring is common in behavior analysis: an independent response may be coded 1 and all other eligible responses 0. Operational definitions and opportunity selection determine what the binary variable represents. A third qualitatively distinct outcome requires a categorical model unless collapsing categories is justified. Learning, prompting changes or serial dependence may change the probability or its relation to history; these are reasons to model conditional probabilities rather than pool all trials.</p>
+</div>
+</div>
+<div id="check-your-understanding-3" class="section level2 unnumbered hasAnchor">
+<h2>Check Your Understanding<a href="bernoulli-distribution.html#check-your-understanding-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ol style="list-style-type: decimal">
+<li>Why does coding a binary outcome 0 or 1 make its mean equal to p?</li>
+<li>At what p is uncertainty measured by variance greatest?</li>
+<li>Does the Bernoulli law itself imply independence across observations?</li>
+<li>How does a fixed number of opportunities lead to a different distribution?</li>
+</ol>
+</div>
+<div id="looking-ahead-3" class="section level2 unnumbered hasAnchor">
+<h2>Looking Ahead<a href="bernoulli-distribution.html#looking-ahead-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The binomial distribution formalizes what happens when independent binary outcomes are added.</p>
+</div>
+<div id="further-reading-3" class="section level2 unnumbered hasAnchor">
+<h2>Further Reading<a href="bernoulli-distribution.html#further-reading-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html">R statistical distributions reference</a> — functions and parameter conventions.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/">NIST/SEMATECH e-Handbook of Statistical Methods</a> — probability distributions and statistical modeling.</li>
+<li><a href="https://www.probabilitycourse.com/">Introduction to Probability, Statistics, and Random Processes</a> — conceptual foundations and derivations.</li>
+</ul>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="standard-normal-distribution.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="binomial-distribution.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

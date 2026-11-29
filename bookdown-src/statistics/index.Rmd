@@ -4,4 +4,12 @@ author: "Santiago Rojas"
 site: bookdown::bookdown_site
 ---
 
-Bla bla bla, let's get to the point. 
+# Probability Distributions for Scientific Modeling {-}
+
+Variability is a fundamental characteristic of scientific observations. Values of the same measured property may differ within a population, across conditions, or across repetitions of a procedure. Different kinds of outcomes may also occur. Probability distributions provide a mathematical language for representing these differences in numerical values or categories and for quantifying uncertainty about individual observations.
+
+This unit develops the main probability distribution families as interconnected mathematical structures. Rather than memorize isolated formulas, the reader will learn how support, parameters, probability functions and operations on random variables determine the properties of a distribution. This foundation will later make it possible to select and combine distributions when constructing scientific models.
+
+Each chapter combines conceptual explanation, mathematical notation, interactive explorations, simulations and brief R implementations. Examples from behavioral science are included where they clarify a mathematical distinction, but the concepts apply across disciplines. The interactive controls run entirely in the browser; no R server is needed to use the published HTML book.
+
+Begin with Chapter \@ref(introduction-to-probability-distributions), which introduces the shared language and an interactive map of the distribution families. The map will be revisited throughout the chapters as the mathematical connections become clearer.

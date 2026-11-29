@@ -1,0 +1,137 @@
+# Geometric Distribution {#geometric-distribution}
+
+## Understanding the Distribution {-}
+
+The binomial distribution counts successes over a fixed number of trials. A different measurement is obtained by observing trials until an event first occurs. In this case the number of trials is not fixed; it is the random quantity. The geometric distribution describes the waiting expressed in discrete opportunities, provided the underlying opportunities have the same independent Bernoulli probability.
+
+Two conventions coexist. Here $X$ counts failures before the first success, so it can equal zero. If $T$ counts trials including the successful trial, then $T=X+1$ and its minimum is one. R uses the failures convention. Distinguishing the conventions avoids systematic off-by-one errors in probability calculations and interpretation.
+
+## How the Distribution Arises {-}
+
+For $X=x$, the first $x$ trials must fail and the following trial must succeed. Each failure has probability $1-p$. Independence and a constant probability make the probability of this sequence a product of $x$ identical failure factors and one success factor. Unlike the binomial, there is only one permissible ordering: all failures precede the success. Consequently, no combinatorial coefficient is required.
+
+The probability of success on the next trial does not change merely because earlier trials failed. This is the discrete memoryless property, not a general property of learning.
+
+## Parameters and Mathematical Structure {-}
+
+The success probability $p$ satisfies $0<p\leq1$. When $p=1$, the first opportunity always succeeds and $X=0$. At $p=0$ no success ever occurs, so there is no proper finite waiting-count distribution. For the failures convention, the mean is $(1-p)/p$ and the variance is $(1-p)/p^2$. For the trials convention, the mean is $1/p$ and the variance is unchanged. A smaller success probability therefore produces a longer and more variable wait.
+
+$$X\sim \operatorname{Geom}(p)$$
+
+The probability mass function (PMF) specifies the probability of an exact admissible outcome:
+
+$$P(X=x)=(1-p)^xp.$$
+
+The factor $(1-p)^x$ is the probability of surviving $x$ unsuccessful opportunities; multiplying by $p$ makes the next outcome a success. Successive probability masses have the constant ratio $1-p$. This geometric decay is the source of the distribution's name. The CDF is $F(x)=1-(1-p)^{\lfloor x\rfloor+1}$ for $x\geq0$, and zero for $x<0$.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Discrete |
+| Support | $0,1,2,\ldots$ |
+| Parameters | $0<p\leq1$ (success probability). R counts failures before first success. |
+| Mean | $(1-p)/p$ |
+| Variance | $(1-p)/p^2$ |
+| Total probability | 1 |
+| CDF | `pgeom()` |
+| Quantile | `qgeom()` |
+| Shape | Decreasing masses for 0<p<1 |
+| Mode | 0 |
+| Symmetry | Right-skewed except the degenerate endpoint |
+| Tail | Unbounded on nonnegative integers |
+| Memorylessness | $P(T>m+n\mid T>m)=P(T>n)$ |
+
+## Exploring the Distribution {-}
+
+Reduce the probability of success and observe how the tail lengthens. The most probable failure count remains zero even while the expected number of failures grows considerably. This distinction shows why the mode can be a poor summary of waiting when the distribution is asymmetric. The displayed range may omit a small part of the tail; calculations retain the full model.
+
+```{r geometric-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("geometric", "shape")
+```
+
+
+The peak at zero tells us little about the entire waiting process. The tail, controlled by the repeated failure factor, contains the information about prolonged waits.
+
+## From Shape to Probability {-}
+
+When $p=0.3$, the chance of no failures is 0.3. The chance of three failures before the first success is $0.7^3\times0.3$. The probability of at most three failures includes outcomes 0, 1, 2 and 3; it is $1-0.7^4$. For the trial count $T$, the event $T\leq4$ is equivalent to $X\leq3$. The explorer uses the failures convention throughout.
+
+```{r geometric-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("geometric", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For discrete outcomes, changing an endpoint from open to closed can change the probability.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dgeom(3, prob=.3)  # probability mass
+pgeom(3, prob=.3)  # P(X <= cutoff)
+pgeom(3, prob=.3, lower.tail = FALSE)  # P(X > cutoff)
+qgeom(.90, prob=.3)  # 90th percentile
+set.seed(2026)
+y <- rgeom(200, prob=.3)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Repeated waiting counts are often highly variable for small $p$. Simulate a small sample and compare its mean with the theoretical mean. An unusually long wait can strongly influence the sample mean; it is not necessarily incompatible with the model. Check how repeated samples become more stable as the number of independent waiting sequences increases.
+
+```{r geometric-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("geometric", "sample")
+```
+
+
+The mean failure count is a long-run expectation rather than a typical guarantee. For a small p, a few long waiting sequences can substantially change the empirical summary.
+
+## Relationships with Other Distributions {-}
+
+The geometric distribution is the discrete counterpart of continuous memoryless waiting. For the number of trials $T$, $P(T>k)=(1-p)^k$. An exponential variable with rate $-\log(1-p)$ has exactly the same survival at integer times, though its support is continuous. The graph displays these two survival functions. When trial duration shrinks and the probability per trial shrinks appropriately, geometric waiting in time units approaches exponential waiting. Summing several independent geometric failure counts with the same $p$ gives a negative binomial distribution.
+
+```{r geometric-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("geometric-exponential", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+For independently observed complete waiting counts, $\hat p=1/(1+\bar x)$ is the maximum-likelihood estimate in the failures convention. If observation ends before success, the recorded count is not a completed geometric outcome. Such right-censored observations contain information about survival and must be represented accordingly.
+
+```r
+1 / (1 + mean(y))
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+The distribution may describe failures before the first independent response only when the opportunity definition is consistent and success probability does not evolve with trial history. Repeated instructional trials often intentionally change that probability. In such cases the memoryless assumption is scientifically questionable; discrete-time survival or trial-varying probability models may be more appropriate. Be explicit about whether a count includes the successful trial.
+
+## Check Your Understanding {-}
+
+1. What is fixed and what is random in the geometric versus binomial model?
+2. Why is there no binomial coefficient?
+3. What does a constant ratio of consecutive masses mean?
+4. How would the interpretation change if every trial increased p?
+
+## Looking Ahead {-}
+
+The next part considers event counts that do not have a fixed upper bound imposed by a fixed number of trials.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

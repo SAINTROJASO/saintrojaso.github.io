@@ -1,0 +1,132 @@
+# Chi-Squared Distribution {#chi-squared-distribution}
+
+## Understanding the Distribution {-}
+
+Squaring a real-valued deviation removes its sign and emphasizes its magnitude. Adding several squared deviations yields a nonnegative measure of their total size. When the original deviations are independent standard normal variables, the sum of squares follows a chi-squared distribution. This distribution therefore connects the normal law to measures of variability and to several reference statistics used in inference.
+
+Unlike the normal distribution, chi-squared variables cannot be negative. Their shape changes with the number of squared components, becoming less asymmetric in relative terms as that number grows.
+
+## How the Distribution Arises {-}
+
+Let $Z_1,\dots,Z_\nu$ be independent standard normal variables. For positive integer $\nu$, $U=\sum_{i=1}^\nu Z_i^2$ follows a chi-squared distribution with $\nu$ degrees of freedom. A single square has a gamma law with shape one-half and rate one-half. Adding independent gamma variables with a common rate adds their shapes, producing shape $\nu/2$.
+
+In a sample of $m$ independent normal measurements with unknown mean, the scaled sample variance $(m-1)S^2/\sigma^2$ has a chi-squared distribution with $m-1$ degrees of freedom. Estimating the mean imposes a constraint on the deviations, leaving one fewer independent degree of freedom.
+
+## Parameters and Mathematical Structure {-}
+
+The degrees of freedom $\nu>0$ determine both the mean $\nu$ and the variance $2\nu$. Integer degrees of freedom arise from counting independent normal components, while the density extends mathematically to any positive real $\nu$. The coefficient of variation is $\sqrt{2/\nu}$, so relative spread decreases even though absolute variance increases.
+
+$$X\sim \chi^2_\nu$$
+
+The probability density function (PDF) specifies how probability is distributed over the continuous support:
+
+$$f(x)=\frac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)}.$$
+
+The power $x^{\nu/2-1}$ determines the behavior near zero; the exponential term $e^{-x/2}$ gives a decreasing tail. The denominator $2^{\nu/2}\Gamma(\nu/2)$ normalizes the density. Comparing this expression with the gamma density reveals an exact equality with shape $\nu/2$ and rate $1/2$. For $\nu<2$, the density diverges as $x$ approaches zero; that does not imply an atom at zero.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Continuous |
+| Support | $x>0$ |
+| Parameters | $\nu>0$ (degrees of freedom). |
+| Mean | $\nu$ |
+| Variance | $2\nu$ |
+| Total probability | 1 |
+| CDF | `pchisq()` |
+| Quantile | `qchisq()` |
+| Shape | Right-skewed; becomes relatively more symmetric as ν increases |
+| Mode | max(ν−2,0) |
+| Skewness | $\sqrt{8/\nu}$ |
+| Relative dispersion | $\sqrt{2/\nu}$ |
+| Tail | Nonnegative and unbounded |
+
+## Exploring the Distribution {-}
+
+Increase degrees of freedom. The mean moves right and variance grows, while the relative dispersion decreases. At one degree of freedom the density is concentrated near zero with a long right tail; at higher values an interior peak develops. This is the consequence of adding more independent squared contributions.
+
+```{r chi-squared-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("chi-squared", "shape")
+```
+
+
+As degrees of freedom increase, the law describes a sum with more nonnegative components. Its probabilities refer to this aggregate statistic rather than to the original signed deviations.
+
+## From Shape to Probability {-}
+
+The CDF gives the probability that a sum-of-squares statistic is at or below a cutoff. For example, with five degrees of freedom, $P(U\leq6)$ is evaluated using `pchisq(6, df=5)`. Upper-tail probabilities are particularly relevant when unusually large squared deviations are inconsistent with a reference model. The correct degrees of freedom must come from the construction of the statistic.
+
+```{r chi-squared-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("chi-squared", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For this continuous law, the probability of a single exact value is zero, so changing endpoint inclusion does not affect the result.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dchisq(6, df=5)  # density, not point probability
+pchisq(6, df=5)  # P(X <= cutoff)
+pchisq(6, df=5, lower.tail = FALSE)  # P(X > cutoff)
+qchisq(.90, df=5)  # 90th percentile
+set.seed(2026)
+y <- rchisq(200, df=5)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Generate samples of chi-squared values at different degrees of freedom. A sample of 100 values contains 100 independent realizations of the sum-of-squares statistic; the degrees of freedom describes the construction of each realization. It is not the number of displayed observations. Observe how their empirical distribution differs from the theoretical curve.
+
+```{r chi-squared-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("chi-squared", "sample")
+```
+
+
+The empirical histogram describes a collection of independent sums of squares. Degrees of freedom and the number of sampled sums are mathematically different quantities.
+
+## Relationships with Other Distributions {-}
+
+The comparison below shows that chi-squared and gamma densities coincide exactly for $\alpha=\nu/2$ and $\beta=1/2$. The chi-squared law is thus not an isolated mathematical structure. It also supplies the denominator of the t distribution and both the numerator and denominator of the F construction. When degrees of freedom grow, a standardized chi-squared variable approaches a standard normal under central-limit conditions.
+
+```{r chi-squared-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("chi-gamma", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+For a classical reference statistic, degrees of freedom follow from its design or model, rather than being freely adjusted to fit the observed statistic. For the normal variance construction, the unknown population variance enters the statistic through its scaling. The chi-squared reference distribution can be inverted to obtain a confidence interval for that variance under independent Gaussian sampling.
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+Chi-squared reference laws are used in variance inference and in large-sample tests of categorical counts under specific assumptions. A raw behavioral count is not automatically chi-squared distributed. Serial dependence, small expected cell counts and violations of the underlying sampling model may invalidate classical reference probabilities. The exact squared-normal construction and asymptotic chi-squared test statistics should be kept conceptually distinct.
+
+## Check Your Understanding {-}
+
+1. What operation transforms standard normals into chi-squared variables?
+2. Why are degrees of freedom m−1 in the classical sample variance statistic?
+3. Which gamma parameters give the chi-squared law?
+4. What is the distinction between the number of simulated statistics and degrees of freedom?
+
+## Looking Ahead {-}
+
+The F distribution combines two independent chi-squared components through a ratio of scaled sums of squares.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

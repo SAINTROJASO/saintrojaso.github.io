@@ -1,0 +1,148 @@
+# (PART) Waiting-Time and Duration Distributions {-}
+
+# Exponential Distribution {#exponential-distribution}
+
+## Understanding the Distribution {-}
+
+Counts summarize the number of events in a window, whereas waiting times describe the temporal separation between events. When time is represented as a continuous quantity, a waiting-time model assigns probability to intervals rather than individual exact durations. The exponential distribution is the simplest continuous distribution of a nonnegative waiting time with a constant event hazard.
+
+The density is highest at zero and decreases continuously. This does not mean the probability of an event occurring at exactly zero is positive. Rather, short intervals near zero contain more probability per unit of time than equally wide intervals farther along the time axis.
+
+## How the Distribution Arises {-}
+
+For a homogeneous Poisson process with rate $\lambda$ per unit time, the chance of no events during a window of duration $t$ is $e^{-\lambda t}$. If $T$ is the waiting time to the next event, the event $T>t$ is exactly the event that no occurrence has yet happened. Hence the survival function is $S(t)=P(T>t)=e^{-\lambda t}$.
+
+The hazard $h(t)=f(t)/S(t)$ is the instantaneous rate of occurrence conditional on having waited until $t$. For the exponential law it is constant, equal to $\lambda$. The residual waiting distribution therefore does not depend on time already elapsed. This property is called memorylessness.
+
+## Parameters and Mathematical Structure {-}
+
+The rate $\lambda>0$ has units of inverse time. Its reciprocal $1/\lambda$ is both the mean waiting time and the standard deviation. The median is $\log(2)/\lambda$, which is shorter than the mean because the distribution is asymmetric. Increasing the rate shortens the characteristic time scale. Changing time units must be accompanied by a corresponding change in the numerical rate.
+
+$$X\sim \operatorname{Exp}(\lambda)$$
+
+The probability density function (PDF) specifies how probability is distributed over the continuous support:
+
+$$f(x)=\lambda e^{-\lambda x}.$$
+
+The density $\lambda e^{-\lambda x}$ is the negative derivative of the survival function: $f(x)=-S'(x)$. The exponential factor is the probability of waiting beyond $x$; the coefficient converts that survival into density per unit time. Integrating the density from zero to $x$ gives $F(x)=1-e^{-\lambda x}$. All formulas assume $x\geq0$; negative durations are outside the support.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Continuous |
+| Support | $x\geq0$ |
+| Parameters | $\lambda>0$ (event rate per time unit). |
+| Mean | $1/\lambda$ |
+| Variance | $1/\lambda^2$ |
+| Total probability | 1 |
+| CDF | `pexp()` |
+| Quantile | `qexp()` |
+| Shape | Strictly decreasing density |
+| Median | $\log(2)/\lambda$ |
+| Mode | 0 (density maximum) |
+| Skewness | 2 |
+| Hazard | Constant λ |
+| Memorylessness | $P(T>s+t\mid T>s)=P(T>t)$ |
+
+## Exploring the Distribution {-}
+
+Increase the rate and observe that the density becomes taller and concentrates closer to zero. The mean and standard deviation decrease together. The relative dispersion remains one because the standard deviation equals the mean. This constrained relationship will be relaxed by the gamma family, whereas the Weibull family will allow the hazard itself to vary with time.
+
+```{r exponential-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("exponential", "shape")
+```
+
+
+The inverse relationship between event rate and mean duration follows from the constant-hazard assumption. To express this relationship as a probability of waiting beyond a time, we use survival.
+
+## From Shape to Probability {-}
+
+With rate 0.5 per unit time, $P(T\leq3)=1-e^{-1.5}\approx0.7769$. The complementary survival probability is about 0.2231. Move the cutoff and switch to the upper-tail view to see how survival decreases. An interval probability is the difference in survival at its two endpoints, equivalently the difference of CDF values. Neither the density nor the hazard is itself a probability.
+
+```{r exponential-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("exponential", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For this continuous law, the probability of a single exact value is zero, so changing endpoint inclusion does not affect the result.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dexp(3, rate=.5)  # density, not point probability
+pexp(3, rate=.5)  # P(X <= cutoff)
+pexp(3, rate=.5, lower.tail = FALSE)  # P(X > cutoff)
+qexp(.90, rate=.5)  # 90th percentile
+set.seed(2026)
+y <- rexp(200, rate=.5)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Small samples of waiting times may contain a few long observations that dominate the sample mean. Generate new samples at a fixed rate, then increase the sample size. The true mean remains unchanged while empirical estimates fluctuate. Complete observations are assumed in this simulation: it does not represent recording that stops before the next event occurs.
+
+```{r exponential-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("exponential", "sample")
+```
+
+
+The right tail of a waiting-time distribution is part of the predicted phenomenon. Observations that are long or not completed before recording ends must not be automatically treated as errors.
+
+## Relationships with Other Distributions {-}
+
+The geometric distribution introduced discrete memorylessness. The exponential distribution has the corresponding property in continuous time. It is also a gamma distribution with shape one and a Weibull distribution with shape one. These two special-case relationships have different meanings: gamma generalizes accumulation of waiting times, while Weibull generalizes the time pattern of hazard. Explore how Weibull hazards change as shape moves away from one; the constant exponential line is the reference.
+
+```{r exponential-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("weibull-exp", "relationship")
+```
+
+
+Adding independent equal-rate exponential waits leads to gamma. Change the number of waits and observe the shift in the distribution of their sum. At one wait the two densities coincide.
+
+```{r exponential-revised-rel2, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("exponential-gamma", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+For independent, completely observed waiting times, $\hat\lambda=1/\bar x$ is the maximum-likelihood estimate. With independent right censoring, the likelihood also uses the survival contributions of unfinished waits; for a constant-rate model the estimate becomes observed event count divided by total observed time at risk, provided the observation and censoring assumptions are appropriate.
+
+```r
+1 / mean(y) # complete waiting times
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+Response latency may be modeled by an exponential distribution if the conditional rate of initiating the response is approximately constant. Prompting after a fixed delay, systematic changes in motivation, refractory periods and different stages of a task can alter the hazard. If observations end after a fixed waiting period, distinguish an actual response latency from a censored observation. The Weibull, gamma or lognormal distribution may be preferable for nonconstant waiting patterns.
+
+## Check Your Understanding {-}
+
+1. How is survival related to the zero count probability of a Poisson process?
+2. What are the units of λ?
+3. What does memorylessness mean in terms of elapsed waiting?
+4. Why is a right-censored waiting time not an observed event time?
+
+## Looking Ahead {-}
+
+The gamma distribution generalizes the exponential by allowing waiting times to accumulate and their dispersion to vary independently of the mean.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

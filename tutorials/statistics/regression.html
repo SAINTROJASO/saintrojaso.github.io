@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   
   
-<link rel="prev" href="probability.html"/>
+<link rel="prev" href="binomial-distributions.html"/>
 
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
@@ -51,6 +51,14 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
 
 
 
@@ -74,15 +82,37 @@
 <li><a href="./">Statistics Tutorial</a></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Welcome</a></li>
-<li class="chapter" data-level="1" data-path="foundations.html"><a href="foundations.html"><i class="fa fa-check"></i><b>1</b> Foundations</a>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>What Are Probability Distributions?</a>
 <ul>
-<li class="chapter" data-level="1.1" data-path="foundations.html"><a href="foundations.html#what-is-statistics"><i class="fa fa-check"></i><b>1.1</b> What is statistics?</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#understanding-probability-distributions"><i class="fa fa-check"></i>Understanding Probability Distributions</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#discrete-and-continuous-probability-distributions"><i class="fa fa-check"></i>Discrete and Continuous Probability Distributions</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#why-do-probability-distributions-matter"><i class="fa fa-check"></i>Why Do Probability Distributions Matter?</a></li>
 </ul></li>
-<li class="chapter" data-level="2" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>2</b> Probability</a>
+<li class="chapter" data-level="1" data-path="normal-distributions.html"><a href="normal-distributions.html"><i class="fa fa-check"></i><b>1</b> Normal Distributions</a>
 <ul>
-<li class="chapter" data-level="2.1" data-path="probability.html"><a href="probability.html#what-is-probability"><i class="fa fa-check"></i><b>2.1</b> What is probability?</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#what-is-a-normal-distribution"><i class="fa fa-check"></i>What is a normal distribution?</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#key-properties-of-the-normal-distribution"><i class="fa fa-check"></i>Key Properties of the Normal Distribution</a>
+<ul>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#why-these-properties-matter"><i class="fa fa-check"></i>Why These Properties Matter</a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#explore-the-mean-and-standard-deviation"><i class="fa fa-check"></i>Explore the Mean and Standard Deviation</a>
+<ul>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#what-should-you-notice"><i class="fa fa-check"></i>What should you notice?</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#probabilities-are-areas-under-the-curve"><i class="fa fa-check"></i>Probabilities Are Areas Under the Curve</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#the-empirical-rule-689599.7"><i class="fa fa-check"></i>The Empirical Rule (68–95–99.7)</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#when-is-a-normal-distribution-appropriate"><i class="fa fa-check"></i>When Is a Normal Distribution Appropriate?</a>
+<ul>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#continuous-data-potentially-appropriate"><i class="fa fa-check"></i>Continuous Data: Potentially Appropriate</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#ordinal-data-not-appropriate-for-raw-responses"><i class="fa fa-check"></i>Ordinal Data: Not Appropriate for Raw Responses</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#nominal-data-not-appropriate"><i class="fa fa-check"></i>Nominal Data: Not Appropriate</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#what-about-discrete-numerical-data"><i class="fa fa-check"></i>What About Discrete Numerical Data?</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#a-final-consideration"><i class="fa fa-check"></i>A Final Consideration</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#check-your-understanding"><i class="fa fa-check"></i>Check Your Understanding</a></li>
+<li class="chapter" data-level="" data-path="normal-distributions.html"><a href="normal-distributions.html#connection-to-applied-behavior-analysis"><i class="fa fa-check"></i>Connection to Applied Behavior Analysis</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="binomial-distributions.html"><a href="binomial-distributions.html"><i class="fa fa-check"></i><b>2</b> Binomial Distributions</a></li>
 <li class="chapter" data-level="3" data-path="regression.html"><a href="regression.html"><i class="fa fa-check"></i><b>3</b> Regression</a>
 <ul>
 <li class="chapter" data-level="3.1" data-path="regression.html"><a href="regression.html#what-is-regression"><i class="fa fa-check"></i><b>3.1</b> What is regression?</a></li>
@@ -120,7 +150,7 @@
           </div>
         </div>
       </div>
-<a href="probability.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="binomial-distributions.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
 
     </div>
   </div>
@@ -175,6 +205,20 @@ gitbook.start({
 });
 </script>
 
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
 </body>
 
 </html>

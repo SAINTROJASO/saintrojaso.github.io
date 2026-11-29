@@ -1,0 +1,142 @@
+# (PART) Distributions for Statistical Inference {-}
+
+# Student's t Distribution {#student-t-distribution}
+
+## Understanding the Distribution {-}
+
+The standard normal distribution is a reference for standardized deviations when the relevant scale is known. In statistical inference, however, the population standard deviation is often unknown and must be estimated. The resulting standardization contains additional variability because the denominator is itself random. Student’s t distribution captures this effect under specific sampling assumptions.
+
+Its density is symmetric about zero and resembles the standard normal near its center, but has heavier tails. The amount of tail probability depends on the degrees of freedom. This makes the distribution a useful illustration of how uncertainty about a scale can alter the probability law of a statistic.
+
+## How the Distribution Arises {-}
+
+Let $Z\sim N(0,1)$ and $U\sim\chi^2_\nu$ be independent. Then $T=Z/\sqrt{U/\nu}$ has Student’s t distribution with $\nu$ degrees of freedom. Small values of the random denominator can amplify the magnitude of $T$, producing heavier tails than the normal numerator alone.
+
+For independent identically distributed normal measurements, the sample mean and sample variance are independent. The statistic $T=(\bar X-\mu)/(S/\sqrt m)$ then has a t distribution with $m-1$ degrees of freedom. The distribution is a law of this standardized statistic under the assumptions, not necessarily the law of the original measurements.
+
+## Parameters and Mathematical Structure {-}
+
+The degrees of freedom $\nu>0$ control the heaviness of the tails. Integer values arise in classical sampling constructions; a t family can also be defined with positive noninteger degrees of freedom. The distribution is centered at zero by symmetry, but its expected value exists only for $\nu>1$. The variance is $\nu/(\nu-2)$ for $\nu>2$, infinite for $1<\nu\leq2$, and undefined for $\nu\leq1$. Its median and mode remain zero even when the mean does not exist.
+
+$$X\sim t_\nu$$
+
+The probability density function (PDF) specifies how probability is distributed over the continuous support:
+
+$$f(x)=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)}(1+x^2/\nu)^{-(\nu+1)/2}.$$
+
+The gamma-function ratio normalizes the density. The factor $(1+x^2/\nu)^{-(\nu+1)/2}$ decreases polynomially in the tails, unlike the exponential decrease of the normal density. The expression uses $x^2$, so positive and negative values of equal magnitude have the same density. As degrees of freedom increase, the density approaches that of the standard normal. The CDF is usually calculated numerically.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Continuous |
+| Support | all real numbers |
+| Parameters | $\nu>0$ (degrees of freedom). |
+| Mean | $0\ (\nu>1)$ |
+| Variance | $\nu/(\nu-2)\ (\nu>2)$ |
+| Total probability | 1 |
+| CDF | `pt()` |
+| Quantile | `qt()` |
+| Shape | Symmetric, unimodal, heavier tails than normal |
+| Median and mode | 0 |
+| Mean existence | ν>1 |
+| Finite variance | ν>2 |
+| Tail | Polynomial decay, depends on ν |
+
+## Exploring the Distribution {-}
+
+Start with five degrees of freedom and reduce the value to one. The peak and tails change, while symmetry remains. At one degree of freedom the law is Cauchy, whose expected value is undefined. Increase the degrees of freedom toward 30 and compare with the reference. The graph of the t–normal relationship later makes the limiting connection explicit.
+
+```{r student-t-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("student-t", "shape")
+```
+
+
+Degrees of freedom change tail behavior without moving the center. This makes probability calculations more informative than judging the resemblance to a normal curve by its peak alone.
+
+## From Shape to Probability {-}
+
+A symmetric t distribution satisfies $P(T\leq0)=0.5$ for every degree of freedom. For small degrees of freedom, the probability of large absolute deviations exceeds the corresponding standard normal probability. The upper-tail view helps quantify this difference; a two-sided tail probability equals twice $P(T>c)$ for $c\geq0$. Reference probabilities should be selected according to the statistic's sampling law.
+
+```{r student-t-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("student-t", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For this continuous law, the probability of a single exact value is zero, so changing endpoint inclusion does not affect the result.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dt(2, df=5)  # density, not point probability
+pt(2, df=5)  # P(X <= cutoff)
+pt(2, df=5, lower.tail = FALSE)  # P(X > cutoff)
+qt(.90, df=5)  # 90th percentile
+set.seed(2026)
+y <- rt(200, df=5)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Simulate samples with one or two degrees of freedom. A rare large-magnitude observation can dominate a sample mean or variance, and larger sample sizes do not guarantee stabilization when the corresponding population moment is undefined or infinite. Compare with a higher degree of freedom. This provides a concrete distinction between a statistic calculated from finite observations and a theoretical moment that may not exist.
+
+```{r student-t-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("student-t", "sample")
+```
+
+
+Finite sample summaries can always be calculated from the simulated finite values. Their numerical existence does not guarantee a finite corresponding population moment.
+
+## Relationships with Other Distributions {-}
+
+The graph compares Student’s t with the standard normal. As degrees of freedom increase, the scaled chi-squared denominator becomes concentrated near one, and the t distribution approaches the standard normal. The next chapter explains where this chi-squared denominator comes from. Squaring a t variable gives an F distribution with numerator degree of freedom one and denominator degrees of freedom $\nu$.
+
+```{r student-t-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("normal-t", "relationship")
+```
+
+
+The square of a t variable follows an F law with one numerator degree of freedom. The following graph compares cumulative probabilities, which are exactly equal.
+
+```{r student-t-revised-rel2, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("t-f", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+In classical t inference, the degrees of freedom are fixed by the statistic's construction, not estimated from a histogram of observed raw values. In a different use, a location-scale t distribution can model heavy-tailed continuous errors, and its location, scale and degrees of freedom may be estimated from data. These are distinct modeling roles.
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+A t reference law can describe uncertainty about a mean or a regression coefficient under appropriate assumptions. Repeated behavioral observations within a single-case design are often dependent and may have changing distributions across phases. A classical t test cannot automatically be justified by the number of sessions alone. When a t error model is used descriptively, explicitly identify the location and scale and distinguish its purpose from a t reference statistic.
+
+## Check Your Understanding {-}
+
+1. Why does a random denominator produce heavier tails?
+2. What does ν control?
+3. Why can a sample mean exist numerically even if the population mean is undefined?
+4. How is a t reference law different from a t error model?
+
+## Looking Ahead {-}
+
+The chi-squared distribution is the positive-valued component used to construct Student’s t and F. It is also an exact member of the gamma family.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

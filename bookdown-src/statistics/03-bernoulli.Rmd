@@ -1,0 +1,139 @@
+# (PART) Binary and Trial-Based Distributions {-}
+
+# Bernoulli Distribution {#bernoulli-distribution}
+
+## Understanding the Distribution {-}
+
+Not all variability is expressed through differences in magnitude. Some measurements distinguish between the occurrence and nonoccurrence of a defined event, so the set of possible values contains only two elements. Coding the occurrence as 1 and nonoccurrence as 0 produces a binary random variable. The Bernoulli distribution is the simplest probability model for such a variable.
+
+Unlike the normal distribution, its probability is concentrated in two points, rather than spread across a continuum. Its shape and variability are completely determined by one parameter: the probability of the outcome coded as 1. The complementary outcome must receive the remaining probability. This makes the Bernoulli distribution the fundamental building block of several discrete distributions.
+
+## How the Distribution Arises {-}
+
+A Bernoulli variable represents one defined opportunity with two mutually exclusive and exhaustive outcomes. The term success simply labels the outcome coded as 1; it need not be desirable. A single Bernoulli variable does not require an assumption about independence from other variables. Independence becomes relevant only when we construct a joint model for a sequence of such observations.
+
+A sequence may have a different success probability at each opportunity. Each outcome can still be Bernoulli conditional on its own probability, even though the sequence does not satisfy the assumptions of a binomial count with a common probability.
+
+## Parameters and Mathematical Structure {-}
+
+The parameter $p=P(X=1)$ lies between 0 and 1 inclusive. Since $P(X=0)=1-p$, there is only one free probability. The expectation equals $p$, because the outcome 0 contributes zero to the probability-weighted mean and the outcome 1 contributes $p$. The variance equals $p(1-p)$. It is largest at $p=0.5$ and becomes zero at either deterministic endpoint.
+
+$$X\sim \operatorname{Bernoulli}(p)$$
+
+The probability mass function (PMF) specifies the probability of an exact admissible outcome:
+
+$$P(X=x)=p^x(1-p)^{1-x}.$$
+
+In $p^x(1-p)^{1-x}$, the exponent $x$ is either 0 or 1. If $x=1$, the second factor equals 1 and the first is $p$. If $x=0$, the first factor equals 1 and the second is $1-p$. At the endpoints $p=0$ and $p=1$, interpret the formula using these two probabilities directly. Thus the compact formula expresses both possible masses without requiring two separate equations. Their sum is one.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Discrete |
+| Support | $\{0,1\}$ |
+| Parameters | $0\leq p\leq1$ (success probability). |
+| Mean | $p$ |
+| Variance | $p(1-p)$ |
+| Total probability | 1 |
+| CDF | `pbinom()` |
+| Quantile | `qbinom()` |
+| Shape | Two possible masses; degenerate at p=0 or 1 |
+| Mode | 0 for p<0.5; 1 for p>0.5; both at p=0.5 |
+| Symmetry | At p=0.5 |
+| Maximum variance | 0.25 at p=0.5 |
+| Tails | None outside {0,1} |
+
+## Exploring the Distribution {-}
+
+Move $p$ toward 0.5 and then toward 0.95. The probability of outcome 1 increases throughout, but the variance first increases and then decreases. This illustrates a property absent from the two-parameter normal family: the center and spread cannot vary independently. The gray reference remains at $p=0.5$. At either theoretical endpoint (not included in the slider), all mass would occupy a single value.
+
+```{r bernoulli-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("bernoulli", "shape")
+```
+
+
+The graph reveals that a single parameter controls both the expected value and the variability. Because there are only two masses, every probability question reduces to selecting one, both or neither.
+
+## From Shape to Probability {-}
+
+The probability of an exact binary outcome is meaningful. With $p=0.7$, $P(X=1)=0.7$ and $P(X=0)=0.3$. The cumulative distribution is a step function: it equals zero below 0, $1-p$ between 0 and 1, and one at and above 1. Switch the probability explorer to the exact-event view, then to the CDF. The jump at each possible outcome is its probability mass.
+
+```{r bernoulli-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("bernoulli", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For discrete outcomes, changing an endpoint from open to closed can change the probability.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dbinom(0, size=1, prob=.5)  # probability mass
+pbinom(0, size=1, prob=.5)  # P(X <= cutoff)
+pbinom(0, size=1, prob=.5, lower.tail = FALSE)  # P(X > cutoff)
+qbinom(.90, size=1, prob=.5)  # 90th percentile
+set.seed(2026)
+y <- rbinom(200, size=1, prob=.5)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+In a sample of binary observations, the sample mean is the observed proportion of ones. For ten independent outcomes with $p=0.5$, that proportion may be far from one-half. Increasing the sample size typically produces a more stable estimate. Observe how both empirical bars change across repeated samples even though the theoretical probabilities stay fixed.
+
+```{r bernoulli-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("bernoulli", "sample")
+```
+
+
+The empirical proportion is a random estimate of p. This relationship between individual binary outcomes and their aggregate proportion motivates the binomial family.
+
+## Relationships with Other Distributions {-}
+
+Summing $n$ independent Bernoulli variables with common probability $p$ produces a binomial count. When $n=1$, the binomial is exactly Bernoulli. Changing the number of trials changes the support from two possible values to $n+1$. The graph compares the single-trial mass with the distribution of the sum. If, instead of fixing the number of trials, we count failures until the first success, we obtain the geometric distribution. The distinction is what is fixed by design and what is random.
+
+```{r bernoulli-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("bernoulli-binomial", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+For independent Bernoulli observations with common $p$, the likelihood is proportional to $p^{s}(1-p)^{m-s}$, where $s$ is the number of ones among $m$ observations. The maximum-likelihood estimate is $\hat p=s/m$. The observed proportion estimates an unknown probability; it is not proof that the probability stays constant across opportunities.
+
+```r
+mean(y) # estimated probability
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+Binary scoring is common in behavior analysis: an independent response may be coded 1 and all other eligible responses 0. Operational definitions and opportunity selection determine what the binary variable represents. A third qualitatively distinct outcome requires a categorical model unless collapsing categories is justified. Learning, prompting changes or serial dependence may change the probability or its relation to history; these are reasons to model conditional probabilities rather than pool all trials.
+
+## Check Your Understanding {-}
+
+1. Why does coding a binary outcome 0 or 1 make its mean equal to p?
+2. At what p is uncertainty measured by variance greatest?
+3. Does the Bernoulli law itself imply independence across observations?
+4. How does a fixed number of opportunities lead to a different distribution?
+
+## Looking Ahead {-}
+
+The binomial distribution formalizes what happens when independent binary outcomes are added.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

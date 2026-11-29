@@ -1,0 +1,132 @@
+# F Distribution {#f-distribution}
+
+## Understanding the Distribution {-}
+
+Some statistical quantities compare two measures of variability rather than examine either one in isolation. A ratio of nonnegative variability estimates has a nonnegative support, but uncertainty in its denominator can produce large values. The F distribution is the probability law of a particular ratio of independent scaled chi-squared variables.
+
+It is defined by two degrees-of-freedom parameters because the numerator and denominator have distinct sources of variability. The resulting distribution is generally right-skewed. Its mean is not necessarily one even though both components have expected value one after scaling.
+
+## How the Distribution Arises {-}
+
+Let $U\sim\chi^2_{d_1}$ and $V\sim\chi^2_{d_2}$ independently. Then $X=(U/d_1)/(V/d_2)$ follows an F distribution. Dividing each variable by its degrees of freedom gives each component an expected value of one. Their ratio is nevertheless nonlinear, so the expectation of the ratio is not the ratio of expectations.
+
+This construction appears in the ratio of independent sample variances from normal populations under equal population variance, and in classical comparisons of nested Gaussian regression models under appropriate assumptions. The independence and scaling of the components are essential to the exact reference law.
+
+## Parameters and Mathematical Structure {-}
+
+The numerator degrees of freedom $d_1>0$ and denominator degrees of freedom $d_2>0$ determine the shape. They are positive integers in many classical designs, although the family extends to positive real values. The mean is $d_2/(d_2-2)$ for $d_2>2$ and infinite for smaller positive values. The variance is finite only for $d_2>4$. Denominator degrees of freedom strongly affect the probability of very large ratios because they control the stability of the denominator.
+
+$$X\sim F_{d_1,d_2}$$
+
+The probability density function (PDF) specifies how probability is distributed over the continuous support:
+
+$$f(x)=\frac{(d_1/d_2)^{d_1/2}x^{d_1/2-1}}{B(d_1/2,d_2/2)(1+d_1x/d_2)^{(d_1+d_2)/2}}.$$
+
+The beta function in the denominator normalizes the density; the factors involving $d_1$ and $d_2$ arise from the ratio of scaled chi-squared variables. The term $x^{d_1/2-1}$ determines the behavior near zero. The factor $(1+d_1x/d_2)^{-(d_1+d_2)/2}$ governs decay in the right tail. The CDF can be expressed through a beta CDF evaluated at $d_1x/(d_1x+d_2)$.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Continuous |
+| Support | $x>0$ |
+| Parameters | $d_1,d_2>0$ (numerator and denominator degrees of freedom). |
+| Mean | $d_2/(d_2-2)\ (d_2>2)$ |
+| Variance | $2d_2^2(d_1+d_2-2)/[d_1(d_2-2)^2(d_2-4)]$ for $d_2>4$ |
+| Total probability | 1 |
+| CDF | `pf()` |
+| Quantile | `qf()` |
+| Shape | Generally right-skewed |
+| Mode | $(d_1-2)d_2/[d_1(d_2+2)]$ for d₁>2; boundary otherwise |
+| Mean existence | Finite if d₂>2 |
+| Finite variance | d₂>4 |
+| Tail | Nonnegative, unbounded; denominator df controls heaviness |
+
+## Exploring the Distribution {-}
+
+Hold numerator degrees of freedom constant and vary denominator degrees of freedom. A small denominator df produces much heavier tails and may eliminate finite theoretical moments. Increase both parameters and observe concentration closer to one. The probability mass in the displayed range can be substantially below one for very heavy tails; the probability calculation still includes the full law.
+
+```{r f-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("f", "shape")
+```
+
+
+The numerator and denominator influence the law jointly, but the denominator creates the possibility of unusually large ratios. Upper-tail probabilities quantify this feature directly.
+
+## From Shape to Probability {-}
+
+For an F reference statistic, the upper-tail probability is often used to quantify how unusual a large ratio would be under the null model. With $d_1=5$, $d_2=10$, use `pf(2, df1=5, df2=10, lower.tail=FALSE)` to evaluate $P(X>2)$. Changing degrees of freedom changes the reference probability associated with the same observed ratio. This probability is not the probability that a null hypothesis is true.
+
+```{r f-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("f", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For this continuous law, the probability of a single exact value is zero, so changing endpoint inclusion does not affect the result.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+df(2, df1=5, df2=10)  # density, not point probability
+pf(2, df1=5, df2=10)  # P(X <= cutoff)
+pf(2, df1=5, df2=10, lower.tail = FALSE)  # P(X > cutoff)
+qf(.90, df1=5, df2=10)  # 90th percentile
+set.seed(2026)
+y <- rf(200, df1=5, df2=10)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Simulate ratios at small denominator degrees of freedom. A few extreme values may dominate the sample mean and variance. Compare with a setting where both degrees of freedom are large. Empirical moments remain numerical even if the corresponding theoretical moments are infinite or undefined. Inspect the fraction of values outside the graph's viewing range.
+
+```{r f-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("f", "sample")
+```
+
+
+A sample may include exceptionally large ratios even though the underlying scaled chi-squared components both have mean one. The ratio is a nonlinear transformation.
+
+## Relationships with Other Distributions {-}
+
+If $T=Z/\sqrt{V/\nu}$ has Student’s t distribution, squaring gives $T^2=Z^2/(V/\nu)$. Because $Z^2\sim\chi^2_1$, this ratio has an F distribution with degrees of freedom $(1,\nu)$. The graph compares their cumulative probabilities, which coincide for every cutoff. Another exact relation is that the reciprocal of $F(d_1,d_2)$ has distribution $F(d_2,d_1)$. These relationships complete the chain from normal variables to squared variables and ratios.
+
+```{r f-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("t-f", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+In a classical F test, degrees of freedom are determined by the sampling design and the number of constraints or model parameters. They are not parameters to tune until a desired tail probability is obtained. The variance ratio or comparison statistic is calculated from the data, and the reference distribution gives its probability under the stated model.
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+F reference probabilities may be useful for comparing nested Gaussian regression models when independence, constant error variance and the relevant normality assumptions are appropriate. Behavioral data often violate these conditions because observations are ordered over time or treatment conditions change. The F law itself is mathematically well-defined; its applicability to a statistic depends on how that statistic was constructed.
+
+## Check Your Understanding {-}
+
+1. Why does the ratio of expected values differ from the expected ratio?
+2. Which degrees of freedom most strongly control the right tail?
+3. How does squaring Student’s t produce an F distribution?
+4. Why must degrees of freedom be determined by the design for reference inference?
+
+## Looking Ahead {-}
+
+This completes the distribution families in this unit. Return to the interactive map and distinguish transformations, sums, mixtures, special cases and limiting approximations. These operations are the mathematical connections that make the families useful as building blocks for later modeling.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

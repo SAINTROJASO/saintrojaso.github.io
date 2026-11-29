@@ -1,0 +1,139 @@
+# Beta Distribution {#beta-distribution}
+
+## Understanding the Distribution {-}
+
+A continuous proportion is constrained to a finite range, usually from zero to one. A normal distribution cannot impose those limits, and a uniform distribution imposes equal density throughout. The beta distribution provides a flexible mathematical family on this bounded interval. Depending on its parameters, density can concentrate around an interior value, near one boundary, or near both boundaries.
+
+This flexibility makes the beta family particularly useful for distinguishing the location of a proportion from the degree of concentration around that location. It also allows probabilities themselves to be represented as uncertain quantities. A distribution of proportions should nevertheless be distinguished from a distribution of counts divided by a fixed number of trials.
+
+## How the Distribution Arises {-}
+
+A beta variable can be constructed from two independent positive gamma variables with the same rate. If $A\sim\operatorname{Gamma}(\alpha,\beta_0)$ and $B\sim\operatorname{Gamma}(\beta,\beta_0)$ independently, the fraction $A/(A+B)$ follows $\operatorname{Beta}(\alpha,\beta)$. The shared rate cancels in the ratio. This construction provides a mathematical interpretation of the bounded support without implying that all measured proportions are gamma ratios.
+
+The beta family also appears in Bayesian models of a Bernoulli probability. Under a beta prior and independent Bernoulli observations, the posterior adds successes to the first shape and failures to the second. This is a distribution over an unknown parameter, not the distribution of the binary outcomes themselves.
+
+## Parameters and Mathematical Structure {-}
+
+The two shapes $\alpha>0$ and $\beta>0$ are dimensionless. The mean is $\mu=\alpha/(\alpha+\beta)$, and the variance is $\mu(1-\mu)/(\alpha+\beta+1)$. The sum $\phi=\alpha+\beta$ is often interpreted as concentration. Holding the ratio fixed while increasing the sum concentrates density around the same mean. If both parameters exceed one, the mode is $(\alpha-1)/(\alpha+\beta-2)$.
+
+$$X\sim \operatorname{Beta}(\alpha,\beta)$$
+
+The probability density function (PDF) specifies how probability is distributed over the continuous support:
+
+$$f(x)=\frac{x^{\alpha-1}(1-x)^{\beta-1}}{B(\alpha,\beta)}.$$
+
+The factor $x^{\alpha-1}$ governs the behavior near zero; $(1-x)^{\beta-1}$ governs the behavior near one. Values of the corresponding parameter below one create an unbounded endpoint density, whereas values above one cause density to tend to zero at that endpoint. The beta function $B(\alpha,\beta)=\Gamma(\alpha)\Gamma(\beta)/\Gamma(\alpha+\beta)$ normalizes the product. Even with a divergent endpoint density, there is no point mass at exactly zero or one.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Continuous |
+| Support | $0<x<1$ |
+| Parameters | $\alpha,\beta>0$ (shape parameters). |
+| Mean | $\alpha/(\alpha+\beta)$ |
+| Variance | $\alpha\beta/[(\alpha+\beta)^2(\alpha+\beta+1)]$ |
+| Total probability | 1 |
+| CDF | `pbeta()` |
+| Quantile | `qbeta()` |
+| Shape | Flexible; symmetric when α=β; can be U-shaped |
+| Mode | $(\alpha-1)/(\alpha+\beta-2)$ if both exceed 1; otherwise inspect boundaries |
+| Symmetry | α=β |
+| Concentration | α+β |
+| Tail | No probability outside [0,1]; no endpoint mass |
+
+## Exploring the Distribution {-}
+
+Begin with both shapes equal to two. Increase both to five: the mean stays at 0.5 and the variance decreases. Then set both to 0.5 and observe the concentration near the boundaries. Change only one shape to see how asymmetry arises. The endpoint density can diverge, but the CDF remains continuous and the total area remains one.
+
+```{r beta-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("beta", "shape")
+```
+
+
+The shape parameters alter concentration without changing the bounds. Two distributions can have the same center and very different probabilities of values near zero or one.
+
+## From Shape to Probability {-}
+
+For a beta variable with $\alpha=\beta=2$, symmetry gives $P(X\leq0.5)=0.5$. Changing the shapes to 0.5 and 0.5 preserves that probability but substantially changes the chance of values near the boundaries. Compare interval probabilities near the center for both settings. This shows how an identical mean and median can coexist with very different distributions.
+
+```{r beta-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("beta", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For this continuous law, the probability of a single exact value is zero, so changing endpoint inclusion does not affect the result.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dbeta(0.5, shape1=2, shape2=2)  # density, not point probability
+pbeta(0.5, shape1=2, shape2=2)  # P(X <= cutoff)
+pbeta(0.5, shape1=2, shape2=2, lower.tail = FALSE)  # P(X > cutoff)
+qbeta(.90, shape1=2, shape2=2)  # 90th percentile
+set.seed(2026)
+y <- rbeta(200, shape1=2, shape2=2)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Small samples from a U-shaped beta distribution may contain many observations near the limits. They are still continuous observations, not necessarily exact zeros and ones. Compare repeated samples under symmetric and asymmetric settings. Increase sample size and examine whether the empirical concentration matches the theoretical density.
+
+```{r beta-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("beta", "sample")
+```
+
+
+The proportion remains continuous even when density is concentrated near the boundaries. The distinction between endpoint concentration and point masses is important for interpreting real percentages.
+
+## Relationships with Other Distributions {-}
+
+At $\alpha=\beta=1$, the beta density becomes constant and exactly equals the continuous uniform distribution on [0,1]. The relationship explorer changes both shapes together, preserving the mean while modifying concentration. A separate relation concerns binomial counts: a beta-distributed probability mixed with conditional binomial sampling produces a beta-binomial count, not an ordinary beta observation. Gamma ratios provide the exact construction described above.
+
+```{r beta-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("beta-uniform", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+For independent continuous observations strictly inside (0,1), method-of-moments estimates follow from $\hat\phi=\bar x(1-\bar x)/s^2-1$, $\hat\alpha=\bar x\hat\phi$ and $\hat\beta=(1-\bar x)\hat\phi$, provided $\hat\phi>0$. Maximum likelihood is also common. Exact endpoint observations require an explicit endpoint model or a justified measurement mechanism; silently replacing them with small positive values changes the data.
+
+```r
+m <- mean(y); v <- var(y)
+phi <- m * (1 - m) / v - 1
+if (phi > 0) c(shape1 = m * phi, shape2 = (1 - m) * phi)
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+The proportion of continuously observed time engaged can sometimes be modeled with a beta law. Accuracy measured as correct trials divided by total opportunities is discrete and has a known denominator, making binomial or beta-binomial models more natural. Do not treat a percentage as a beta variable merely because it lies between zero and one. In Bayesian modeling, the beta parameters characterize uncertainty in a probability and should not be interpreted as the number of observed responses without specifying the prior and data.
+
+## Check Your Understanding {-}
+
+1. How can the same mean coexist with different concentration?
+2. Why is a beta density allowed to diverge at a boundary?
+3. What is the difference between beta-distributed probability and Bernoulli outcome?
+4. Why do exact zeros and ones require special care?
+
+## Looking Ahead {-}
+
+The final part examines distributions that arise from mathematical operations on sample statistics and are often used as reference laws for inference.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.

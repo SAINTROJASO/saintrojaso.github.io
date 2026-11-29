@@ -1,0 +1,138 @@
+# Negative Binomial Distribution {#negative-binomial-distribution}
+
+## Understanding the Distribution {-}
+
+The Poisson distribution links the expected count and variance through a single parameter. This restriction can be useful, but a set of count observations may exhibit greater dispersion than that model predicts. The negative binomial distribution provides a family of count distributions in which the mean and extra dispersion can be adjusted separately.
+
+Its name comes from a different counting construction: instead of fixing the number of trials, independent Bernoulli trials continue until a prescribed number of successes occurs. The number of preceding failures is random. The same probability law can also arise as a mixture of Poisson counts with gamma-distributed expected rates. These two constructions are mathematically equivalent under the corresponding parameterization, but they need not represent the same scientific mechanism.
+
+## How the Distribution Arises {-}
+
+In the waiting-count construction, let $r$ be a positive integer and let every trial have common success probability $p$. The final trial is the $r$th success; the preceding $x+r-1$ trials contain $x$ failures and $r-1$ successes. Adding $r$ independent geometric failure counts gives the same distribution.
+
+For modeling counts across windows, an alternative construction is $X\mid\Lambda\sim\operatorname{Poisson}(\Lambda)$ with $\Lambda\sim\operatorname{Gamma}(r,\text{rate}=r/\mu)$. The conditional mean is $\Lambda$, while its population mean is $\mu$. The law of total variance adds within-window Poisson variation and between-window rate variation, producing $\mu+\mu^2/r$. Here $r$ need not be an integer.
+
+## Parameters and Mathematical Structure {-}
+
+In the failures parameterization, $r>0$ is size and $0<p\leq1$ is a probability parameter; integer $r$ is required for the literal waiting-for-r-successes story. The mean is $r(1-p)/p$ and the variance is $r(1-p)/p^2$. Equivalently, write $\mu=r(1-p)/p$, giving $p=r/(r+\mu)$ and variance $\mu+\mu^2/r$. The interactive explorer uses this mean–size form so that you can change dispersion without changing the expected count.
+
+$$X\sim \operatorname{NB}(r,p)$$
+
+The probability mass function (PMF) specifies the probability of an exact admissible outcome:
+
+$$P(X=x)=\frac{\Gamma(x+r)}{\Gamma(r)x!}p^r(1-p)^x.$$
+
+The ratio $\Gamma(x+r)/[\Gamma(r)x!]$ generalizes the combination coefficient $\binom{x+r-1}{x}$ to positive real size. The power $p^r$ represents the success contribution in the waiting construction, and $(1-p)^x$ represents the failures. The last success is fixed in position, explaining why the coefficient uses $x+r-1$ rather than $x+r$. The gamma function extends factorials through $\Gamma(k)=(k-1)!$ for positive integers.
+
+### Key Properties {-}
+
+The preceding mathematical structure can be summarized in the following properties. The support refers to possible values, not the subset that happens to occur in a finite sample.
+
+| Property | Value |
+|:---|:---|
+| Type | Discrete |
+| Support | $0,1,2,\ldots$ |
+| Parameters | $r>0$ (size); $0<p\leq1$ (probability parameter). |
+| Mean | $r(1-p)/p$ |
+| Variance | $r(1-p)/p^2$ |
+| Total probability | 1 |
+| CDF | `pnbinom()` |
+| Quantile | `qnbinom()` |
+| Shape | Usually right-skewed; depends on mean and size |
+| Mode | floor((r−1)(1−p)/p) for r>1 (adjacent tie possible); 0 for r≤1 |
+| Mean–variance relation | $\mu+\mu^2/r$ |
+| Size effect | Smaller r means more overdispersion at fixed μ |
+| Tail | Unbounded nonnegative count |
+
+## Exploring the Distribution {-}
+
+Set the mean to 6 and reduce size. The distribution places more mass near zero and in higher counts, while the center of gravity remains unchanged. Read the variance displayed below the chart rather than relying on the height of the most probable bar. Increasing size reduces heterogeneity in the gamma-mixture interpretation.
+
+```{r negative-binomial-revised-shape, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("negative-binomial", "shape")
+```
+
+
+The mean–size parameterization isolates what the Poisson model cannot express: a change in dispersion at the same expected count. We can now examine how that change affects probabilities of particular outcomes.
+
+## From Shape to Probability {-}
+
+With mean 6 and size 3, $p=1/3$. The probability of zero is $p^r=(1/3)^3$. This is much larger than the zero probability $e^{-6}$ of a Poisson distribution with the same mean. Explore both lower and upper tails: extra dispersion can increase the probability of extremes in either direction. A model can predict the same average but very different chances of observing unusually high counts.
+
+```{r negative-binomial-revised-prob, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("negative-binomial", "prob")
+```
+
+
+The cumulative distribution function, $F(x)=P(X\leq x)$, describes the same probability law from a different perspective. It includes all mass at or below the cutoff, even where the displayed graph truncates a tail. For an interval with an open lower endpoint and closed upper endpoint, $P(a<X\leq b)=F(b)-F(a)$. For discrete outcomes, changing an endpoint from open to closed can change the probability.
+
+### Working with the Distribution in R {-}
+
+R provides related functions for mass/density (`d`), cumulative probability (`p`), quantiles (`q`) and random generation (`r`). The following code uses the reference parameter values from this chapter. The code is included for students to run and modify in RStudio.
+
+```r
+dnbinom(6, size=3, mu=6)  # probability mass
+pnbinom(6, size=3, mu=6)  # P(X <= cutoff)
+pnbinom(6, size=3, mu=6, lower.tail = FALSE)  # P(X > cutoff)
+qnbinom(.90, size=3, mu=6)  # 90th percentile
+set.seed(2026)
+y <- rnbinom(200, size=3, mu=6)  # simulated observations
+```
+
+
+## From a Theoretical Distribution to Observations {-}
+
+Generate samples while holding the mean constant and changing size. Smaller size leads to more heterogeneous count observations and occasional high values. The empirical variance is especially sensitive to such observations; small samples may not reliably distinguish the negative binomial from a Poisson. The displayed model moments provide a stable comparison.
+
+```{r negative-binomial-revised-sample, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("negative-binomial", "sample")
+```
+
+
+Extra dispersion changes the probabilities of low and high counts. Empirical variability is therefore not interchangeable with an increase in expected responding.
+
+## Relationships with Other Distributions {-}
+
+The negative binomial contains the geometric distribution as a special case when size equals one (with the same $p$). At fixed $\mu$, letting $r$ increase without bound yields the Poisson distribution. The graph revisits the Poisson chapter's comparison from the opposite direction. Another connection is the gamma distribution: a gamma-distributed Poisson rate induces exactly the negative binomial marginal count law. This is a mixture, not a sum of a Poisson and a gamma variable.
+
+```{r negative-binomial-revised-rel, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
+source("distribution-labs.R", local = TRUE)
+distribution_lab("poisson-nb", "relationship")
+```
+
+
+## Connecting the Distribution to Data {-}
+
+A simple method-of-moments estimate is $\hat r=\bar x^2/(s^2-\bar x)$ and $\hat\mu=\bar x$ when $s^2>\bar x>0$. This follows by rearranging the theoretical variance equation. If the sample variance does not exceed the mean, this moment estimate is not available. Likelihood-based estimation or regression is often preferable for empirical modeling.
+
+```r
+m <- mean(y); v <- var(y)
+if (v > m && m > 0) c(mu = m, size = m^2 / (v - m))
+```
+
+
+Parameter estimates specify a member of the family, but do not establish that the family is adequate. Compare the empirical and theoretical distributions, examine the measurement process and assess dependence between observations. A distribution can be mathematically correct yet scientifically inappropriate for a particular dataset.
+
+### When the Model Is Appropriate — and When It Is Not {-}
+
+Count variability across equal-length clinical sessions may reflect differences in contextual conditions, motivation or exposure to antecedents. A negative binomial law may represent unexplained extra dispersion, but its fitted size does not identify which variables produced it. Models with explicit predictors, hurdle processes or zero inflation may be more appropriate when justified. If counts are bounded by a fixed number of opportunities, begin with a trial-based family instead.
+
+## Check Your Understanding {-}
+
+1. Why can the negative binomial have two interpretations?
+2. What happens to the variance as r grows at fixed μ?
+3. How is the geometric distribution recovered?
+4. Why does overdispersion not identify a specific causal mechanism?
+
+## Looking Ahead {-}
+
+The count families describe how many events occur. The next part changes the random outcome from a count to an elapsed time.
+
+## Further Reading {-}
+
+- [R statistical distributions reference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html) — functions and parameter conventions.
+- [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) — probability distributions and statistical modeling.
+- [Introduction to Probability, Statistics, and Random Processes](https://www.probabilitycourse.com/) — conceptual foundations and derivations.
